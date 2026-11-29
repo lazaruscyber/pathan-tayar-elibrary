@@ -107,6 +107,10 @@ var EN = {
   "group.realities": "Ultimate Realities",
   "group.analysis": "Abhidhamma Analysis",
   "group.teachings": "Core Teachings",
+  "type.media": "Media", "type.media.one": "Media",
+  "type.media.blurb": "Audio and video recordings of the Dhamma, to play and download.",
+  "group.video": "Video",
+  "group.audio": "Audio",
 
 
 };

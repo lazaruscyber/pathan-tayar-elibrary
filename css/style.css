@@ -294,8 +294,22 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .site-footer { background: var(--lid); color: #ddd3cf; font-size: 0.97rem; }
 .ft-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.4fr); gap: 56px; padding: 56px 40px 48px; }
 .ft-brand .logo { color: #fff; text-decoration: none; display: inline-block; line-height: 1; }
-.ft-brand .logo-name { display: block; font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 2rem; text-transform: uppercase; }
-.ft-brand .logo-tag { display: block; margin-top: 6px; color: #cfc6c3; }
+.ft-brand .logo-mark {
+  width: 120px;
+  height: 120px;
+  background: var(--robe);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+}
+.ft-brand .logo-mark span + span { margin-top: 6px; }
+.ft-brand .logo:hover .logo-mark { background: var(--robe-fold); }
+.ft-brand .logo-tag { display: block; margin-top: 12px; color: #cfc6c3; }
 .ft-brand p { margin: 18px 0 0; color: #cfc6c3; max-width: 300px; }
 .ft-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; }
 .ft-col h3 { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
@@ -551,6 +565,22 @@ html[lang="ur"] .main-nav, html[lang="ur"] .lang-link, html[lang="ur"] .hdr-sear
 .dl-type { color: #fff; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
 .dl-size { color: #b9afab; font-size: 0.82rem; }
 .page-gap { height: 22px; }
+
+/* ---------- Audio and video players (media articles and markdown) ---------- */
+.page-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #d9c9c4; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.page-kicker .ico { width: 18px; height: 18px; color: var(--robe-faded); }
+.page-dur { font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: #b9afab; }
+.page-dur::before { content: "·"; margin-inline-end: 8px; }
+.md-media { margin: 0 0 32px; }
+.page-body .md-media { margin: 0.6em 0 1.6em; }
+.md-media video, .md-video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(255, 255, 255, 0.1); }
+.md-video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.md-audio { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px 18px; background: var(--lid); border: 1px solid rgba(255, 255, 255, 0.1); border-inline-start: 3px solid var(--robe-faded); }
+.md-media-ico { flex: none; display: grid; place-items: center; width: 46px; height: 46px; background: var(--robe); color: #fff; }
+.md-media-ico .ico { width: 24px; height: 24px; }
+.md-audio audio { flex: 1 1 260px; min-width: 0; height: 44px; color-scheme: dark; }
+.md-media figcaption { flex-basis: 100%; margin-top: 8px; color: #b9afab; font-size: 0.92rem; font-style: italic; }
+.md-audio figcaption { margin-top: 0; }
 
 /* ---------- Icons in dropdown cards ---------- */
 .main-nav .mega-item.has-ico { padding-top: 14px; }

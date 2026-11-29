@@ -151,8 +151,10 @@
   var menuItems = {
     library: function () {
       var out = megaItem("library.html", "", T("menu.browse"), T("menu.browse.text"), 0, false, "search");
-      Object.keys(TYPES).forEach(function (k, i) {
-        out += megaItem(libUrl(k), "", typeName(k), T("type." + k + ".blurb"), i + 1, false, TYPES[k].icon);
+      Object.keys(TYPES).filter(function (k) { return TYPES[k].menu !== false; }).forEach(function (k, i) {
+        // Media opens the search page with every one of its groups (Video, Audio) selected.
+        var href = k === "media" ? libUrl(k, Object.keys(TYPES[k].groups).join(",")) : libUrl(k);
+        out += megaItem(href, "", typeName(k), T("type." + k + ".blurb"), i + 1, false, TYPES[k].icon);
       });
       return out;
     },
@@ -279,9 +281,10 @@
     var typeRow = document.getElementById("type-filters");
     var groupRow = document.getElementById("group-filters");
     var params = new URLSearchParams(location.search);
-    var state = { q: params.get("q") || "", t: params.get("t") || "all", g: params.get("g") || "all" };
+    // g is a list of selected groups; an empty list means every group.
+    var state = { q: params.get("q") || "", t: params.get("t") || "all", g: (params.get("g") || "").split(",").filter(Boolean) };
     if (!TYPES[state.t]) state.t = "all";
-    if (state.t === "all" || !TYPES[state.t].groups[state.g]) state.g = "all";
+    state.g = state.t === "all" ? [] : state.g.filter(function (g) { return TYPES[state.t].groups[g]; });
     input.value = state.q;
 
     function chip(kind, key, label, active) {
@@ -293,15 +296,15 @@
       if (state.t === "all") { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
       var groups = TYPES[state.t].groups;
       groupRow.hidden = false;
-      groupRow.innerHTML = chip("group", "all", T("lib.all"), state.g === "all") +
-        Object.keys(groups).map(function (k) { return chip("group", k, groupName(k), state.g === k); }).join("");
+      groupRow.innerHTML = chip("group", "all", T("lib.all"), !state.g.length) +
+        Object.keys(groups).map(function (k) { return chip("group", k, groupName(k), state.g.indexOf(k) >= 0); }).join("");
     }
 
     function render() {
       var q = plain(state.q.trim());
       var items = ARTICLES.filter(function (a) {
         if (state.t !== "all" && a.type !== state.t) return false;
-        if (state.g !== "all" && a.group !== state.g) return false;
+        if (state.g.length && state.g.indexOf(a.group) < 0) return false;
         return !q || searchText(a).indexOf(q) !== -1;
       }).sort(byTitle);
 
@@ -328,7 +331,7 @@
       var p = new URLSearchParams();
       if (state.q) p.set("q", state.q);
       if (state.t !== "all") p.set("t", state.t);
-      if (state.g !== "all") p.set("g", state.g);
+      if (state.g.length) p.set("g", state.g.join(","));
       var s = p.toString();
       history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
     }
@@ -337,8 +340,13 @@
     document.addEventListener("click", function (e) {
       var b = e.target.closest(".chip");
       if (!b) return;
-      if (b.dataset.type) { state.t = b.dataset.type; state.g = "all"; }
-      else if (b.dataset.group) { state.g = b.dataset.group; }
+      if (b.dataset.type) { state.t = b.dataset.type; state.g = []; }
+      else if (b.dataset.group === "all") { state.g = []; }
+      else if (b.dataset.group) {
+        // Section chips can be combined: each click adds or removes one.
+        var at = state.g.indexOf(b.dataset.group);
+        if (at >= 0) state.g.splice(at, 1); else state.g.push(b.dataset.group);
+      }
       render(); syncUrl();
     });
     render();
@@ -405,11 +413,16 @@
     }
     var tr = I18N.art(a);
     document.title = tr.title + " | Pathan Tayar";
-    page.innerHTML = (a.image ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
+    var playable = a.type === "media" && a.file && MD.kind(a.file);
+    var local = a.file && !/^https?:/i.test(a.file);
+    page.innerHTML = (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
+      (a.type === "media" ? '<p class="page-kicker">' + icon(a.group === "audio" ? "audio" : "video") + "<span>" + esc(groupName(a.group)) + "</span>" +
+        (a.duration ? '<span class="page-dur">' + esc(a.duration) + "</span>" : "") + "</p>" : "") +
       "<h1>" + esc(tr.title) + "</h1>" +
       '<p class="page-sub">' + esc(tr.english) + "</p>" +
+      (playable ? MD.player(a.file, "", a.poster || a.image) : "") +
       '<div class="page-body">' + MD.html(tr.md) + "</div>" +
-      (a.file ? '<div class="dl"><a class="dl-btn" href="' + esc(a.file) + '" download>' +
+      (a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(a.file) + '" download>' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
         "<span>" + esc(T("art.download")) + "</span></a>" +
         '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +

@@ -54,14 +54,30 @@ const TYPES = {
     name: "Encyclopedia",
     singular: "Encyclopedia article",
     download: false,
+    menu: false,
     blurb: "Theravāda teachings explained according to the Pāli canon and its commentaries.",
     groups: {
       realities: { name: "Ultimate Realities", short: "The paramattha dhammas and concepts" },
       analysis: { name: "Abhidhamma Analysis", short: "How the realities are analysed and related" },
       teachings: { name: "Core Teachings", short: "The foundations of the Dhamma" }
     }
+  },
+  media: {
+    icon: "media",
+    name: "Media",
+    singular: "Media",
+    download: true,
+    blurb: "Audio and video recordings of the Dhamma, to play and download.",
+    groups: {
+      video: { name: "Video", short: "Dhamma talks and chanting on video" },
+      audio: { name: "Audio", short: "Dhamma talks and chanting to listen to" }
+    }
   }
 };
+/*
+    - menu: false      keeps a type out of the Library dropdown (it still appears in search and the footer)
+  A media article plays its "file" (audio or video) at the top of the page and offers it to download.
+*/
 
 /*
   ARTICLES are read from the markdown files in the "articles" folder
@@ -91,7 +107,9 @@ var ICONS = {
   encyclopedia: '<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M10 4v6l2-1.5 2 1.5V4"/>',
   wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/>',
   path: '<path d="M12 3v18M12 6h7l2 2-2 2h-7M12 12H5l-2 2 2 2h7"/>',
-  more: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  more: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  audio: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.2"/><rect x="17" y="14" width="4" height="6" rx="1.2"/>',
+  media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'
 };
 function icon(name) {
   var d = ICONS[name];
@@ -144,6 +162,28 @@ var MD = (function () {
       '<div class="md-form-foot"><button type="submit" class="dl-btn">' + icon("send") + "<span>" + esc(meta.button || "Send") + '</span></button><p class="md-form-status" role="status"></p></div></form>';
     return html;
   }
+  // Audio and video players. kind() tells which player a file address needs.
+  function kind(src) {
+    if (/^https?:\/\/(www\.)?(youtube\.com\/watch\?|youtu\.be\/|youtube\.com\/embed\/)/i.test(src)) return "youtube";
+    if (/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)(\?|#|$)/i.test(src)) return "audio";
+    if (/\.(mp4|m4v|webm|ogv|mov)(\?|#|$)/i.test(src)) return "video";
+    return "";
+  }
+  function player(src, caption, poster) {
+    var k = kind(src), el;
+    if (k === "youtube") {
+      var id = (/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/.exec(src) || [])[1];
+      if (!id) return "";
+      el = '<div class="md-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="' + esc(caption || "Video") +
+        '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    } else if (k === "video") {
+      el = '<video controls preload="metadata" playsinline src="' + safeUrl(src) + '"' + (poster ? ' poster="' + safeUrl(poster) + '"' : "") + "></video>";
+    } else if (k === "audio") {
+      el = '<audio controls preload="metadata" src="' + safeUrl(src) + '"></audio>';
+    } else return "";
+    return '<figure class="md-media md-' + (k === "audio" ? "audio" : "video") + '">' + (k === "audio" ? '<span class="md-media-ico">' + icon("audio") + "</span>" : "") +
+      el + (caption ? "<figcaption>" + inline(caption) + "</figcaption>" : "") + "</figure>";
+  }
   function html(src) {
     var fenced = [];
     src = src.replace(/\r\n?/g, "\n").replace(/^```(cards|form)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, function (m, kind, body) {
@@ -156,6 +196,8 @@ var MD = (function () {
       var h = /^(#{1,4})\s+(.*)$/.exec(b);
       if (h && b.indexOf("\n") < 0) { var n = Math.min(h[1].length + 1, 4); return "<h" + n + ">" + inline(h[2]) + "</h" + n + ">"; }
       if (/^(-{3,}|\*{3,})$/.test(b)) return "<hr>";
+      var pm = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(b);
+      if (pm && kind(pm[2])) return player(pm[2], pm[1]);
       var lines = b.split("\n");
       if (lines.every(function (l) { return /^[-*+]\s+/.test(l); })) return "<ul>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^[-*+]\s+/, "")) + "</li>"; }).join("") + "</ul>";
       if (lines.every(function (l) { return /^\d+\.\s+/.test(l); })) return "<ol>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^\d+\.\s+/, "")) + "</li>"; }).join("") + "</ol>";
@@ -175,7 +217,7 @@ var MD = (function () {
     }
     return { meta: meta, md: body.trim(), body: blocks(body.replace(/```[\s\S]*?```/g, "")).map(plain).filter(Boolean) };
   }
-  return { parse: parse, html: html, plain: plain };
+  return { parse: parse, html: html, plain: plain, player: player, kind: kind };
 })();
 
 var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {}).map(function (id) {
@@ -185,6 +227,7 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     title: m.title || id, english: m.english || "",
     excerpt: m.excerpt || "", image: m.image || "", featured: m.featured === true,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
+    poster: m.poster || "", duration: m.duration || "",
     md: p.md, body: p.body.length ? p.body : [""]
   };
 });

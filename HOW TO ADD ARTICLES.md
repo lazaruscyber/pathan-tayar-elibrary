@@ -26,14 +26,16 @@ Details you can use at the top:
 
 | Detail | What it does |
 |---|---|
-| `type` | `article`, `book` or `encyclopedia` |
-| `group` | the section inside the type. Articles: `general`, `charity`. Books: `suttanta`, `abhidhamma`, `commentary`, `manual`. Encyclopedia: `realities`, `analysis`, `teachings` |
+| `type` | `article`, `book`, `encyclopedia` or `media` |
+| `group` | the section inside the type. Articles: `general`, `charity`. Books: `suttanta`, `abhidhamma`, `commentary`, `manual`. Encyclopedia: `realities`, `analysis`, `teachings`. Media: `video`, `audio` |
 | `title` | the Pāli title |
 | `english` | the English rendering shown under the title |
 | `image` | optional photo address shown at the top |
 | `excerpt` | optional short text, used when the article is featured on the home page |
 | `featured` | `true` on the one article shown in the home page hero |
-| `file` | for books: the file to download, for example `books/milindapanha.pdf` |
+| `file` | for books: the file to download, for example `books/milindapanha.pdf`. For media: the audio or video file, for example `media/sirasmin-gatha.mp3`. It plays at the top of the page and gets a download button. A YouTube link also works (it plays, but has no download button) |
+| `duration` | for media: optional length, for example `2 h 46 min` |
+| `poster` | for videos: optional picture shown before the video plays |
 | `filetype` | optional, for example `PDF` (taken from the file name if left out) |
 | `filesize` | for example `88 MB` |
 
@@ -43,6 +45,7 @@ Details you can use at the top:
 - `**bold**` and `*italic*`
 - `[link text](article.html?id=kamma)`
 - `![description](img/photo.jpg)` for a picture
+- `![caption](media/talk.mp3)` on its own line for an audio player, `![caption](media/talk.mp4)` for a video player, or `![caption](https://www.youtube.com/watch?v=...)` for a YouTube video. Audio: mp3, m4a, ogg, wav. Video: mp4, webm
 - Lines starting with `- ` make a list, `1. ` a numbered list
 - A line starting with `> ` is a quotation
 - `---` on its own line draws a divider
@@ -63,11 +66,31 @@ Language folders: `es` Español, `pt` Português, `hi` Hindī, `ur` اردو, `a
 
 ## 5. Update the library
 
-Double-click **Update library.command** in the site folder. A window shows how many articles were found. Then reload the page in your browser.
+Double-click **Update library.command** in the site folder (on Linux or Windows, run `python3 tools/build.py` in the site folder instead). A window shows how many articles were found. Then reload the page in your browser.
 
 The first time, macOS may say it cannot open the file. If so, right-click it, choose Open, then Open again. After that, a double-click works.
 
 Files whose names start with `_` are skipped, so you can keep drafts as `_draft.md`.
+
+# Media (audio and video)
+
+Put the audio or video file in the `media` folder and write a media article for it:
+
+```
+---
+type: media
+group: audio
+title: Sirasmin Gatha
+english: A Pāli protection gāthā
+file: media/sirasmin-gatha.mp3
+filesize: 76 MB
+duration: 2 h 46 min
+---
+Text about the recording.
+```
+
+Keep each file under 100 MB so GitHub accepts it. Long recordings can be made smaller, for example as a 64 kbps mono MP3.
+Media opens from the Library menu with both Video and Audio selected in the search page.
 
 # Pages (not articles)
 
