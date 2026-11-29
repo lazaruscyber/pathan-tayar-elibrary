@@ -36,7 +36,7 @@ LANG_DATA.ar = {
     "lang.title": "اختر لغة",
     "lang.close": "إغلاق",
 
-    "home.kicker": "مقالة مختارة",
+    "home.kicker": "مقالة تحت الضوء",
     "home.read": "اقرأ المقالة",
     "home.featured": "مختارات",
     "home.more": "المزيد",

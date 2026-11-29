@@ -21,7 +21,8 @@
     - fileNote:    optional note shown after the download link
     - image:       optional photo shown at the top of the article
     - excerpt:     optional short text used when the article is featured
-    - featured:    true on the one article shown in the home page hero
+    - spotlight:   true on the one article shown in the home page hero (Spotlight article)
+    - featured:    1, 2 or 3 on the blog articles shown in the Featured section, in that order
   Newest additions go at the END of the list.
 */
 const TYPES = {
@@ -208,7 +209,7 @@ var MD = (function () {
       var lines = b.split("\n");
       if (lines.every(function (l) { return /^[-*+]\s+/.test(l); })) return "<ul>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^[-*+]\s+/, "")) + "</li>"; }).join("") + "</ul>";
       if (lines.every(function (l) { return /^\d+\.\s+/.test(l); })) return "<ol>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^\d+\.\s+/, "")) + "</li>"; }).join("") + "</ol>";
-      if (lines.every(function (l) { return /^>/.test(l); })) return "<blockquote><p>" + inline(lines.map(function (l) { return l.replace(/^>\s?/, ""); }).join(" ")) + "</p></blockquote>";
+      if (lines.every(function (l) { return /^>/.test(l); })) return "<blockquote><p>" + lines.map(function (l) { return inline(l.replace(/^>\s?/, "")); }).join("<br>") + "</p></blockquote>";
       return "<p>" + inline(lines.join(" ")) + "</p>";
     }).join("\n");
   }
@@ -232,7 +233,7 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
   return {
     id: id, type: m.type || "article", group: m.group || "general",
     title: m.title || id, english: m.english || "",
-    excerpt: m.excerpt || "", image: m.image || "", featured: m.featured === true,
+    excerpt: m.excerpt || "", image: m.image || "", spotlight: m.spotlight === true, featured: Number(m.featured) || 0,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
     poster: m.poster || "",
     md: p.md, body: p.body.length ? p.body : [""]

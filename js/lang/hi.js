@@ -37,7 +37,7 @@ LANG_DATA.hi = {
     "lang.title": "Bhaasha chunen",
     "lang.close": "Band karen",
 
-    "home.kicker": "Vishesh lekh",
+    "home.kicker": "Spotlight lekh",
     "home.read": "Lekh padhen",
     "home.featured": "Vishesh",
     "home.more": "Aur dekhen",

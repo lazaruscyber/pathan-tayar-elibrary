@@ -196,6 +196,9 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .hero-caption { background: var(--robe-tint-2); padding: 44px 110px 50px; }
 .hero-kicker { font-size: 0.95rem !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--robe-sunlit); margin-bottom: 8px !important; }
 .hero-caption h1 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 700; margin-bottom: 18px; }
+/* Featured article title: a link that underlines only while hovered, like the Featured cards. */
+.hero-title, .hero-title:hover { color: inherit; text-decoration: none; }
+.hero-title:hover, .hero-title:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .hero-caption p { font-size: 1.35rem; margin-bottom: 26px; max-width: 900px; }
 
 /* ---------- Home: featured ---------- */
@@ -210,6 +213,8 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .feature h3 { font-size: 1.3rem; font-weight: 700; margin: 0 0 6px; }
 .feature p { color: #cfc6c3; margin: 0; }
 .feature:hover h3 { text-decoration: underline; }
+.feature-img-plain { display: grid; place-items: center; background: linear-gradient(135deg, var(--robe-fold), var(--robe)); color: rgba(255, 255, 255, 0.85); }
+.feature-img-plain .ico { width: 54px; height: 54px; }
 .feature:hover { color: #fff; }
 
 /* ---------- Home: text band ---------- */
@@ -607,6 +612,10 @@ html[lang="ur"] .main-nav, html[lang="ur"] .lang-link, html[lang="ur"] .hdr-sear
 .cpage .page-body > p:first-child { font-size: 1.28rem; line-height: 1.65; color: #f1e9e6; }
 .cpage .page-body h2 { position: relative; margin-top: 2.2em; padding-top: 1.1em; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 @media (max-width: 600px) { .cpage-hero { margin: 0 -20px 28px; min-height: 240px; } .cpage-hero-text { padding: 0 20px 24px; } }
+/* Blog articles: the same photo header as the charity pages; the text keeps the usual article width. */
+.page.blog { max-width: 980px; padding-top: 0; }
+.page.blog .page-body, .page.blog .dl { max-width: 760px; margin-inline: auto; }
+.page.blog .cpage-hero h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
 /* Search page: the same photo header as the charity pages, flush under the menu. */
 .section.lib-section { padding-top: 0; }
 .lib-hero { margin-bottom: 28px; }

@@ -36,7 +36,7 @@ LANG_DATA.ur = {
     "lang.title": "زبان منتخب کریں",
     "lang.close": "بند کریں",
 
-    "home.kicker": "نمایاں مضمون",
+    "home.kicker": "زیرِ توجہ مضمون",
     "home.read": "مضمون پڑھیں",
     "home.featured": "نمایاں",
     "home.more": "مزید دیکھیں",

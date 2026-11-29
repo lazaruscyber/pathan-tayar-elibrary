@@ -258,14 +258,28 @@
     }).join("");
   }
 
-  /* ---------- home page: hero shows the featured article ---------- */
+  /* ---------- home page: Featured section shows the blog articles marked featured: 1, 2, 3 ---------- */
+  var featGrid = document.getElementById("home-featured");
+  if (featGrid) {
+    featGrid.innerHTML = ARTICLES.filter(function (a) { return a.type === "article" && a.featured; })
+      .sort(function (x, y) { return x.featured - y.featured; }).slice(0, 3).map(function (a) {
+        var tr = I18N.art(a);
+        // Without a photo the card shows the article icon on a plain tile.
+        var img = a.image ? '<div class="feature-img" style="background-image:url(\'' + esc(a.image) + '\')"></div>' :
+          '<div class="feature-img feature-img-plain">' + icon(TYPES.article.icon) + "</div>";
+        return '<a class="feature" href="' + url(a) + '">' + img + "<h3>" + esc(tr.title) + "</h3><p>" +
+          esc(tr.excerpt || tr.english || summary(tr.body[0], 140)) + "</p></a>";
+      }).join("");
+  }
+
+  /* ---------- home page: hero shows the spotlight article ---------- */
   var hero = document.getElementById("home-hero");
   if (hero) {
-    var f = ARTICLES.filter(function (a) { return a.type === "article" && a.featured; })[0];
+    var f = ARTICLES.filter(function (a) { return a.type === "article" && a.spotlight; })[0];
     if (f) {
       var ft = I18N.art(f);
       hero.innerHTML = '<div class="hero-media" style="background-image:url(\'' + esc(f.image || "") + '\')"></div>' +
-        '<div class="hero-caption"><p class="hero-kicker">' + esc(T("home.kicker")) + "</p><h1>" + esc(ft.title) + "</h1>" +
+        '<div class="hero-caption"><p class="hero-kicker">' + esc(T("home.kicker")) + '</p><h1><a class="hero-title" href="' + url(f) + '">' + esc(ft.title) + "</a></h1>" +
         "<p>" + esc(ft.excerpt || ft.body[0]) + "</p>" +
         '<a class="btn btn-primary" href="' + url(f) + '">' + esc(T("home.read")) + "</a></div>";
     }
@@ -451,9 +465,16 @@
     document.title = tr.title + " | Pathan Tayar";
     var playable = a.type === "media" && a.file && MD.kind(a.file);
     var local = a.file && !/^https?:/i.test(a.file);
-    page.innerHTML = (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
+    // Blog articles (type "article") with a photo get the same photo header as the charity and search pages.
+    var blogHero = a.type === "article" && a.image;
+    if (blogHero) page.classList.add("blog");
+    page.innerHTML = (blogHero ?
+        '<header class="cpage-hero"><img src="' + esc(a.image) + '" alt=""><div class="cpage-hero-text">' +
+        '<span class="cpage-ico">' + icon(TYPES.article.icon) + "</span><h1>" + esc(tr.title) + "</h1>" +
+        (tr.english ? '<p class="page-sub">' + esc(tr.english) + "</p>" : "") + "</div></header>" :
+      (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
       "<h1>" + esc(tr.title) + "</h1>" +
-      '<p class="page-sub">' + esc(tr.english) + "</p>" +
+      '<p class="page-sub">' + esc(tr.english) + "</p>") +
       (playable ? MD.player(a.file, "", a.poster || a.image) : "") +
       '<div class="page-body">' + MD.html(tr.md) + "</div>" +
       (a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(a.file) + '" download>' +

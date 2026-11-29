@@ -36,7 +36,7 @@ LANG_DATA.es = {
     "lang.title": "Elija un idioma",
     "lang.close": "Cerrar",
 
-    "home.kicker": "Artículo destacado",
+    "home.kicker": "Artículo en primer plano",
     "home.read": "Leer el artículo",
     "home.featured": "Destacados",
     "home.more": "Ver más",

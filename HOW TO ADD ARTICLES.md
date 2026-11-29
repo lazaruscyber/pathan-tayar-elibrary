@@ -31,8 +31,9 @@ Details you can use at the top:
 | `title` | the Pāli title |
 | `english` | the English rendering shown under the title |
 | `image` | optional photo address shown at the top |
-| `excerpt` | optional short text, used when the article is featured on the home page |
-| `featured` | `true` on the one article shown in the home page hero |
+| `excerpt` | optional short text, used when the article is shown on the home page (Spotlight or Featured) |
+| `spotlight` | `true` on the one blog article shown at the top of the home page (Spotlight article) |
+| `featured` | `1`, `2` or `3` on the blog articles shown in the home page Featured section, in that order |
 | `file` | for books: the file to download, for example `books/milindapanha.pdf`. For media: the audio or video file, for example `media/sirasmin-gatha.mp3`. It plays at the top of the page and gets a download button. A YouTube link also works (it plays, but has no download button) |
 | `poster` | for videos: optional picture shown before the video plays |
 | `filetype` | optional, for example `PDF` (taken from the file name if left out) |
@@ -46,7 +47,7 @@ Details you can use at the top:
 - `![description](img/photo.jpg)` for a picture
 - `![caption](media/talk.mp3)` on its own line for an audio player, `![caption](media/talk.mp4)` for a video player, or `![caption](https://www.youtube.com/watch?v=...)` for a YouTube video. Audio: mp3, m4a, ogg, wav. Video: mp4, webm
 - Lines starting with `- ` make a list, `1. ` a numbered list
-- A line starting with `> ` is a quotation
+- A line starting with `> ` is a quotation. Several `> ` lines in a row make one quotation, each on its own line (for example the Pāli, then the English)
 - `---` on its own line draws a divider
 
 ## 4. Translations (optional)

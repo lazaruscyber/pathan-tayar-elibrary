@@ -58,7 +58,7 @@ var EN = {
   "lang.title": "Choose a language",
   "lang.close": "Close",
 
-  "home.kicker": "Featured article",
+  "home.kicker": "Spotlight article",
   "home.read": "Read the Article",
   "home.featured": "Featured",
   "home.more": "See More",

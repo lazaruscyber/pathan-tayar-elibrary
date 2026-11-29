@@ -36,7 +36,7 @@ LANG_DATA.fr = {
     "lang.title": "Choisissez une langue",
     "lang.close": "Fermer",
 
-    "home.kicker": "Article à la une",
+    "home.kicker": "Article à l’honneur",
     "home.read": "Lire l’article",
     "home.featured": "À la une",
     "home.more": "Voir plus",

@@ -5,7 +5,7 @@ title: The Three Baskets
 english: An introduction to the Tipiṭaka
 excerpt: The teaching of the Buddha has been preserved in Pāli in three collections. Here is how they are arranged, and how they were first recited.
 image: https://images.unsplash.com/photo-1790873021882-5ec9afb99ef5?w=1800&q=72&auto=format&fit=crop
-featured: true
+spotlight: true
 ---
 The teaching of the Buddha has been preserved in the Pāli language in a collection called the Tipiṭaka, the Three Baskets.
 

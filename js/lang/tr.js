@@ -36,7 +36,7 @@ LANG_DATA.tr = {
     "lang.title": "Bir dil seçin",
     "lang.close": "Kapat",
 
-    "home.kicker": "Öne çıkan makale",
+    "home.kicker": "Odaktaki makale",
     "home.read": "Makaleyi oku",
     "home.featured": "Öne çıkanlar",
     "home.more": "Daha fazla",

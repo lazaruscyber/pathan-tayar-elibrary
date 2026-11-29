@@ -36,7 +36,7 @@ LANG_DATA.pt = {
     "lang.title": "Escolha um idioma",
     "lang.close": "Fechar",
 
-    "home.kicker": "Artigo em destaque",
+    "home.kicker": "Artigo em foco",
     "home.read": "Ler o artigo",
     "home.featured": "Destaques",
     "home.more": "Ver mais",
