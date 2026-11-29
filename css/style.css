@@ -610,6 +610,9 @@ html[lang="ur"] .main-nav, html[lang="ur"] .lang-link, html[lang="ur"] .hdr-sear
 /* Search page: the same photo header as the charity pages, flush under the menu. */
 .section.lib-section { padding-top: 0; }
 .lib-hero { margin-bottom: 28px; }
+.lib-hero .lib-hero-img { transition: opacity 0.45s ease; }
+.lib-hero .lib-hero-img.fading { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .lib-hero .lib-hero-img { transition: none; } }
 .lib-hero h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; }
 .lib-section .lib-head p { margin-top: 0; }
 

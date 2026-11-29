@@ -311,7 +311,32 @@
       groupRow.innerHTML = groups.map(function (k) { return chip("group", k, groupName(k), ticked(k)); }).join("");
     }
 
+    // Header photo and icon follow the chosen type; the new photo fades in over the old one.
+    var hero = document.querySelector(".lib-hero"), heroIco = document.getElementById("lib-hero-ico");
+    function drawHero() {
+      if (!hero) return;
+      var first = !drawHero.done;
+      drawHero.done = true;
+      var src = (state.t !== "all" && TYPES[state.t].image) || (typeof LIB_IMAGE !== "undefined" && LIB_IMAGE);
+      var imgs = hero.querySelectorAll(".lib-hero-img"), top = imgs[imgs.length - 1];
+      if (heroIco) heroIco.innerHTML = icon(state.t === "all" ? "search" : TYPES[state.t].icon);
+      if (!src || top.getAttribute("src") === src) return;
+      if (first) { top.src = src; return; }
+      var next = document.createElement("img");
+      next.className = "lib-hero-img fading";
+      next.alt = "";
+      next.onload = next.onerror = function () {
+        requestAnimationFrame(function () { next.classList.remove("fading"); });
+        setTimeout(function () {
+          hero.querySelectorAll(".lib-hero-img").forEach(function (i) { if (i !== next && i.compareDocumentPosition(next) & 4) i.remove(); });
+        }, 500);
+      };
+      next.src = src;
+      top.after(next);
+    }
+
     function render() {
+      drawHero();
       var q = plain(state.q.trim());
       var items = ARTICLES.filter(function (a) {
         if (state.t !== "all" && a.type !== state.t) return false;

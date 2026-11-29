@@ -26,6 +26,7 @@
 */
 const TYPES = {
   article: {
+    image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1800&q=72&auto=format&fit=crop",
     icon: "article",
     name: "Articles",
     singular: "Article",
@@ -37,6 +38,7 @@ const TYPES = {
     }
   },
   book: {
+    image: "https://images.unsplash.com/photo-1647288020413-dc15f04ce1a2?w=1800&q=72&auto=format&fit=crop",
     icon: "books",
     name: "Books",
     singular: "Book",
@@ -50,6 +52,7 @@ const TYPES = {
     }
   },
   encyclopedia: {
+    image: "https://images.unsplash.com/photo-1795451339531-5525c8f8ac67?w=1800&q=72&auto=format&fit=crop",
     icon: "encyclopedia",
     name: "Encyclopedia",
     singular: "Encyclopedia article",
@@ -63,6 +66,7 @@ const TYPES = {
     }
   },
   media: {
+    image: "https://images.unsplash.com/photo-1545925445-951b44952541?w=1800&q=72&auto=format&fit=crop",
     icon: "media",
     name: "Media",
     singular: "Media",
@@ -74,7 +78,10 @@ const TYPES = {
     }
   }
 };
+/* Header photo on the search page when "Everything" is chosen (each type above has its own "image"). */
+var LIB_IMAGE = "https://images.unsplash.com/photo-1700145872464-4beb41df93a3?w=1800&q=72&auto=format&fit=crop";
 /*
+    - image:           header photo on the search page when this type is chosen
     - menu: false      keeps a type out of the Library dropdown (it still appears in search and the footer)
   A media article plays its "file" (audio or video) at the top of the page and offers it to download.
 */
