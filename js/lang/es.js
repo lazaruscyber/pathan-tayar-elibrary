@@ -1,5 +1,6 @@
 LANG_DATA.es = {
   ui: {
+    "meta.description": "Una biblioteca gratuita del Dhamma Theravāda ortodoxo: artículos, libros y grabaciones del Tipiṭaka Pāli y sus comentarios, en ocho idiomas.",
     "opt.button": "Opciones",
     "opt.title": "Opciones del sitio",
     "opt.language": "Idioma",

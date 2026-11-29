@@ -1,6 +1,7 @@
 /* Hindi written in Latin (Roman) script */
 LANG_DATA.hi = {
   ui: {
+    "meta.description": "Paramparaagat Theravāda Dhamma ka ek nishulk pustakalay: Pāli Tipiṭaka aur uski aṭṭhakathāon se lekh, pustakein aur recordings, aath bhaashaon mein.",
     "opt.button": "Vikalp",
     "opt.title": "Site ke vikalp",
     "opt.language": "Bhaasha",

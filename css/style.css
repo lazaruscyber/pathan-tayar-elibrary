@@ -39,7 +39,7 @@
   --robe-tint-2: #e8ddd9;
   --line: rgba(30, 26, 25, 0.14);
   --sans: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-  --box: 1200px;
+  --box: 1500px;
   --top-h: 64px;
   --nav-h: 56px;
 }
@@ -234,7 +234,7 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 
 /* ---------- Inner pages ---------- */
 .section { padding: 48px 0 64px; }
-.wrap { max-width: 1000px; margin: 0 auto; padding: 0 40px; }
+.wrap { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
 .section h2 { font-size: 2rem; font-weight: 700; }
 .small { font-size: 0.92rem; }
 .muted { color: var(--sheen); }
@@ -599,7 +599,7 @@ html[lang="ur"] .main-nav, html[lang="ur"] .lang-link, html[lang="ur"] .hdr-sear
 @media (max-width: 900px) { .mi-ico { width: 30px; height: 30px; } }
 
 /* ---------- Pages from the pages folder ---------- */
-.page.cpage { max-width: 980px; padding-top: 0; }
+.page.cpage { max-width: 1180px; padding-top: 0; }
 .cpage-hero { position: relative; margin: 0 -40px 40px; min-height: 340px; display: flex; align-items: flex-end; overflow: hidden; background: var(--lid-d42); }
 .cpage-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cpage-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 23, 22, 0.15) 0%, rgba(27, 23, 22, 0.55) 55%, rgba(27, 23, 22, 0.95) 100%); }
@@ -613,7 +613,7 @@ html[lang="ur"] .main-nav, html[lang="ur"] .lang-link, html[lang="ur"] .hdr-sear
 .cpage .page-body h2 { position: relative; margin-top: 2.2em; padding-top: 1.1em; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 @media (max-width: 600px) { .cpage-hero { margin: 0 -20px 28px; min-height: 240px; } .cpage-hero-text { padding: 0 20px 24px; } }
 /* Blog articles: the same photo header as the charity pages; the text keeps the usual article width. */
-.page.blog { max-width: 980px; padding-top: 0; }
+.page.blog { max-width: 1180px; padding-top: 0; }
 .page.blog .page-body, .page.blog .dl { max-width: 760px; margin-inline: auto; }
 .page.blog .cpage-hero h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
 /* Search page: the same photo header as the charity pages, flush under the menu. */
@@ -828,7 +828,7 @@ html[lang="ur"] .opt-tab-text { line-height: 1.9; }
 .byline-ico img, .profile-ico img { width: 100%; height: 100%; object-fit: cover; }
 .byline-name, .byline-name:hover { color: #f1e9e6; font-weight: 700; text-decoration: none; }
 .byline-name:hover, .byline-name:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
-.page.author-page { max-width: 980px; }
+.page.author-page { max-width: 1180px; }
 .profile { display: flex; align-items: center; gap: 24px; margin-bottom: 26px; }
 .profile-ico { width: 96px; height: 96px; }
 .profile-ico .ico { width: 52px; height: 52px; }
@@ -844,3 +844,25 @@ html[lang="ur"] .opt-tab-text { line-height: 1.9; }
 .hero-credit { position: absolute; z-index: 1; right: 12px; top: 10px; padding: 3px 8px; font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); background: rgba(0, 0, 0, 0.4); text-decoration: none; }
 a.hero-credit:hover { color: #fff; text-decoration: underline; }
 [dir="rtl"] .hero-credit { right: auto; left: 12px; }
+
+/* Library page fills the full width of the site frame */
+.lib-section .wrap { max-width: none; padding: 0 88px; }
+.lib-section .lib-hero { margin: 0 -88px 32px; }
+.lib-section .lib-hero .cpage-hero-text { padding-left: 88px; padding-right: 88px; }
+@media (max-width: 900px) {
+  .lib-section .wrap { padding: 0 20px; }
+  .lib-section .lib-hero { margin: 0 -20px 24px; }
+  .lib-section .lib-hero .cpage-hero-text { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Small screens: keep Options, language and the menu button inside the header */
+@media (max-width: 900px) {
+  .hdr-top .box { gap: 4px; padding-right: 10px; }
+  .opt-link, .lang-link { padding: 0 8px; height: 40px; }
+  .opt-link + .lang-link { border-left: 0; }
+  .nav-toggle { margin-left: 6px; }
+}
+@media (max-width: 480px) {
+  .site-title { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .opt-link, .lang-link { padding: 0 6px; }
+}

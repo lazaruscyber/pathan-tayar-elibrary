@@ -1,5 +1,6 @@
 LANG_DATA.tr = {
   ui: {
+    "meta.description": "Ortodoks Theravāda Dhamma’sının ücretsiz kütüphanesi: Pāli Tipiṭaka’dan ve yorumlarından makaleler, kitaplar ve kayıtlar, sekiz dilde.",
     "opt.button": "Seçenekler",
     "opt.title": "Site Seçenekleri",
     "opt.language": "Dil",

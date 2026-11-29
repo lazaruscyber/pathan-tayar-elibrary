@@ -121,18 +121,18 @@
   document.querySelectorAll(".opt-link").forEach(function (b) { b.addEventListener("click", function () { openOpts("language"); }); });
   document.querySelectorAll(".lang-link").forEach(function (b) { b.addEventListener("click", function () { openOpts("language"); }); });
   opts.addEventListener("click", function (e) {
-    var g = e.target.closest("[data-go]"); if (g) { show(g.dataset.go); return; }
-    var l = e.target.closest("[data-lang]"); if (l) { if (l.dataset.lang === I18N.lang.code) closeOpts(); else I18N.set(l.dataset.lang); return; }
-    var z = e.target.closest("[data-size]"); if (z) { if (z.dataset.size === I18N.size()) closeOpts(); else I18N.setSize(z.dataset.size); return; }
+    var g = e.target.closest("button[data-go]"); if (g) { show(g.dataset.go); return; }
+    var l = e.target.closest("button[data-lang]"); if (l) { if (l.dataset.lang === I18N.lang.code) closeOpts(); else I18N.set(l.dataset.lang); return; }
+    var z = e.target.closest("button[data-size]"); if (z) { if (z.dataset.size === I18N.size()) closeOpts(); else I18N.setSize(z.dataset.size); return; }
     if (e.target === opts || e.target.closest(".opt-close")) closeOpts();
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !opts.hidden) closeOpts(); });
 
 
   /* ---------- navigation: dropdown panels ---------- */
-  var onPage = /(^|\/)page\.html$/.test(location.pathname);
-  var here = onPage ? null : new URLSearchParams(location.search).get("id");
-  var herePage = onPage ? new URLSearchParams(location.search).get("id") : null;
+  var onPage = I18N.route() === "page";
+  var here = onPage ? null : I18N.pageId();
+  var herePage = onPage ? I18N.pageId() : null;
   function megaItem(href, kicker, title, sub, i, current, ic) {
     return '<li style="--i:' + i + '"><a class="mega-item' + (ic ? " has-ico" : "") + '" href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" +
       (ic ? '<span class="mi-ico">' + icon(ic) + "</span>" : "") +
@@ -405,7 +405,7 @@
   /* ---------- custom page (from the pages folder) ---------- */
   var cpage = document.getElementById("custom-page");
   if (cpage) {
-    var pg = getPage(new URLSearchParams(location.search).get("id"));
+    var pg = getPage(I18N.pageId());
     if (!pg) {
       cpage.innerHTML = "<h1>" + esc(T("art.notfound")) + "</h1><p>" + esc(T("art.notfound.text")) + "</p>";
     } else {
@@ -434,7 +434,7 @@
         data[el.name] = el.value.trim();
         lines.push(el.name + ": " + el.value.trim());
       });
-      var subject = f.dataset.subject + " (" + location.pathname.split("/").pop() + ")";
+      var subject = f.dataset.subject + " (" + (location.pathname.split("/").filter(Boolean).join("/") || "home") + ")";
       if (location.protocol === "file:") {
         location.href = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
         status.textContent = T("form.mail");
@@ -472,7 +472,7 @@
   }
   var prof = document.getElementById("author-page");
   if (prof) {
-    var au = getAuthor(new URLSearchParams(location.search).get("id"));
+    var au = getAuthor(I18N.pageId());
     if (!au) {
       prof.innerHTML = "<h1>" + esc(T("author.notfound")) + "</h1>";
     } else {
@@ -491,7 +491,7 @@
   /* ---------- article page: a plain single-column page ---------- */
   var page = document.getElementById("article");
   if (page) {
-    var a = byId(new URLSearchParams(location.search).get("id"));
+    var a = byId(I18N.pageId());
     if (!a) {
       page.innerHTML = "<h1>" + esc(T("art.notfound")) + "</h1><p>" + esc(T("art.notfound.text")) + "</p>";
       return;

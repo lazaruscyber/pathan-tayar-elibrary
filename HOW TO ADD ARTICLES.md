@@ -177,3 +177,11 @@ When you add a book or recording:
 2. Upload the same file to the R2 bucket, into the folder with the same name (`books` or `media`), with exactly the same file name. The live site fetches it from there.
 
 The address is set once, as `FILE_HOST` at the top of `js/articles.js`.
+
+# Link previews and search engines
+
+Every article, page and author automatically gets its own preview (for Discord, WhatsApp, X and others) and search engine data when Cloudflare builds the site. Nothing extra is needed.
+
+- The preview title and text come from `title`, `english` and `excerpt` (or the first lines of the text).
+- The preview picture is the `image:` of the article or page. Without one, the Pathan Tayar card is used.
+- Online, pages have clean addresses such as `pathantayar.com/article/depression/` or `pathantayar.com/es/article/depression/`. Links written as `article.html?id=...` in markdown keep working.

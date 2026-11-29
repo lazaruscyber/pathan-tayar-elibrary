@@ -52,6 +52,7 @@ var EN = {
   "ts.small": "Small",
   "ts.default": "Default",
   "ts.large": "Large",
+  "meta.description": "A free library of orthodox Theravāda Dhamma: articles, books and recordings from the Pāli Tipiṭaka and its commentaries, in eight languages.",
   "menu.browse": "Browse",
   "menu.browse.text": "Search everything",
   "nav.browse": "Browse / Search Everything",
@@ -128,7 +129,12 @@ var I18N = (function () {
   function fromUrl(k) { var r = new RegExp("[?&]" + k + "=([a-z]{1,2})").exec(location.search); return r && r[1]; }
   function fromName(k) { var r = new RegExp("(?:^|;)pt-" + k + "=([a-z]{1,2})").exec(window.name || ""); return r && r[1]; }
   function fromStore(k) { try { return localStorage.getItem("pt-" + k); } catch (e) { return null; } }
-  var urlLang = fromUrl("lang");
+  // Online, every page has a clean address made by tools/publish.js, such as
+  // /article/depression/ or /es/article/depression/. The page's own language and
+  // id are written on the <html> element (data-lang, data-route, data-id).
+  var R = document.documentElement.dataset || {};
+  var clean = location.protocol !== "file:";
+  var urlLang = R.lang || fromUrl("lang");
   var code = valid(urlLang) || valid(fromName("lang")) || valid(fromStore("lang")) || "en";
   var tsUrl = fromUrl("ts");
   var size = [tsUrl, urlLang ? null : fromName("ts"), urlLang ? null : fromStore("ts")].filter(function (x) { return SIZES.indexOf(x) >= 0; })[0] || "m";
@@ -139,8 +145,40 @@ var I18N = (function () {
   remember();
   if (size !== "m") document.documentElement.classList.add("ts-" + size);
 
+  var ROUTES = { index: 1, library: 1, article: 1, page: 1, author: 1 };
+  function cleanUrl(href) {
+    var hash = "", i = href.indexOf("#");
+    if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
+    var m = /^\/?([a-z]+)\.html(?:\?(.*))?$/.exec(href);
+    if (!m || !ROUTES[m[1]]) return null;
+    var q = new URLSearchParams(m[2] || ""), id = q.get("id");
+    q.delete("id"); q.delete("lang"); q.delete("ts");
+    if (size !== "m") q.set("ts", size);
+    var path = (code === "en" ? "" : "/" + code) + "/";
+    if (m[1] === "library") path += "library/";
+    else if (m[1] !== "index") { if (!id) return null; path += m[1] + "/" + encodeURIComponent(id) + "/"; }
+    var qs = q.toString();
+    return path + (qs ? "?" + qs : "") + hash;
+  }
+  // The page file name. Cloudflare drops ".html" from addresses (/article?id=x),
+  // so add it back when it is missing.
+  function fileName() {
+    var f = location.pathname.split("/").pop() || "index.html";
+    return /\./.test(f) ? f : f + ".html";
+  }
+  // The current page as a plain address such as "article.html?id=depression".
+  function logical() {
+    if (R.route) {
+      var q = new URLSearchParams(location.search);
+      if (R.id) q.set("id", R.id);
+      var qs = q.toString();
+      return (R.route === "home" ? "index" : R.route) + ".html" + (qs ? "?" + qs : "");
+    }
+    return fileName() + location.search;
+  }
   function withOpts(href) {
     if (!href || /^(?:[a-z]+:|\/\/|#)/i.test(href) || !/\.html(?:[?#]|$)/.test(href)) return href;
+    if (clean) { var c = cleanUrl(href); if (c) return c; }
     var hash = "", i = href.indexOf("#");
     if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
     href = href.replace(/([?&])(lang|ts)=[a-z]{1,2}(&|$)/g, "$1").replace(/([?&])(lang|ts)=[a-z]{1,2}(&|$)/g, "$1").replace(/[?&]+$/, "");
@@ -160,8 +198,13 @@ var I18N = (function () {
   });
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("a[href]").forEach(function (l) { l.setAttribute("href", withLang(l.getAttribute("href"))); });
+    if (clean && !R.route) {
+      // An old address such as article.html?id=x: go to its clean address.
+      var to = cleanUrl(logical());
+      if (to) { location.replace(to + location.hash); return; }
+    }
     if (history.replaceState) {
-      try { history.replaceState(null, "", withOpts(location.pathname.split("/").pop() + location.search) + location.hash); } catch (e) {}
+      try { history.replaceState(null, "", withOpts(logical()) + location.hash); } catch (e) {}
     }
   });
   document.addEventListener("submit", function (e) {
@@ -175,7 +218,7 @@ var I18N = (function () {
       }
     });
   }, true);
-  function reload() { remember(); location.href = withOpts(location.pathname.split("/").pop() + location.search) + location.hash; }
+  function reload() { remember(); location.href = withOpts(logical()) + location.hash; }
   var lang = LANGS[0];
   for (var j = 0; j < LANGS.length; j++) if (LANGS[j].code === code) lang = LANGS[j];
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
@@ -206,6 +249,8 @@ var I18N = (function () {
       };
     },
     size: function () { return size; },
+    pageId: function () { return R.id || new URLSearchParams(location.search).get("id"); },
+    route: function () { return R.route || fileName().replace(/\.html$/, ""); },
     set: function (c) { code = c; reload(); },
     setSize: function (z) { if (SIZES.indexOf(z) >= 0) { size = z; reload(); } }
   };
