@@ -1,0 +1,418 @@
+/* Pathan Tayar Dhamma E-Library: page behaviour (no libraries). */
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Strip diacritics so "patthana" finds "Paṭṭhāna".
+  function plain(s) {
+    return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+  function byId(id) {
+    for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].id === id) return ARTICLES[i];
+    return null;
+  }
+  var T = I18N.t;
+  function typeName(k) { return T("type." + k); }
+  function typeOne(k) { return T("type." + k + ".one"); }
+  function groupName(g) { return T("group." + g); }
+  function url(a) { return "article.html?id=" + encodeURIComponent(a.id); }
+  function libUrl(t, g) { return "library.html?t=" + t + (g ? "&g=" + g : ""); }
+  function groupOf(a) { return TYPES[a.type].groups[a.group]; }
+  function firstLetter(a) { return plain(a.title).charAt(0).toUpperCase(); }
+  function byTitle(a, b) { return plain(a.title).localeCompare(plain(b.title)); }
+  function summary(text, max) {
+    if (text.length <= max) return text;
+    var cut = text.slice(0, max);
+    return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+  }
+  function card(a, max, showType) {
+    var tr = I18N.art(a);
+    var tag = showType ? '<div class="tag">' + esc(typeOne(a.type)) + "</div>" : "";
+    return '<article class="card ruled">' + tag + '<h3><a href="' + url(a) + '">' + esc(tr.title) + "</a></h3>" +
+      '<div class="meta">' + esc(tr.english) + "</div><p>" + esc(summary(tr.body[0], max || 200)) + "</p></article>";
+  }
+  function searchText(a) {
+    var tr = I18N.art(a);
+    var parts = [a.title, a.english, tr.title, tr.english].concat(a.body, tr.body);
+    return plain(parts.join(" "));
+  }
+
+  /* ---------- language: fixed text on the page ---------- */
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = T(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.placeholder = T(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
+  if (I18N.lang.dir) {
+    document.querySelectorAll("main, .site-footer").forEach(function (el) { el.setAttribute("dir", "rtl"); });
+  }
+
+  /* ---------- Site Options: language, text size ---------- */
+  var cur = document.getElementById("lang-current");
+  if (cur) cur.textContent = I18N.lang.name;
+  var SVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+  var IC = {
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    text: '<path d="M4 18 9 6l5 12M5.8 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/>',
+    chev: '<path d="m9 6 6 6-6 6"/>',
+    back: '<path d="m15 6-6 6 6 6"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  var rtl = !!I18N.lang.dir;
+  var nameIn = function (loc, c) { try { return new Intl.DisplayNames([loc], { type: "language" }).of(c); } catch (e) { return ""; } };
+  var uiLoc = I18N.lang.code === "hi" ? "hi-Latn" : I18N.lang.code;
+  var sizeName = { s: T("ts.small"), m: T("ts.default"), l: T("ts.large") };
+  var opts = document.createElement("div");
+  opts.className = "opt-modal";
+  opts.hidden = true;
+  function tab(go, ic, label, value) {
+    return '<button type="button" class="opt-tab" data-go="' + go + '"><span class="opt-ico">' + SVG(ic) + '</span><span class="opt-tab-text"><span class="opt-label">' +
+      esc(label) + '</span><span class="opt-value">' + esc(value) + "</span></span></button>";
+  }
+  opts.innerHTML = '<div class="opt-box" role="dialog" aria-modal="true" aria-labelledby="opt-title"' + (rtl ? ' dir="rtl"' : "") + ">" +
+    '<aside class="opt-side"><h2 id="opt-title">' + esc(T("opt.title")) + "</h2>" +
+      tab("language", IC.globe, T("opt.language"), I18N.lang.name) + tab("textsize", IC.text, T("opt.textsize"), sizeName[I18N.size()]) +
+    "</aside>" +
+    '<div class="opt-main"><button type="button" class="opt-close" aria-label="' + esc(T("lang.close")) + '">' + SVG(IC.close) + "</button>" +
+      '<section class="opt-view" data-view="language"><h3>' + esc(T("opt.language")) + "</h3>" +
+        '<div class="opt-search">' + SVG(IC.search) + '<input type="search" placeholder="' + esc(T("lang.search")) + '" aria-label="' + esc(T("lang.search")) + '" autocomplete="off"></div>' +
+        '<ul class="opt-langs">' + LANGS.map(function (l) {
+          var local = nameIn(uiLoc, l.code), en = nameIn("en", l.code);
+          var key = [l.name, local, en, l.code].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+          var on = l.code === I18N.lang.code;
+          return '<li data-key="' + esc(key) + '"><button type="button" data-lang="' + l.code + '"' + (on ? ' class="active" aria-current="true"' : "") + ">" +
+            '<span class="ol-native" lang="' + l.code + '"' + (l.dir ? ' dir="rtl"' : "") + ">" + esc(l.name) + "</span>" +
+            '<span class="ol-local">' + esc(local && local.toLowerCase() !== l.name.toLowerCase() ? local : " ") + "</span>" +
+            (on ? '<span class="ol-check">' + SVG(IC.check) + "</span>" : "") + "</button></li>";
+        }).join("") + '</ul><p class="opt-empty" hidden>' + esc(T("lang.none")) + "</p></section>" +
+      '<section class="opt-view" data-view="textsize"><h3>' + esc(T("opt.textsize")) + '</h3><ul class="opt-sizes">' +
+        ["s", "m", "l"].map(function (z) {
+          var on = z === I18N.size();
+          return '<li><button type="button" data-size="' + z + '"' + (on ? ' class="active" aria-current="true"' : "") + '><span class="os-sample os-' + z + '">Aa</span><span class="opt-label">' +
+            esc(sizeName[z]) + "</span>" + (on ? '<span class="ol-check">' + SVG(IC.check) + "</span>" : "") + "</button></li>";
+        }).join("") + "</ul></section>" +
+    "</div></div>";
+  document.body.appendChild(opts);
+  var langSearch = opts.querySelector(".opt-search input");
+  function show(view) {
+    opts.querySelectorAll(".opt-view").forEach(function (v) { v.classList.toggle("on", v.dataset.view === view); });
+    opts.querySelectorAll(".opt-tab").forEach(function (t) { var on = t.dataset.go === view; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on ? "true" : "false"); });
+    if (view === "language") { langSearch.value = ""; filterLangs(""); setTimeout(function () { langSearch.focus(); }, 60); }
+    else { var f = opts.querySelector('.opt-view[data-view="' + view + '"] .active'); if (f) setTimeout(function () { f.focus(); }, 60); }
+  }
+  function openOpts(view) { opts.hidden = false; requestAnimationFrame(function () { opts.classList.add("open"); }); show(view || "language"); document.documentElement.classList.add("opt-lock"); }
+  function closeOpts() { opts.classList.remove("open"); document.documentElement.classList.remove("opt-lock"); setTimeout(function () { opts.hidden = true; }, 220); }
+  function filterLangs(q) {
+    q = q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+    var n = 0;
+    opts.querySelectorAll(".opt-langs li").forEach(function (li) { var m = !q || li.dataset.key.indexOf(q) >= 0; li.hidden = !m; if (m) n++; });
+    opts.querySelector(".opt-empty").hidden = n > 0;
+  }
+  langSearch.addEventListener("input", function () { filterLangs(langSearch.value); });
+  langSearch.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { var b = opts.querySelector(".opt-langs li:not([hidden]) button"); if (b) b.click(); }
+  });
+  document.querySelectorAll(".opt-link").forEach(function (b) { b.addEventListener("click", function () { openOpts("language"); }); });
+  document.querySelectorAll(".lang-link").forEach(function (b) { b.addEventListener("click", function () { openOpts("language"); }); });
+  opts.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"); if (g) { show(g.dataset.go); return; }
+    var l = e.target.closest("[data-lang]"); if (l) { if (l.dataset.lang === I18N.lang.code) closeOpts(); else I18N.set(l.dataset.lang); return; }
+    var z = e.target.closest("[data-size]"); if (z) { if (z.dataset.size === I18N.size()) closeOpts(); else I18N.setSize(z.dataset.size); return; }
+    if (e.target === opts || e.target.closest(".opt-close")) closeOpts();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !opts.hidden) closeOpts(); });
+
+
+  /* ---------- navigation: dropdown panels ---------- */
+  var onPage = /(^|\/)page\.html$/.test(location.pathname);
+  var here = onPage ? null : new URLSearchParams(location.search).get("id");
+  var herePage = onPage ? new URLSearchParams(location.search).get("id") : null;
+  function megaItem(href, kicker, title, sub, i, current, ic) {
+    return '<li style="--i:' + i + '"><a class="mega-item' + (ic ? " has-ico" : "") + '" href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" +
+      (ic ? '<span class="mi-ico">' + icon(ic) + "</span>" : "") +
+      (kicker ? '<span class="mi-kicker">' + esc(kicker) + "</span>" : "") +
+      '<span class="mi-title">' + esc(title).replace("Paṭiccasamuppāda", "Paṭicca&shy;samuppāda") + "</span>" +
+      (sub ? '<span class="mi-sub">' + esc(sub) + "</span>" : "") + "</a></li>";
+  }
+  function articleItems(ids) {
+    return ids.map(function (id, i) {
+      var a = ARTICLES.find(function (x) { return x.id === id; });
+      if (!a) return "";
+      var tr = I18N.art(a);
+      return megaItem("article.html?id=" + encodeURIComponent(a.id), "", tr.title, tr.english, i, here === a.id);
+    }).join("");
+  }
+  var menuItems = {
+    library: function () {
+      var out = megaItem("library.html", "", T("menu.browse"), T("menu.browse.text"), 0, false, "search");
+      Object.keys(TYPES).forEach(function (k, i) {
+        out += megaItem(libUrl(k), "", typeName(k), T("type." + k + ".blurb"), i + 1, false, TYPES[k].icon);
+      });
+      return out;
+    },
+    teachings: function () {
+      return MENUS.teachings.map(function (m, i) {
+        var href = m.href || "article.html?id=" + encodeURIComponent(m.id);
+        return megaItem(href, "", T(m.label), "", i, m.id && here === m.id, m.icon);
+      }).join("");
+    },
+    charity: function () {
+      return MENUS.charity.map(function (m, i) {
+        var pg = getPage(m.page);
+        return pg ? megaItem("page.html?id=" + encodeURIComponent(pg.id), "", pg.title, "", i, herePage === pg.id, pg.icon) : "";
+      }).join("");
+    }
+  };
+  document.querySelectorAll(".main-nav li.mega").forEach(function (li) {
+    var key = li.dataset.menu, panel = li.querySelector(".mega-panel");
+    if (I18N.lang.dir) panel.setAttribute("dir", "rtl");
+    panel.innerHTML = '<div class="box mega-inner"><div class="mega-intro"><p class="mega-name">' + esc(T("nav." + key)) +
+      '</p><p class="mega-text">' + esc(T("menu." + key)) + '</p></div><ul class="mega-list">' + menuItems[key]() + "</ul></div>";
+    if (panel.querySelector('[aria-current="page"]')) li.classList.add("current");
+  });
+
+  /* ---------- navigation behaviour ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector(".main-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  function closeMenus(except) {
+    document.querySelectorAll(".main-nav li.mega.open").forEach(function (o) {
+      if (o === except) return;
+      o.classList.remove("open");
+      o.querySelector("button.drop").setAttribute("aria-expanded", "false");
+    });
+    if (!except && nav) nav.classList.remove("has-open");
+  }
+  document.querySelectorAll(".main-nav li.mega > button.drop").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var li = btn.parentElement, open = !li.classList.contains("open");
+      closeMenus(li);
+      li.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("has-open", open);
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".mega-panel")) closeMenus(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var o = document.querySelector(".main-nav li.mega.open");
+    if (o) { closeMenus(); o.querySelector("button.drop").focus(); }
+  });
+
+  /* ---------- footer: one column per article type ---------- */
+  var footLib = document.getElementById("footer-library");
+  var footAnchor = document.getElementById("footer-types-anchor");
+  if (footLib && footAnchor) {
+    Object.keys(TYPES).forEach(function (k) {
+      var t = TYPES[k];
+      footLib.insertAdjacentHTML("beforeend", '<li><a href="' + libUrl(k) + '">' + esc(typeName(k)) + "</a></li>");
+      var col = document.createElement("div");
+      col.className = "ft-col";
+      col.innerHTML = "<h3>" + esc(typeName(k)) + "</h3><ul>" + Object.keys(t.groups).map(function (g) {
+        return '<li><a href="' + libUrl(k, g) + '">' + esc(groupName(g)) + "</a></li>";
+      }).join("") + "</ul>";
+      footAnchor.parentNode.insertBefore(col, footAnchor);
+    });
+    footAnchor.parentNode.removeChild(footAnchor);
+  }
+  var footMenus = document.getElementById("footer-menus-anchor");
+  if (footMenus) {
+    ["teachings", "charity"].forEach(function (key) {
+      var col = document.createElement("div");
+      col.className = "ft-col";
+      col.innerHTML = "<h3>" + esc(T("nav." + key)) + "</h3><ul>" + MENUS[key].map(function (m) {
+        if (m.page) { var pg = getPage(m.page); return pg ? '<li><a href="page.html?id=' + encodeURIComponent(pg.id) + '">' + esc(pg.title) + "</a></li>" : ""; }
+        if (typeof m === "object") return '<li><a href="' + (m.href || "article.html?id=" + encodeURIComponent(m.id)) + '">' + esc(T(m.label)) + "</a></li>";
+        var a = ARTICLES.find(function (x) { return x.id === m; });
+        return a ? '<li><a href="article.html?id=' + encodeURIComponent(m) + '">' + esc(I18N.art(a).title) + "</a></li>" : "";
+      }).join("") + "</ul>";
+      footMenus.parentNode.insertBefore(col, footMenus);
+    });
+    footMenus.parentNode.removeChild(footMenus);
+  }
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var t = el.dataset.count;
+    el.textContent = t === "all" ? ARTICLES.length : ARTICLES.filter(function (a) { return a.type === t; }).length;
+  });
+
+  /* ---------- home page: one rectangle per article ---------- */
+  var homeGrid = document.getElementById("home-articles");
+  if (homeGrid) {
+    homeGrid.innerHTML = ARTICLES.slice().sort(byTitle).map(function (a) {
+      return '<a href="' + url(a) + '">' + esc(a.title) + "</a>";
+    }).join("");
+  }
+
+  /* ---------- home page: hero shows the featured article ---------- */
+  var hero = document.getElementById("home-hero");
+  if (hero) {
+    var f = ARTICLES.filter(function (a) { return a.type === "article" && a.featured; })[0];
+    if (f) {
+      var ft = I18N.art(f);
+      hero.innerHTML = '<div class="hero-media" style="background-image:url(\'' + esc(f.image || "") + '\')"></div>' +
+        '<div class="hero-caption"><p class="hero-kicker">' + esc(T("home.kicker")) + "</p><h1>" + esc(ft.title) + "</h1>" +
+        "<p>" + esc(ft.excerpt || ft.body[0]) + "</p>" +
+        '<a class="btn btn-primary" href="' + url(f) + '">' + esc(T("home.read")) + "</a></div>";
+    }
+  }
+
+  /* ---------- library page ---------- */
+  var list = document.getElementById("library-list");
+  if (list) {
+    var input = document.getElementById("library-search");
+    var countEl = document.getElementById("library-count");
+    var lettersEl = document.getElementById("library-letters");
+    var typeRow = document.getElementById("type-filters");
+    var groupRow = document.getElementById("group-filters");
+    var params = new URLSearchParams(location.search);
+    var state = { q: params.get("q") || "", t: params.get("t") || "all", g: params.get("g") || "all" };
+    if (!TYPES[state.t]) state.t = "all";
+    if (state.t === "all" || !TYPES[state.t].groups[state.g]) state.g = "all";
+    input.value = state.q;
+
+    function chip(kind, key, label, active) {
+      return '<button class="chip' + (active ? " active" : "") + '" data-' + kind + '="' + key + '">' + esc(label) + "</button>";
+    }
+    function drawFilters() {
+      typeRow.innerHTML = chip("type", "all", T("lib.everything"), state.t === "all") +
+        Object.keys(TYPES).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
+      if (state.t === "all") { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
+      var groups = TYPES[state.t].groups;
+      groupRow.hidden = false;
+      groupRow.innerHTML = chip("group", "all", T("lib.all"), state.g === "all") +
+        Object.keys(groups).map(function (k) { return chip("group", k, groupName(k), state.g === k); }).join("");
+    }
+
+    function render() {
+      var q = plain(state.q.trim());
+      var items = ARTICLES.filter(function (a) {
+        if (state.t !== "all" && a.type !== state.t) return false;
+        if (state.g !== "all" && a.group !== state.g) return false;
+        return !q || searchText(a).indexOf(q) !== -1;
+      }).sort(byTitle);
+
+      countEl.textContent = items.length === 1 ? T("lib.one") : T("lib.many", { n: items.length });
+      drawFilters();
+
+      var groups = {};
+      items.forEach(function (a) { (groups[firstLetter(a)] = groups[firstLetter(a)] || []).push(a); });
+      lettersEl.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
+        return groups[L] ? '<a href="#letter-' + L + '">' + L + "</a>" : "<span>" + L + "</span>";
+      }).join("");
+
+      if (!items.length) {
+        list.innerHTML = '<p class="empty">' + esc(T("lib.empty")) + "</p>";
+        return;
+      }
+      list.innerHTML = Object.keys(groups).sort().map(function (L) {
+        return '<h2 class="letter-head" id="letter-' + L + '">' + L + '</h2><div class="grid-3">' +
+          groups[L].map(function (a) { return card(a, 220, state.t === "all"); }).join("") + "</div>";
+      }).join("");
+    }
+
+    function syncUrl() {
+      var p = new URLSearchParams();
+      if (state.q) p.set("q", state.q);
+      if (state.t !== "all") p.set("t", state.t);
+      if (state.g !== "all") p.set("g", state.g);
+      var s = p.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+    }
+
+    input.addEventListener("input", function () { state.q = input.value; render(); syncUrl(); });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      if (b.dataset.type) { state.t = b.dataset.type; state.g = "all"; }
+      else if (b.dataset.group) { state.g = b.dataset.group; }
+      render(); syncUrl();
+    });
+    render();
+  }
+
+  /* ---------- custom page (from the pages folder) ---------- */
+  var cpage = document.getElementById("custom-page");
+  if (cpage) {
+    var pg = getPage(new URLSearchParams(location.search).get("id"));
+    if (!pg) {
+      cpage.innerHTML = "<h1>" + esc(T("art.notfound")) + "</h1><p>" + esc(T("art.notfound.text")) + "</p>";
+    } else {
+      document.title = pg.title + " | Pathan Tayar";
+      cpage.classList.add("cpage");
+      cpage.innerHTML = (pg.image ?
+          '<header class="cpage-hero"><img src="' + esc(pg.image) + '" alt=""><div class="cpage-hero-text">' +
+          (pg.icon ? '<span class="cpage-ico">' + icon(pg.icon) + "</span>" : "") + "<h1>" + esc(pg.title) + "</h1>" +
+          (pg.subtitle ? '<p class="page-sub">' + esc(pg.subtitle) + "</p>" : "") + "</div></header>" :
+          "<h1>" + esc(pg.title) + "</h1>" + (pg.subtitle ? '<p class="page-sub">' + esc(pg.subtitle) + "</p>" : "")) +
+        '<div class="page-body">' + MD.html(pg.md) + "</div>";
+    }
+  }
+
+  /* ---------- forms written in markdown: sent by email ---------- */
+  var MAIL_TO = "lyan.lha23@gmail.com";
+  document.querySelectorAll("form.md-form").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var status = f.querySelector(".md-form-status"), btn = f.querySelector("button[type=submit]");
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      if (f.elements._honey && f.elements._honey.value) return;
+      var data = {}, lines = [];
+      Array.prototype.forEach.call(f.elements, function (el) {
+        if (!el.name || el.name === "_honey") return;
+        data[el.name] = el.value.trim();
+        lines.push(el.name + ": " + el.value.trim());
+      });
+      var subject = f.dataset.subject + " (" + location.pathname.split("/").pop() + ")";
+      if (location.protocol === "file:") {
+        location.href = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+        status.textContent = T("form.mail");
+        return;
+      }
+      data._subject = subject; data._template = "table"; data._captcha = "false";
+      btn.disabled = true; status.className = "md-form-status"; status.textContent = T("form.sending");
+      fetch("https://formsubmit.co/ajax/" + MAIL_TO, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (String(j.success) !== "true") throw new Error(j.message || "failed");
+        f.reset(); status.classList.add("ok"); status.textContent = T("form.sent");
+      }).catch(function () {
+        status.classList.add("err"); status.textContent = T("form.error");
+      }).then(function () { btn.disabled = false; });
+    });
+  });
+
+  /* ---------- article page: a plain single-column page ---------- */
+  var page = document.getElementById("article");
+  if (page) {
+    var a = byId(new URLSearchParams(location.search).get("id"));
+    if (!a) {
+      page.innerHTML = "<h1>" + esc(T("art.notfound")) + "</h1><p>" + esc(T("art.notfound.text")) + "</p>";
+      return;
+    }
+    var tr = I18N.art(a);
+    document.title = tr.title + " | Pathan Tayar";
+    page.innerHTML = (a.image ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
+      "<h1>" + esc(tr.title) + "</h1>" +
+      '<p class="page-sub">' + esc(tr.english) + "</p>" +
+      '<div class="page-body">' + MD.html(tr.md) + "</div>" +
+      (a.file ? '<div class="dl"><a class="dl-btn" href="' + esc(a.file) + '" download>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
+        "<span>" + esc(T("art.download")) + "</span></a>" +
+        '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +
+        (a.filesize ? '<span class="dl-size">' + esc(a.filesize) + "</span>" : "") + "</span></div>" : "");
+  }
+})();
