@@ -34,7 +34,6 @@ Details you can use at the top:
 | `excerpt` | optional short text, used when the article is featured on the home page |
 | `featured` | `true` on the one article shown in the home page hero |
 | `file` | for books: the file to download, for example `books/milindapanha.pdf`. For media: the audio or video file, for example `media/sirasmin-gatha.mp3`. It plays at the top of the page and gets a download button. A YouTube link also works (it plays, but has no download button) |
-| `duration` | for media: optional length, for example `2 h 46 min` |
 | `poster` | for videos: optional picture shown before the video plays |
 | `filetype` | optional, for example `PDF` (taken from the file name if left out) |
 | `filesize` | for example `88 MB` |
@@ -84,7 +83,6 @@ title: Sirasmin Gatha
 english: A Pāli protection gāthā
 file: media/sirasmin-gatha.mp3
 filesize: 76 MB
-duration: 2 h 46 min
 ---
 Text about the recording.
 ```

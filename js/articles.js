@@ -227,7 +227,7 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     title: m.title || id, english: m.english || "",
     excerpt: m.excerpt || "", image: m.image || "", featured: m.featured === true,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
-    poster: m.poster || "", duration: m.duration || "",
+    poster: m.poster || "",
     md: p.md, body: p.body.length ? p.body : [""]
   };
 });

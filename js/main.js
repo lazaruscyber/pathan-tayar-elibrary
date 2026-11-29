@@ -416,8 +416,6 @@
     var playable = a.type === "media" && a.file && MD.kind(a.file);
     var local = a.file && !/^https?:/i.test(a.file);
     page.innerHTML = (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
-      (a.type === "media" ? '<p class="page-kicker">' + icon(a.group === "audio" ? "audio" : "video") + "<span>" + esc(groupName(a.group)) + "</span>" +
-        (a.duration ? '<span class="page-dur">' + esc(a.duration) + "</span>" : "") + "</p>" : "") +
       "<h1>" + esc(tr.title) + "</h1>" +
       '<p class="page-sub">' + esc(tr.english) + "</p>" +
       (playable ? MD.player(a.file, "", a.poster || a.image) : "") +

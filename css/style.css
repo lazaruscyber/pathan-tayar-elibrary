@@ -567,10 +567,6 @@ html[lang="ur"] .main-nav, html[lang="ur"] .lang-link, html[lang="ur"] .hdr-sear
 .page-gap { height: 22px; }
 
 /* ---------- Audio and video players (media articles and markdown) ---------- */
-.page-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #d9c9c4; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.page-kicker .ico { width: 18px; height: 18px; color: var(--robe-faded); }
-.page-dur { font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: #b9afab; }
-.page-dur::before { content: "·"; margin-inline-end: 8px; }
 .md-media { margin: 0 0 32px; }
 .page-body .md-media { margin: 0.6em 0 1.6em; }
 .md-media video, .md-video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(255, 255, 255, 0.1); }
