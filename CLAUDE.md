@@ -29,12 +29,13 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 
 1. **Blog articles are only `type: article`.** Not books, encyclopedia or media.
 2. **Every blog article must be translated into all 7 site languages** (es, pt, hi in Latin script, ur, ar, fr, tr), in `articles/<code>/<id>.md`. A translation file holds only `title`, `english`, `excerpt` and the text. Translate the title too.
-3. **Every blog article has an author** (`author:` line, a file name in `authors/`). Current author for all of them: `pathan-tayar-editors`.
-4. **How to write blog articles.** Write as a professional human author and orthodox Theravāda Buddhist: warm, flowing prose, real stories, accurate sutta references. No AI-sounding short sections with headings, no bullet lists of tips. Titles must be short and plain for newcomers ("Depression", "Good Friends", "The Purpose of Life").
-5. **Photos.** Use photos that fit the topic. Never Mahayana or Tibetan monks. Use monks only if truly needed, and then only the orthodox Burmese Sangha. Wikimedia Commons works for finding free photos (Unsplash blocks automated access). For CC BY / CC BY-SA photos fill in `imagecredit` and `imagesource`.
-6. **Media pages get nothing invented.** No type/duration labels or made-up details; only what the owner gives.
-7. **Large files.** GitHub rejects files over 100 MB and warns over 50 MB. Long audio is stored as 64 kbps mono MP3.
-8. Commit and push only when the owner asks.
+3. **Every blog article has a `date:`** (`2026-11-29`, optionally with a time). On the search page, the Articles filter shows blog articles as photo cards, newest first, without the A to Z bar.
+4. **Every blog article has an author** (`author:` line, a file name in `authors/`). Current author for all of them: `pathan-tayar-editors`.
+5. **How to write blog articles.** Write as a professional human author and orthodox Theravāda Buddhist: warm, flowing prose, real stories, accurate sutta references. No AI-sounding short sections with headings, no bullet lists of tips. Titles must be short and plain for newcomers ("Depression", "Good Friends", "The Purpose of Life").
+6. **Photos.** Use photos that fit the topic. Never Mahayana or Tibetan monks. Use monks only if truly needed, and then only the orthodox Burmese Sangha. Wikimedia Commons works for finding free photos (Unsplash blocks automated access). For CC BY / CC BY-SA photos fill in `imagecredit` and `imagesource`.
+7. **Media pages get nothing invented.** No type/duration labels or made-up details; only what the owner gives.
+8. **Large files.** GitHub rejects files over 100 MB and warns over 50 MB. Long audio is stored as 64 kbps mono MP3.
+9. Commit and push only when the owner asks.
 
 ## What was done in the last session (2026-11-29)
 

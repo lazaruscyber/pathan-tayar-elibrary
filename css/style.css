@@ -866,3 +866,17 @@ a.hero-credit:hover { color: #fff; text-decoration: underline; }
   .site-title { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .opt-link, .lang-link { padding: 0 6px; }
 }
+.blog-grid { margin-top: 8px; } .blog-grid .feature h3 { margin-top: 2px; }
+
+/* Blog articles: larger reading text */
+.page.blog .page-body, .page.blog .dl, .page.blog .byline { max-width: 860px; }
+.page.blog .page-body p, .page.blog .page-body li { font-size: 1.36rem; line-height: 1.85; }
+.page.blog .page-body p { margin-bottom: 1.25em; }
+.page.blog .page-body ul, .page.blog .page-body ol { font-size: 1.36rem; }
+.page.blog .page-body h2 { font-size: 1.9rem; }
+.page.blog .page-body h3, .page.blog .page-body h4 { font-size: 1.55rem; }
+.page.blog .page-body blockquote p { font-size: 1.36rem; }
+html[lang="ur"] .page.blog .page-body p, html[lang="ur"] .page.blog .page-body li { line-height: 2.3; }
+@media (max-width: 900px) {
+  .page.blog .page-body p, .page.blog .page-body li, .page.blog .page-body ul, .page.blog .page-body ol, .page.blog .page-body blockquote p { font-size: 1.15rem; line-height: 1.8; }
+}

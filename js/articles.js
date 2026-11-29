@@ -270,6 +270,8 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     title: m.title || id, english: m.english || "",
     excerpt: m.excerpt || "", image: m.image || "", spotlight: m.spotlight === true, featured: Number(m.featured) || 0,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
+    // Date added, for blog articles: "2026-11-29" or "2026-11-29 20:30". Newest are shown first.
+    date: /^\d{4}-\d{2}-\d{2}( \d{1,2}:\d{2})?$/.test(String(m.date || "").trim()) ? String(m.date).trim() : "",
     poster: m.poster || "", imageCredit: m.imagecredit || "", imageSource: m.imagesource || "",
     // Which part of the photo to keep when it is cropped, e.g. "center 15%" (only letters, digits, % and spaces).
     imagePos: /^[\w% .-]{1,30}$/.test(m.imageposition || "") ? m.imageposition : "",

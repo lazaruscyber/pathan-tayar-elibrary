@@ -356,19 +356,32 @@
         if (state.t !== "all" && a.type !== state.t) return false;
         if (!ticked(a.group)) return false;
         return !q || searchText(a).indexOf(q) !== -1;
-      }).sort(byTitle);
+      });
+      // Blog articles: newest first, shown as photo cards without the A to Z bar.
+      var blog = state.t === "article";
+      items.sort(blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : byTitle);
 
       countEl.textContent = items.length === 1 ? T("lib.one") : T("lib.many", { n: items.length });
       drawFilters();
 
       var groups = {};
       items.forEach(function (a) { (groups[firstLetter(a)] = groups[firstLetter(a)] || []).push(a); });
-      lettersEl.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
+      lettersEl.hidden = blog;
+      lettersEl.innerHTML = blog ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
         return groups[L] ? '<a href="#letter-' + L + '">' + L + "</a>" : "<span>" + L + "</span>";
       }).join("");
 
       if (!items.length) {
         list.innerHTML = '<p class="empty">' + esc(T("lib.empty")) + "</p>";
+        return;
+      }
+      if (blog) {
+        list.innerHTML = '<div class="feature-grid blog-grid">' + items.map(function (a) {
+          var tr = I18N.art(a);
+          var img = a.image ? '<div class="feature-img" style="background-image:url(\'' + esc(a.image) + '\')' + (a.imagePos ? ";background-position:" + esc(a.imagePos) : "") + '"></div>' :
+            '<div class="feature-img feature-img-plain">' + icon(TYPES.article.icon) + "</div>";
+          return '<a class="feature" href="' + url(a) + '">' + img + "<h3>" + esc(tr.title) + "</h3></a>";
+        }).join("") + "</div>";
         return;
       }
       list.innerHTML = Object.keys(groups).sort().map(function (L) {

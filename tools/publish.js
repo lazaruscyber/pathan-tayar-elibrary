@@ -224,7 +224,8 @@ for (const code of CODES) {
     if (a.type === "book") main = { "@type": "Book", name: r.title, alternateName: r.english || undefined, url: SITE + url, inLanguage: "en", image: image || undefined, description };
     else if (a.type === "media") main = { "@type": /\.(mp4|m4v|webm|mov)$/i.test(a.file) ? "VideoObject" : "AudioObject", name: r.title, description, contentUrl: fileUrl || undefined, url: SITE + url, thumbnailUrl: image || undefined, uploadDate: undefined };
     else main = { "@type": a.type === "article" ? "BlogPosting" : "Article", headline: r.title, description, image: image || undefined, inLanguage: HTMLLANG[code] || code, mainEntityOfPage: SITE + url,
-      author: author ? { "@type": "Organization", name: author.name, url: SITE + urlFor(code, "author", a.author) } : undefined, publisher: { "@id": SITE + "/#org" } };
+      author: author ? { "@type": "Organization", name: author.name, url: SITE + urlFor(code, "author", a.author) } : undefined, publisher: { "@id": SITE + "/#org" },
+      datePublished: a.date ? a.date.slice(0, 10) : undefined };
     const body = (image && a.type === "article" ? "" : "") + "<h1>" + esc(r.title) + "</h1>" + (r.english ? '<p class="page-sub">' + esc(r.english) + "</p>" : "") +
       '<div class="page-body">' + MD.html(r.md) + "</div>";
     write((code === "en" ? "" : code + "/") + "article/" + a.id + "/index.html", build({

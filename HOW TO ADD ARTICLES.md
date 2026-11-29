@@ -30,6 +30,7 @@ Details you can use at the top:
 | `group` | the section inside the type. Articles: `general`, `charity`. Books: `suttanta`, `abhidhamma`, `commentary`, `manual`. Encyclopedia: `realities`, `analysis`, `teachings`. Media: `video`, `audio` |
 | `title` | the Pāli title |
 | `english` | the English rendering shown under the title |
+| `date` | for blog articles (type `article`): the day it was added, as `2026-11-29`, or with a time as `2026-11-29 20:30`. In the library, blog articles are listed newest first |
 | `author` | for blog articles (type `article`): the author’s file name from the `authors` folder, for example `pathan-tayar-editors`. If left out, Pathan Tayar Editors is used |
 | `image` | optional photo address shown at the top |
 | `imagecredit` | optional photo credit shown on the photo, for example `Photo: Ermell, CC BY-SA 4.0`. Needed for CC BY and CC BY-SA photos |

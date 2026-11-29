@@ -1,6 +1,7 @@
 ---
 type: article
 group: general
+date: 2026-11-29
 author: pathan-tayar-editors
 title: Good Friends
 english: Why the company we keep matters so much

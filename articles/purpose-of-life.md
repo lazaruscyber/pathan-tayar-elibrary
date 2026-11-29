@@ -1,6 +1,7 @@
 ---
 type: article
 group: general
+date: 2026-11-29
 author: pathan-tayar-editors
 title: The Purpose of Life
 english: A Buddhist answer to an old question

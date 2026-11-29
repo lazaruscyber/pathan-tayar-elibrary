@@ -1,6 +1,7 @@
 ---
 type: article
 group: general
+date: 2026-11-29
 author: pathan-tayar-editors
 title: Depression
 english: Finding light in the Buddha’s teaching
