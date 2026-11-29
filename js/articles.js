@@ -258,6 +258,8 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     excerpt: m.excerpt || "", image: m.image || "", spotlight: m.spotlight === true, featured: Number(m.featured) || 0,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
     poster: m.poster || "", imageCredit: m.imagecredit || "", imageSource: m.imagesource || "",
+    // Which part of the photo to keep when it is cropped, e.g. "center 15%" (only letters, digits, % and spaces).
+    imagePos: /^[\w% .-]{1,30}$/.test(m.imageposition || "") ? m.imageposition : "",
     // Every blog article has an author; it falls back to the editors when none is given.
     author: m.author || (m.type === "article" || !m.type ? DEFAULT_AUTHOR : ""),
     md: p.md, body: p.body.length ? p.body : [""]

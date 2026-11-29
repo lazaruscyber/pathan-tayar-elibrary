@@ -265,7 +265,7 @@
       .sort(function (x, y) { return x.featured - y.featured; }).slice(0, 3).map(function (a) {
         var tr = I18N.art(a);
         // Without a photo the card shows the article icon on a plain tile.
-        var img = a.image ? '<div class="feature-img" style="background-image:url(\'' + esc(a.image) + '\')"></div>' :
+        var img = a.image ? '<div class="feature-img" style="background-image:url(\'' + esc(a.image) + '\')' + (a.imagePos ? ";background-position:" + esc(a.imagePos) : "") + '"></div>' :
           '<div class="feature-img feature-img-plain">' + icon(TYPES.article.icon) + "</div>";
         return '<a class="feature" href="' + url(a) + '">' + img + "<h3>" + esc(tr.title) + "</h3><p>" +
           esc(tr.excerpt || tr.english || summary(tr.body[0], 140)) + "</p></a>";
@@ -278,7 +278,7 @@
     var f = ARTICLES.filter(function (a) { return a.type === "article" && a.spotlight; })[0];
     if (f) {
       var ft = I18N.art(f);
-      hero.innerHTML = '<div class="hero-media" style="background-image:url(\'' + esc(f.image || "") + '\')">' + credit(f) + "</div>" +
+      hero.innerHTML = '<div class="hero-media" style="background-image:url(\'' + esc(f.image || "") + '\')' + (f.imagePos ? ";background-position:" + esc(f.imagePos) : "") + '">' + credit(f) + "</div>" +
         '<div class="hero-caption"><p class="hero-kicker">' + esc(T("home.kicker")) + '</p><h1><a class="hero-title" href="' + url(f) + '">' + esc(ft.title) + "</a></h1>" +
         "<p>" + esc(ft.excerpt || ft.body[0]) + "</p>" +
         '<a class="btn btn-primary" href="' + url(f) + '">' + esc(T("home.read")) + "</a></div>";
@@ -504,7 +504,7 @@
     var blogHero = a.type === "article" && a.image;
     if (blogHero) page.classList.add("blog");
     page.innerHTML = (blogHero ?
-        '<header class="cpage-hero"><img src="' + esc(a.image) + '" alt=""><div class="cpage-hero-text">' +
+        '<header class="cpage-hero"><img src="' + esc(a.image) + '" alt=""' + (a.imagePos ? ' style="object-position:' + esc(a.imagePos) + '"' : "") + '><div class="cpage-hero-text">' +
         '<span class="cpage-ico">' + icon(TYPES.article.icon) + "</span><h1>" + esc(tr.title) + "</h1>" +
         (tr.english ? '<p class="page-sub">' + esc(tr.english) + "</p>" : "") + "</div>" + credit(a) + "</header>" :
       (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +

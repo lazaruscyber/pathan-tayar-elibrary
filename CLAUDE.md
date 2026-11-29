@@ -1,0 +1,42 @@
+# Pathan Tayar Dhamma E-Library: notes for Claude
+
+Read this first. It explains how the site works, the owner's rules, and what was done in the last session.
+
+## What the site is
+
+A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an orthodox Theravāda Buddhist library with a Burmese focus. It is a missionary site: most visitors are newcomers to Buddhism, so everything must be easy to understand and welcoming. It is hosted on GitHub (`lazaruscyber/pathan-tayar-elibrary`, branch `main`).
+
+## How it is put together
+
+- **Content is markdown.** `articles/` (library items), `pages/` (charity pages), `authors/` (author profiles). Each has language folders: `es`, `pt`, `hi`, `ur`, `ar`, `fr`, `tr`.
+- **Build step.** The markdown is bundled into `js/content.js` (`CONTENT`, `PAGES`, `AUTHORS`). After any markdown change run `python3 tools/build.py` (Linux/Windows). The owner's Mac uses `Update library.command`, which runs `tools/build.js`; keep both builders in step.
+- **Cache busting.** The HTML files load scripts and CSS with `?v=N`. Bump the number for every file you change (in all 5 HTML files: index, library, article, page, author).
+- **Key files.** `js/articles.js` holds `TYPES` (library categories, each with a header `image`), icons, the markdown renderer `MD`, `ARTICLES` and `getAuthor`. `js/main.js` renders every page. `js/i18n.js` holds the English UI strings; `js/lang/<code>.js` hold the translated ones.
+- **Library types.** `article` (called **blog articles**), `book` (PDF download), `encyclopedia` (hidden from the Library menu), `media` (audio/video player plus download; files in `media/`).
+- **Owner's guide.** `HOW TO ADD ARTICLES.md` documents every front-matter field and markdown block. Update it when you add a feature.
+- **Preview.** `.claude/launch.json` has a `site` server (`python3 -m http.server 8765`).
+
+## The owner's rules (also add these to Claude memory)
+
+1. **Blog articles are only `type: article`.** Not books, encyclopedia or media.
+2. **Every blog article must be translated into all 7 site languages** (es, pt, hi in Latin script, ur, ar, fr, tr), in `articles/<code>/<id>.md`. A translation file holds only `title`, `english`, `excerpt` and the text. Translate the title too.
+3. **Every blog article has an author** (`author:` line, a file name in `authors/`). Current author for all of them: `pathan-tayar-editors`.
+4. **How to write blog articles.** Write as a professional human author and orthodox Theravāda Buddhist: warm, flowing prose, real stories, accurate sutta references. No AI-sounding short sections with headings, no bullet lists of tips. Titles must be short and plain for newcomers ("Depression", "Good Friends", "The Purpose of Life").
+5. **Photos.** Use photos that fit the topic. Never Mahayana or Tibetan monks. Use monks only if truly needed, and then only the orthodox Burmese Sangha. Wikimedia Commons works for finding free photos (Unsplash blocks automated access). For CC BY / CC BY-SA photos fill in `imagecredit` and `imagesource`.
+6. **Media pages get nothing invented.** No type/duration labels or made-up details; only what the owner gives.
+7. **Large files.** GitHub rejects files over 100 MB and warns over 50 MB. Long audio is stored as 64 kbps mono MP3.
+8. Commit and push only when the owner asks.
+
+## What was done in the last session (2026-11-29)
+
+- **Media.** Added the `media` type (Video and Audio) in place of Encyclopedia in the Library menu, built-in audio/video players (also usable in markdown: `![caption](file.mp3)`, `.mp4` or a YouTube link), and two audio articles: Sirasmin Gatha and Patthana Pali.
+- **Search page.** Section filters became checkboxes (no duplicate "All"); the header photo and icon change with the chosen category.
+- **Books.** Added the Dhammapada, Treasury of Truth (`books/dhammapada.pdf`).
+- **Home page.** The hero label is now "Spotlight article" (`spotlight: true`). The Featured section shows blog articles marked `featured: 1`, `2`, `3`.
+- **Blog articles.** Removed all old blog articles. There are now three, all fully translated: The Purpose of Life (`purpose-of-life`, also the Spotlight), Good Friends (`good-friendship`) and Depression (`depression`). They have charity-style photo headers with photo credits; `imageposition:` chooses which part of a photo stays visible when cropped.
+- **Authors.** Added the `authors/` folder, a byline with an author icon on blog articles, and `author.html` profile pages that list the author's articles.
+
+## Open points
+
+- The Articles section still has a "Charity" section with no articles in it.
+- The Media category's header photo on the search page is a stand-in (pagodas); the owner may supply a better one.

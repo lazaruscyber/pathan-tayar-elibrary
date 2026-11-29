@@ -1,0 +1,22 @@
+---
+title: Depresión
+english: Encontrar luz en la enseñanza del Buda
+excerpt: La depresión es real, y no eres débil por sufrirla. Esto es lo que la enseñanza del Buda puede ofrecer cuando la mente se vuelve pesada.
+---
+La depresión es difícil de explicar a quien no la ha vivido. Es más que tristeza. Puede hacer que levantarse de la cama parezca subir una cuesta, quitarles la alegría a las cosas que antes te gustaban y llenarte la cabeza de una voz callada y convincente que dice que nada va a cambiar nunca. Si estás ahí, quiero decirte primero que no eres débil, y que no eres un mal budista ni una mala persona por sentirte así.
+
+También quiero dejar claro que lo que sigue no sustituye a un médico. El Buda nunca pidió a nadie que soportara la enfermedad sin ayuda, y él mismo aceptó el tratamiento del médico Jīvaka. Una vez, recorriendo un monasterio, encontró a un monje enfermo del estómago tendido en su propia suciedad, abandonado por los demás. El Buda lo lavó con sus propias manos y lo acostó en una cama limpia. Después reunió a los monjes y les dijo: «Quien quiera cuidarme a mí, que cuide a los enfermos» (Vinaya, Mahāvagga 8.26). Ir al médico, tomar la medicación que te receten y hablar con un psicólogo está de acuerdo con el Dhamma. Es parte de cuidar el cuerpo y la mente que necesitas para poder practicar.
+
+Dicho esto, la enseñanza del Buda tiene mucho que ofrecer a quien vive este dolor.
+
+Una vez describió a un hombre alcanzado por una flecha y, un momento después, por una segunda flecha en el mismo lugar (Saṃyutta Nikāya 36.6). La primera flecha es el dolor en sí, la pesadez y el cansancio que llegan queramos o no. La segunda flecha es todo lo que la mente amontona encima: no sirvo para nada, siempre será así, es culpa mía, algo va mal en mí. No siempre podemos detener la primera flecha, dijo el Buda, pero con paciencia podemos aprender a no dispararnos la segunda.
+
+Eso no ocurre de golpe. Pero incluso darse cuenta por un momento de que «no valgo nada» es un pensamiento, y no un hecho, puede aflojar un poco su fuerza. Los pensamientos vienen y van, y los estados de ánimo también. El Buda enseñó que todo lo que surge también desaparece, y eso incluye esto. Desde dentro, la depresión parece eterna, pero ningún estado de la mente lo ha sido nunca. Antes te has sentido de otra manera, y volverás a sentirte así.
+
+Hay cosas pequeñas que ayudan, y prefiero proponer cosas pequeñas antes que grandes. Deséate el bien con las palabras más sencillas: que esté bien, que esté en paz. Si suena vacío, dilo de todos modos; el deseo es bueno aunque el sentimiento no lo acompañe. Escucha cánticos, o canta tú si sabes cómo. El Buda enseñó que, cuando tenemos miedo, recordar al Buda, el Dhamma y la Saṅgha da firmeza a la mente (Saṃyutta Nikāya 11.3), y mucha gente encuentra consuelo solo en el sonido. Haz cada día una pequeña buena acción, un pequeño gesto de generosidad o de bondad, por modesto que sea, y permítete alegrarte por ello. Sal al aire libre cuando puedas. Intenta dormir y comer a horas regulares. Nada de esto es espectacular, pero es la tierra en la que crece la curación.
+
+Sobre todo, por favor, no te aísles. La depresión quiere que estés solo. Deja entrar a las personas que te quieren. Si puedes, ve a un templo y siéntate sin más entre gente que intenta vivir bien; no hace falta que digas nada. El Buda llamó a los buenos amigos toda la vida espiritual, y importan más que nunca cuando la mente está a oscuras. (Hay más sobre esto en [Buenos amigos](article.html?id=good-friendship).)
+
+Hay una historia antigua sobre una joven madre llamada Kisā Gotamī. Su único hijo murió, y ella estaba tan desbordada que iba de casa en casa con el cuerpecito en brazos, suplicando una medicina que lo devolviera a la vida. Alguien la envió al Buda. Él no la sermoneó. Le dijo que podía ayudarla y le pidió que le trajera una sola semilla de mostaza de una casa donde nunca hubiera muerto nadie. Ella fue de puerta en puerta. Todos estaban dispuestos a darle una semilla de mostaza, pero en cada casa alguien había perdido a un padre, a un hijo, a un marido o a una esposa. Al anochecer comprendió que no estaba sola, y su dolor, aunque no desapareció, se convirtió en algo que podía llevar.
+
+Tú tampoco estás solo. Lo que sientes forma parte de ser humano, y no es el final de tu historia. Sé amable contigo mismo, vive un día cada vez y, por favor, pide ayuda.
