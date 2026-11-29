@@ -125,6 +125,19 @@ function icon(name) {
   return d ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>" : "";
 }
 
+/*
+  FILE_HOST: large files (books/ and media/) are kept in Cloudflare R2, not in
+  the website itself, because Cloudflare Pages refuses files over 25 MiB.
+  Articles keep plain paths such as "books/milindapanha.pdf". Online, those
+  paths are fetched from FILE_HOST; opened from the computer, the copies in
+  the site folder are used.
+*/
+var FILE_HOST = "https://files.pathantayar.com/";
+function fileUrl(path) {
+  if (!path || /^[a-z]+:/i.test(path) || location.protocol === "file:" || !FILE_HOST) return path;
+  return /^(books|media)\//.test(path) ? FILE_HOST + path : path;
+}
+
 var MD = (function () {
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function safeUrl(u) { return /^(https?:|mailto:|#|[\w./?=&%-]+$)/i.test(u) && !/^javascript:/i.test(u) ? u : "#"; }
@@ -186,9 +199,9 @@ var MD = (function () {
       el = '<div class="md-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="' + esc(caption || "Video") +
         '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
     } else if (k === "video") {
-      el = '<video controls preload="metadata" playsinline src="' + safeUrl(src) + '"' + (poster ? ' poster="' + safeUrl(poster) + '"' : "") + "></video>";
+      el = '<video controls preload="metadata" playsinline src="' + safeUrl(fileUrl(src)) + '"' + (poster ? ' poster="' + safeUrl(poster) + '"' : "") + "></video>";
     } else if (k === "audio") {
-      el = '<audio controls preload="metadata" src="' + safeUrl(src) + '"></audio>';
+      el = '<audio controls preload="metadata" src="' + safeUrl(fileUrl(src)) + '"></audio>';
     } else return "";
     return '<figure class="md-media md-' + (k === "audio" ? "audio" : "video") + '">' + (k === "audio" ? '<span class="md-media-ico">' + icon("audio") + "</span>" : "") +
       el + (caption ? "<figcaption>" + inline(caption) + "</figcaption>" : "") + "</figure>";

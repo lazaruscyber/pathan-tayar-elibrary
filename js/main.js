@@ -513,7 +513,7 @@
       byline(a) +
       (playable ? MD.player(a.file, "", a.poster || a.image) : "") +
       '<div class="page-body">' + MD.html(tr.md) + "</div>" +
-      (a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(a.file) + '" download>' +
+      (a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(fileUrl(a.file)) + '" download' + (fileUrl(a.file) !== a.file ? ' target="_blank" rel="noopener"' : "") + ">" +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
         "<span>" + esc(T("art.download")) + "</span></a>" +
         '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +

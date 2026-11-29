@@ -16,6 +16,12 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Owner's guide.** `HOW TO ADD ARTICLES.md` documents every front-matter field and markdown block. Update it when you add a feature.
 - **Preview.** `.claude/launch.json` has a `site` server (`python3 -m http.server 8765`).
 
+## Hosting
+
+- **Cloudflare Pages**, connected to the GitHub repository. Build command `sh tools/publish.sh`, output directory `dist`. The script copies only the files visitors need (HTML, `css/`, `js/`, `fonts/`); notes, tools and markdown sources stay unpublished.
+- **Large files** (`books/`, `media/`) are not published by Pages (25 MiB limit). They live in Cloudflare R2, bucket `pathan-tayar-files`, served at `https://files.pathantayar.com/` with the same paths. `FILE_HOST` and `fileUrl()` at the top of `js/articles.js` rewrite `books/...` and `media/...` paths to that address online; from `file://` the local copies are used.
+- Domain `pathantayar.com`, registered at Namecheap, DNS on Cloudflare.
+
 ## The owner's rules (also add these to Claude memory)
 
 1. **Blog articles are only `type: article`.** Not books, encyclopedia or media.

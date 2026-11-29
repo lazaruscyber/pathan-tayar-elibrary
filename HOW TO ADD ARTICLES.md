@@ -166,3 +166,14 @@ When the site is opened from your computer, pressing Send opens your email app w
 ## Icon names
 
 gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, encyclopedia, wheel, path, more
+
+# Large files (books and audio) on the live website
+
+The live website is hosted on Cloudflare Pages, which refuses any file over 25 MB. So books and media are stored in Cloudflare R2 (bucket `pathan-tayar-files`, address `https://files.pathantayar.com`).
+
+When you add a book or recording:
+
+1. Put the file in the site folder as usual (`books/` or `media/`) and write `file: books/name.pdf` in the article. On your computer, the site uses this copy.
+2. Upload the same file to the R2 bucket, into the folder with the same name (`books` or `media`), with exactly the same file name. The live site fetches it from there.
+
+The address is set once, as `FILE_HOST` at the top of `js/articles.js`.
