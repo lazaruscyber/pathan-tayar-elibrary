@@ -1,47 +1,28 @@
 ---
 type: article
 group: general
-title: The Whole of the Holy Life
-english: On finding virtuous friends
-excerpt: The Buddha called good friendship not half, but the whole of the holy life. How to recognise a virtuous friend, and how to become one.
+title: Good Friends
+english: Why the company we keep matters so much
+excerpt: The Buddha’s closest attendant thought good friends were half of the spiritual life. The Buddha corrected him: they are the whole of it.
 featured: 2
 ---
-We become like the people we spend our time with. Their values slowly become our values, and their habits our habits. The Buddha knew this well, and he placed friendship with the good, kalyāṇamittatā, at the very centre of the spiritual life.
+Think back to the friends you had at fifteen, and to the person you were then. Looking back, most of us can see how much those people shaped us: what we laughed at, what we thought was normal, what we were willing to do. That never really stops. Whether we notice it or not, we slowly become like the people we spend our time with.
 
-## Not half, but the whole
+The Buddha understood this better than anyone. His attendant, the Venerable Ānanda, once came to him and said that it seemed to him that good friendship was half of the holy life. The Buddha’s answer surprised him. “Not so, Ānanda,” he said. “Good friendship is the whole of the holy life” (Saṃyutta Nikāya 45.2). A person with good friends, he explained, can be expected to walk the whole path to freedom. Then he added that he himself was the good friend of all beings, the friend whose company leads people out of suffering.
 
-Once the Venerable Ānanda said to the Blessed One that good friendship, good companionship and good comradeship were half of the holy life. The Buddha replied:
+Notice what he did not say. He did not say that meditation was the whole of the spiritual life, or study, or ritual. He said friendship. When a young monk named Meghiya was struggling in his practice and could not understand why, the first thing the Buddha told him he needed was a good friend (Aṅguttara Nikāya 9.3).
 
-> Not so, Ānanda, not so. Good friendship, good companionship and good comradeship is the whole of the holy life. (Saṃyutta Nikāya 45.2)
+So what makes a friend a good one? It is not enough that they are fun to be with, or that they always agree with us. In a talk to a young man named Sigāla, the Buddha described the real friend in very down-to-earth terms (Dīgha Nikāya 31). A real friend looks after you when you are not looking after yourself, and looks after your things too. They are the same person whether life is going well or badly for you. They keep your secrets, and they do not disappear when trouble comes. They steer you away from what will harm you and towards what is good, and tell you things you did not know. They are glad when you do well, and they stand up for you when others speak badly of you.
 
-A practitioner who has a good friend, he explained, can be expected to develop and cultivate the [Noble Eightfold Path](article.html?id=ariya-magga). He then pointed to himself: it is by relying on the Buddha as a good friend that beings subject to birth, ageing and death are freed from them.
+In the same talk he warned about the other kind: the friend who only ever takes, the one who is full of promises and never follows through, the flatterer who praises you to your face and runs you down behind your back, and the companion who is always there for the drinking, the late nights and the gambling, and nowhere to be found when it matters. Most of us have known all four.
 
-When the Venerable Meghiya struggled in his practice, the first thing the Buddha named as leading to the maturity of the mind was not meditation, but good friendship (Aṅguttara Nikāya 9.3).
+The Dhammapada is blunt about it:
 
-## What a virtuous friend is
+> Do not keep company with bad friends, or with the lowest of people. Keep company with good friends, with the best of people.
+> (Dhammapada 78)
 
-A virtuous friend is not simply someone pleasant to be with. In the Dīghajāṇu Sutta (Aṅguttara Nikāya 8.54) the Buddha describes the good friend as one accomplished in four things: faith, virtue, generosity and wisdom. Such a friend’s example draws us towards the same qualities.
+It also says something that is easy to forget. The friend who points out our faults should be treated like someone who shows us where treasure is buried (Dhammapada 76). The friends who make us better are not always the most comfortable ones to be around.
 
-In the Sigālovāda Sutta (Dīgha Nikāya 31) he describes four kinds of true friend:
+Where do you find people like this? The honest answer is that you find them where good things are being done. For Buddhists that has always meant the temple or the monastery, among the people who come to hear the Dhamma, to offer food to the monks, or to sit and meditate together. The monks themselves have been good friends to lay people for twenty-five centuries, teaching through their words and through the way they live.
 
-- the helper, who protects you when you are careless and gives more than you ask
-- the one who is the same in happiness and in sorrow, who keeps your secrets and does not abandon you in misfortune
-- the one who points out what is good for you, who turns you away from wrong and towards the right
-- the one who is sympathetic, who rejoices in your success and defends you when others speak against you
-
-He also warns of four false friends who only appear to be friends: the one who only takes, the one who offers words but no deeds, the flatterer, and the companion in ruin who joins you in drinking, idle roaming and gambling.
-
-## Choosing one’s company
-
-> Na bhaje pāpake mitte, na bhaje purisādhame; bhajetha mitte kalyāṇe, bhajetha purisuttame.
-> Do not associate with evil friends, nor with the base. Associate with good friends, with the noblest of people. (Dhammapada 78)
-
-The Maṅgala Sutta places this first among the highest blessings: not to associate with fools, to associate with the wise, and to honour those worthy of honour.
-
-A true friend will sometimes tell us what we do not want to hear. The Dhammapada (verse 76) says that one who points out our faults should be regarded as one who reveals hidden treasure. Such a friend is rare, and worth more than many who only agree with us.
-
-## Where to find them, and how to become one
-
-Virtuous friends are most easily found where the Dhamma is practised: at a monastery, among those who come to listen to the Dhamma, offer dāna and keep the precepts. The Saṅgha, the community of monks who keep the Vinaya, has always been the good friend of lay followers, teaching them by word and by example.
-
-Most of all, we can become a good friend ourselves. Keep the precepts, speak truthfully and kindly, be generous, encourage others in what is wholesome and gently turn them from what is not. Good people are drawn to goodness. In becoming a virtuous friend, we find virtuous friends.
+And the surest way to find a good friend is to become one. Keep your word. Be generous. Speak kindly and honestly, and stay out of gossip. When a friend is about to do something they will regret, say so, gently. People like that are rare, and other good people notice them. You may find that once you start becoming that kind of friend, the right people begin to find you.

@@ -1,51 +1,33 @@
 ---
 type: article
 group: general
-title: The Purpose of This Human Life
-english: What the Buddha taught a human birth is for
-excerpt: A human birth is rare and brief. The Buddha taught what it is for, and how to use it well.
+title: The Purpose of Life
+english: A Buddhist answer to an old question
+excerpt: Most of us ask it at some point, usually late at night. The Buddha gave a clear answer, and it begins with how lucky we are to be here at all.
 featured: 1
 ---
-Sooner or later every thoughtful person asks what their life is for. The Buddha answered this question plainly. A human life is a rare opportunity, and its highest purpose is to bring suffering to an end: to walk the path that leads to Nibbāna, and to do as much good as one can along the way.
+Most of us ask it at some point, usually at night, when the house is quiet and the noise of the day has stopped: what is all of this for? We work, we eat, we worry about money and about the people we love, and the years go by faster than we expected. Somewhere in the middle of it, the question comes.
 
-## A rare opportunity
+The Buddha took that question seriously. He did not tell people that life has no meaning, and he did not tell them to stop asking. He gave an answer, and it begins with something easy to forget: how unlikely it is that we are here at all.
 
-The Blessed One compared the chance of a human birth to a blind turtle in the great ocean, rising to the surface once every hundred years, while a yoke with a single hole drifts on the waves. It would be quicker, he said, for the turtle to put its neck through that hole than for a being fallen into the lower worlds to regain the human state (Saṃyutta Nikāya 56.47).
+He once asked his monks to imagine a blind turtle living in a vast ocean, coming up for air only once in a hundred years. On the surface floats a wooden yoke with a single hole in it, pushed this way and that by the wind. What were the chances, he asked, that the turtle would come up with its head through that hole? Very small, the monks said. Smaller still, the Buddha told them, is the chance of being born a human being (Saṃyutta Nikāya 56.47).
 
-> Kiccho manussapaṭilābho, kicchaṃ maccāna jīvitaṃ, kicchaṃ saddhammassavanaṃ, kiccho buddhānamuppādo.
-> Hard is it to be born a human, hard is the life of mortals, hard is it to hear the true Dhamma, and rare is the arising of a Buddha. (Dhammapada 182)
+He told the story to wake people up. A human life is a rare opening, and the Dhammapada puts it in a single verse:
 
-We have all four at once: a human birth, a little time, access to the Dhamma, and the teaching of a Buddha still alive in the world. That is not something to spend carelessly.
+> Hard it is to be born human, hard is the life of mortals, hard it is to hear the true Dhamma, and rare is the arising of a Buddha.
+> (Dhammapada 182)
 
-## What it is not for
+If you are reading this, you have all four. That alone is worth sitting with for a moment.
 
-Most people spend their lives gathering pleasures, possessions and the good opinion of others. None of these is wrong in itself for a lay person, but none of them can be the purpose of life, because none of them lasts and none of them satisfies.
+So what is the opening for? Look honestly at what most of us spend our lives chasing: comfort, money, a good name, the approval of others. There is nothing wrong with any of these in themselves, and the Buddha never asked lay people to give up their families or their work. But none of them lasts, and none of them is ever quite enough. “Not even a shower of gold coins could satisfy our desires,” says the Dhammapada (verse 186). Anyone who has finally got the thing they wanted, and felt the old restlessness return a week later, knows exactly what that means.
 
-> Na kahāpaṇavassena, titti kāmesu vijjati.
-> Not even by a rain of gold coins is there satisfaction in sensual pleasures. (Dhammapada 186)
+The Buddha had a simple image for this. A man needs heartwood, the hard core of a tree, and goes into the forest to find it. He comes back with leaves and twigs, or bark, or the soft outer wood, and is pleased with himself, never realising he has missed what he came for (Majjhima Nikāya 29). Even good things, like honour, self-discipline and a calm mind, can become our leaves and twigs if we stop there. The heartwood is freedom: a mind that greed, anger and delusion can no longer push around. Buddhists call that freedom Nibbāna, the end of suffering, and it is the purpose the Buddha pointed to.
 
-Everything we gain we must eventually lose, at the latest at death. A life built only on these things ends empty-handed.
+That can sound very far away, and for most of us it is. But the road to it starts exactly where we are, in ordinary days. The Buddha once summed up his whole teaching in four lines:
 
-## The heartwood
+> Not to do any evil, to do what is good, and to purify one’s own mind: this is the teaching of the Buddhas.
+> (Dhammapada 183)
 
-In the Mahāsāropama Sutta (Majjhima Nikāya 29) the Buddha describes a man who needs heartwood. He goes into the forest and comes back with branches and leaves, or bark, or sapwood, and thinks he has what he came for. In the same way, the Buddha said, gain and honour are not the goal of the holy life. Nor is virtue alone, nor concentration, nor even knowledge and vision. These are stages along the way. The heartwood, the goal and the end of the holy life, is the unshakable deliverance of the mind.
+In everyday terms that means being generous, keeping the five precepts (not killing, not stealing, no sexual misconduct, no lying and no intoxicants), and giving some time each day to quieting the mind. None of it needs a robe or a monastery. A mother who gives to her local temple, keeps her word and sits quietly for ten minutes before bed is already living with purpose. Every good act is a step, and the Buddha taught that no step on that road is ever wasted.
 
-Virtue, concentration and wisdom are therefore not ends in themselves. They are the [Noble Eightfold Path](article.html?id=ariya-magga), and the path is walked for one reason: to reach the end of suffering.
-
-## The path in daily life
-
-For most of us this purpose is lived out in ordinary days. The Buddha summed up his whole teaching in a single verse:
-
-> Sabbapāpassa akaraṇaṃ, kusalassa upasampadā, sacittapariyodapanaṃ, etaṃ buddhāna sāsanaṃ.
-> Not doing any evil, cultivating the good, and purifying one’s own mind: this is the teaching of the Buddhas. (Dhammapada 183)
-
-He also taught three bases of merit: [giving](article.html?id=dana), virtue and meditation (Aṅguttara Nikāya 8.36). A lay follower who gives generously, keeps the five precepts and sets aside time each day to calm and understand the mind is already living with purpose. Each good deed is a step, and each step is never lost.
-
-## Not wasting the days
-
-The last words of the Blessed One before his parinibbāna were:
-
-> Vayadhammā saṅkhārā, appamādena sampādetha.
-> All conditioned things are subject to decay. Strive on with heedfulness. (Dīgha Nikāya 16)
-
-Heedfulness, appamāda, is remembering what this life is for and acting on it today rather than tomorrow. “Heedfulness is the path to the deathless,” says the Dhammapada (verse 21). We do not know how many days we have. The purpose of this human life is to use them well.
+The last thing the Buddha said before he passed away, an old man of eighty lying between two trees, was this: “All conditioned things pass away. Strive on with heedfulness” (Dīgha Nikāya 16). Heedfulness simply means remembering what matters and not putting it off. None of us knows how many days we have left. The purpose of this life is to use them well, starting with today.
