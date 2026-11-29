@@ -84,6 +84,10 @@ var EN = {
   "art.notfound": "Article not found",
   "art.notfound.text": "This article is not in the library.",
   "art.download": "Download",
+  "author.kicker": "Author",
+  "author.articles": "Articles",
+  "author.none": "No articles yet.",
+  "author.notfound": "Author not found",
 
   "foot.text": "A library of orthodox Theravāda Dhamma, written from the Pāli Tipiṭaka and its commentaries.",
   "foot.library": "The Library",

@@ -63,6 +63,10 @@ LANG_DATA.hi = {
     "art.notfound": "Lekh nahin mila",
     "art.notfound.text": "Yah lekh pustakalay mein nahin hai.",
     "art.download": "Download karen",
+    "author.kicker": "Lekhak",
+    "author.articles": "Lekh",
+    "author.none": "Abhi koi lekh nahin.",
+    "author.notfound": "Lekhak nahin mila",
 
     "foot.text": "Rūḍhivādi Theravāda Dhamma ka pustakalay, jo Pāli Tipiṭaka aur uski aṭṭhakathaon ke aadhaar par likha gaya hai.",
     "foot.library": "Pustakalay",

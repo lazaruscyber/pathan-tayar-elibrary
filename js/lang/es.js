@@ -62,6 +62,10 @@ LANG_DATA.es = {
     "art.notfound": "Artículo no encontrado",
     "art.notfound.text": "Este artículo no está en la biblioteca.",
     "art.download": "Descargar",
+    "author.kicker": "Autor",
+    "author.articles": "Artículos",
+    "author.none": "Todavía no hay artículos.",
+    "author.notfound": "Autor no encontrado",
 
     "foot.text": "Una biblioteca del Dhamma theravāda ortodoxo, escrita a partir del Tipiṭaka pāli y sus comentarios.",
     "foot.library": "La biblioteca",

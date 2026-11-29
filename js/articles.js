@@ -116,6 +116,7 @@ var ICONS = {
   wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/>',
   path: '<path d="M12 3v18M12 6h7l2 2-2 2h-7M12 12H5l-2 2 2 2h7"/>',
   more: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  author: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/>',
   audio: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.2"/><rect x="17" y="14" width="4" height="6" rx="1.2"/>',
   media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'
 };
@@ -228,6 +229,27 @@ var MD = (function () {
   return { parse: parse, html: html, plain: plain, player: player, kind: kind };
 })();
 
+/*
+  AUTHORS are read from the markdown files in the "authors" folder.
+  A blog article names its author with "author: <file name>". Profile page: author.html?id=<file name>.
+*/
+var DEFAULT_AUTHOR = "pathan-tayar-editors";
+function getAuthor(id) {
+  var all = (typeof AUTHORS !== "undefined" && AUTHORS) || {};
+  if (!id || !all.en || !all.en[id]) return null;
+  var base = MD.parse(all.en[id]);
+  var code = (typeof I18N !== "undefined" && I18N.lang.code) || "en";
+  var tr = code !== "en" && all[code] && all[code][id] ? MD.parse(all[code][id]) : null;
+  return {
+    id: id,
+    name: base.meta.name || id,
+    role: (tr && tr.meta.role) || base.meta.role || "",
+    image: base.meta.image || "",
+    md: (tr && tr.md) || base.md
+  };
+}
+function authorUrl(id) { return "author.html?id=" + encodeURIComponent(id); }
+
 var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {}).map(function (id) {
   var p = MD.parse(CONTENT.en[id]), m = p.meta;
   return {
@@ -236,6 +258,8 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     excerpt: m.excerpt || "", image: m.image || "", spotlight: m.spotlight === true, featured: Number(m.featured) || 0,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
     poster: m.poster || "",
+    // Every blog article has an author; it falls back to the editors when none is given.
+    author: m.author || (m.type === "article" || !m.type ? DEFAULT_AUTHOR : ""),
     md: p.md, body: p.body.length ? p.body : [""]
   };
 });

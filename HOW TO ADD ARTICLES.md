@@ -30,6 +30,7 @@ Details you can use at the top:
 | `group` | the section inside the type. Articles: `general`, `charity`. Books: `suttanta`, `abhidhamma`, `commentary`, `manual`. Encyclopedia: `realities`, `analysis`, `teachings`. Media: `video`, `audio` |
 | `title` | the Pāli title |
 | `english` | the English rendering shown under the title |
+| `author` | for blog articles (type `article`): the author’s file name from the `authors` folder, for example `pathan-tayar-editors`. If left out, Pathan Tayar Editors is used |
 | `image` | optional photo address shown at the top |
 | `excerpt` | optional short text, used when the article is shown on the home page (Spotlight or Featured) |
 | `spotlight` | `true` on the one blog article shown at the top of the home page (Spotlight article) |
@@ -90,6 +91,23 @@ Text about the recording.
 
 Keep each file under 100 MB so GitHub accepts it. Long recordings can be made smaller, for example as a 64 kbps mono MP3.
 On the search page each section (Video, Audio, ...) is a checkbox. All are ticked at first; untick the ones you don't want.
+
+# Authors
+
+Every blog article (type `article`) shows its author under the title, with an author icon. Clicking the name opens the author’s page, which lists every article they wrote.
+
+Each author is one file in the `authors` folder. The file name is what articles use in their `author:` line, and the page address is `author.html?id=<file name>`.
+
+```
+---
+name: Pathan Tayar Editors
+role: Editorial team
+image: optional photo address (the author icon is used if left out)
+---
+A short introduction to the author.
+```
+
+Translations go in `authors/es/`, `authors/fr/` and so on, like pages (`role` and the text are read from them). After adding an author, update the library as usual.
 
 # Pages (not articles)
 

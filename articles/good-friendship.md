@@ -1,6 +1,7 @@
 ---
 type: article
 group: general
+author: pathan-tayar-editors
 title: Good Friends
 english: Why the company we keep matters so much
 excerpt: The Buddha’s closest attendant thought good friends were half of the spiritual life. The Buddha corrected him: they are the whole of it.

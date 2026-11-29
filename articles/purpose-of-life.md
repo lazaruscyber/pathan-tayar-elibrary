@@ -1,6 +1,7 @@
 ---
 type: article
 group: general
+author: pathan-tayar-editors
 title: The Purpose of Life
 english: A Buddhist answer to an old question
 excerpt: Most of us ask it at some point, usually late at night. The Buddha gave a clear answer, and it begins with how lucky we are to be here at all.

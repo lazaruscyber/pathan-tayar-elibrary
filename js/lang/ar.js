@@ -62,6 +62,10 @@ LANG_DATA.ar = {
     "art.notfound": "المقالة غير موجودة",
     "art.notfound.text": "هذه المقالة ليست في المكتبة.",
     "art.download": "تنزيل",
+    "author.kicker": "الكاتب",
+    "author.articles": "المقالات",
+    "author.none": "لا توجد مقالات بعد.",
+    "author.notfound": "لم يُعثر على الكاتب",
 
     "foot.text": "مكتبة لدمّا الثيرافادا الأصيل، مكتوبة استنادًا إلى تيبيتاكا باللغة البالية وشروحه.",
     "foot.library": "المكتبة",

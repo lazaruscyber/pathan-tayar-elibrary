@@ -1,13 +1,12 @@
 ---
 type: article
 group: general
+author: pathan-tayar-editors
 title: Depression
 english: Finding light in the Buddha’s teaching
 excerpt: Depression is real, and you are not weak for having it. Here is what the Buddha’s teaching can offer when the mind feels heavy.
 featured: 3
 ---
-If you are thinking about hurting yourself, please stop reading for a moment and call your local emergency number or a crisis line, or tell someone you trust right now. You matter, and you do not have to carry this by yourself.
-
 Depression is hard to explain to anyone who has not been through it. It is more than sadness. It can make getting out of bed feel like climbing a hill, drain the joy out of the things you once loved, and fill your head with a quiet, convincing voice that says nothing will ever change. If that is where you are, I want to say first that you are not weak, and you are not a bad Buddhist or a bad person for feeling this way.
 
 I also want to be clear that what follows does not replace a doctor. The Buddha never asked anyone to suffer illness without help, and he accepted treatment from the physician Jīvaka himself. Once, walking through a monastery, he found a monk with a stomach illness lying in his own filth, left alone by the others. The Buddha washed him with his own hands and laid him on a clean bed. Then he gathered the monks together and told them: “Whoever would care for me should care for the sick” (Vinaya, Mahāvagga 8.26). Seeing a doctor, taking the medicine you are prescribed and talking to a counsellor are all in keeping with the Dhamma. They are part of looking after the body and mind you need in order to practise at all.

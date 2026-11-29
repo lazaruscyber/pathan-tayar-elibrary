@@ -818,3 +818,24 @@ html[lang="ur"] .opt-tab-text { line-height: 1.9; }
   .opt-close { position: fixed; top: 10px; right: 10px; z-index: 2; }
   [dir="rtl"] .opt-close { right: auto; left: 10px; }
 }
+
+/* ---------- Author: byline on blog articles and the profile page ---------- */
+.byline { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; font-size: 1rem; }
+.page.blog .byline { max-width: 760px; margin-inline: auto; }
+.byline-ico, .profile-ico { flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--robe); color: #fff; }
+.byline-ico { width: 34px; height: 34px; }
+.byline-ico .ico { width: 19px; height: 19px; }
+.byline-ico img, .profile-ico img { width: 100%; height: 100%; object-fit: cover; }
+.byline-name, .byline-name:hover { color: #f1e9e6; font-weight: 700; text-decoration: none; }
+.byline-name:hover, .byline-name:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+.page.author-page { max-width: 980px; }
+.profile { display: flex; align-items: center; gap: 24px; margin-bottom: 26px; }
+.profile-ico { width: 96px; height: 96px; }
+.profile-ico .ico { width: 52px; height: 52px; }
+.profile-kicker { margin: 0 0 4px !important; font-size: 0.85rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #d39a8b; }
+.profile h1 { margin: 0; }
+.profile .page-sub { margin: 4px 0 0; }
+.profile-bio { max-width: 760px; }
+.profile-head { font-size: 1.5rem; margin: 40px 0 18px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.profile-count { font-size: 0.95rem; font-weight: 400; color: #b9afab; margin-inline-start: 6px; }
+@media (max-width: 600px) { .profile { gap: 16px; } .profile-ico { width: 72px; height: 72px; } .profile-ico .ico { width: 40px; height: 40px; } }

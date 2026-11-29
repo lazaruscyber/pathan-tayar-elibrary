@@ -1,6 +1,7 @@
 ---
 type: article
 group: general
+author: pathan-tayar-editors
 title: The Three Baskets
 english: An introduction to the Tipiṭaka
 excerpt: The teaching of the Buddha has been preserved in Pāli in three collections. Here is how they are arranged, and how they were first recited.

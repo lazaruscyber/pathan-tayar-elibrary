@@ -62,6 +62,10 @@ LANG_DATA.ur = {
     "art.notfound": "مضمون نہیں ملا",
     "art.notfound.text": "یہ مضمون کتب خانے میں موجود نہیں۔",
     "art.download": "ڈاؤن لوڈ کریں",
+    "author.kicker": "مصنف",
+    "author.articles": "مضامین",
+    "author.none": "ابھی کوئی مضمون نہیں۔",
+    "author.notfound": "مصنف نہیں ملا",
 
     "foot.text": "راسخ العقیدہ تھیرواد دھمّ کا کتب خانہ، جو پالی تِپِٹک اور اس کی شرحوں کی بنیاد پر لکھا گیا ہے۔",
     "foot.library": "کتب خانہ",

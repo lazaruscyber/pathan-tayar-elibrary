@@ -62,6 +62,10 @@ LANG_DATA.tr = {
     "art.notfound": "Makale bulunamadı",
     "art.notfound.text": "Bu makale kütüphanede yok.",
     "art.download": "İndir",
+    "author.kicker": "Yazar",
+    "author.articles": "Makaleler",
+    "author.none": "Henüz makale yok.",
+    "author.notfound": "Yazar bulunamadı",
 
     "foot.text": "Pāli Tipiṭaka’ya ve şerhlerine dayanılarak yazılmış, ortodoks Theravāda Dhamma’sının kütüphanesi.",
     "foot.library": "Kütüphane",

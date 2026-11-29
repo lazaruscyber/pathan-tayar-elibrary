@@ -1,6 +1,7 @@
 ---
 type: article
 group: charity
+author: pathan-tayar-editors
 title: Dhammadāna
 english: The Gift of the Dhamma
 ---

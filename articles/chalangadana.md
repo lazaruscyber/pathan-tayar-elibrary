@@ -1,6 +1,7 @@
 ---
 type: article
 group: charity
+author: pathan-tayar-editors
 title: Chaḷaṅgadāna
 english: The Gift with Six Factors
 ---

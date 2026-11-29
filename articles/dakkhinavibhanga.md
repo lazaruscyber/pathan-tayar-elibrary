@@ -1,6 +1,7 @@
 ---
 type: article
 group: charity
+author: pathan-tayar-editors
 title: Dakkhiṇāvibhaṅga
 english: The Analysis of Offerings
 ---

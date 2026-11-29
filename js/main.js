@@ -453,6 +453,34 @@
     });
   });
 
+  /* ---------- author: byline on blog articles, and the profile page ---------- */
+  function avatar(au, cls) {
+    return '<span class="' + cls + '">' + (au.image ? '<img src="' + esc(au.image) + '" alt="">' : icon("author")) + "</span>";
+  }
+  function byline(a) {
+    var au = a.type === "article" && getAuthor(a.author);
+    if (!au) return "";
+    return '<p class="byline">' + avatar(au, "byline-ico") +
+      '<a class="byline-name" href="' + authorUrl(au.id) + '">' + esc(au.name) + "</a></p>";
+  }
+  var prof = document.getElementById("author-page");
+  if (prof) {
+    var au = getAuthor(new URLSearchParams(location.search).get("id"));
+    if (!au) {
+      prof.innerHTML = "<h1>" + esc(T("author.notfound")) + "</h1>";
+    } else {
+      document.title = au.name + " | Pathan Tayar";
+      var written = ARTICLES.filter(function (x) { return x.type === "article" && x.author === au.id; }).sort(byTitle);
+      prof.innerHTML = '<header class="profile">' + avatar(au, "profile-ico") + '<div class="profile-text">' +
+          '<p class="profile-kicker">' + esc(T("author.kicker")) + "</p><h1>" + esc(au.name) + "</h1>" +
+          (au.role ? '<p class="page-sub">' + esc(au.role) + "</p>" : "") + "</div></header>" +
+        (au.md ? '<div class="page-body profile-bio">' + MD.html(au.md) + "</div>" : "") +
+        '<h2 class="profile-head">' + esc(T("author.articles")) + ' <span class="profile-count">' + written.length + "</span></h2>" +
+        (written.length ? '<div class="grid-3">' + written.map(function (x) { return card(x, 160); }).join("") + "</div>" :
+          '<p class="empty">' + esc(T("author.none")) + "</p>");
+    }
+  }
+
   /* ---------- article page: a plain single-column page ---------- */
   var page = document.getElementById("article");
   if (page) {
@@ -475,6 +503,7 @@
       (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
       "<h1>" + esc(tr.title) + "</h1>" +
       '<p class="page-sub">' + esc(tr.english) + "</p>") +
+      byline(a) +
       (playable ? MD.player(a.file, "", a.poster || a.image) : "") +
       '<div class="page-body">' + MD.html(tr.md) + "</div>" +
       (a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(a.file) + '" download>' +
