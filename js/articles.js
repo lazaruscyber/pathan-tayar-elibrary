@@ -116,6 +116,7 @@ var ICONS = {
   wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/>',
   path: '<path d="M12 3v18M12 6h7l2 2-2 2h-7M12 12H5l-2 2 2 2h7"/>',
   more: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  gem: '<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>',
   author: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/>',
   audio: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.2"/><rect x="17" y="14" width="4" height="6" rx="1.2"/>',
   media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'
@@ -206,10 +207,17 @@ var MD = (function () {
     return '<figure class="md-media md-' + (k === "audio" ? "audio" : "video") + '">' + (k === "audio" ? '<span class="md-media-ico">' + icon("audio") + "</span>" : "") +
       el + (caption ? "<figcaption>" + inline(caption) + "</figcaption>" : "") + "</figure>";
   }
+  // ```defs block: one "Label | text" pair per line, shown as a definition list.
+  function defs(body) {
+    return '<dl class="md-defs">' + body.split("\n").filter(function (l) { return l.trim(); }).map(function (l) {
+      var i = l.indexOf("|");
+      return "<div><dt>" + inline(i < 0 ? l.trim() : l.slice(0, i).trim()) + "</dt><dd>" + inline(i < 0 ? "" : l.slice(i + 1).trim()) + "</dd></div>";
+    }).join("") + "</dl>";
+  }
   function html(src) {
     var fenced = [];
-    src = src.replace(/\r\n?/g, "\n").replace(/^```(cards|form)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, function (m, kind, body) {
-      fenced.push(kind === "cards" ? cards(body) : form(body));
+    src = src.replace(/\r\n?/g, "\n").replace(/^```(cards|form|defs)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, function (m, kind, body) {
+      fenced.push(kind === "cards" ? cards(body) : kind === "defs" ? defs(body) : form(body));
       return "\n\n\u0000" + (fenced.length - 1) + "\u0000\n\n";
     });
     return blocks(src).map(function (b) {
@@ -239,7 +247,7 @@ var MD = (function () {
     }
     return { meta: meta, md: body.trim(), body: blocks(body.replace(/```[\s\S]*?```/g, "")).map(plain).filter(Boolean) };
   }
-  return { parse: parse, html: html, plain: plain, player: player, kind: kind };
+  return { parse: parse, html: html, inline: inline, plain: plain, player: player, kind: kind };
 })();
 
 /*
@@ -272,6 +280,9 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
     // Date added, for blog articles: "2026-11-29" or "2026-11-29 20:30". Newest are shown first.
     date: /^\d{4}-\d{2}-\d{2}( \d{1,2}:\d{2})?$/.test(String(m.date || "").trim()) ? String(m.date).trim() : "",
+    // Encyclopedia entries: grammar line, literal meaning, related entries (file names, comma separated).
+    grammar: m.grammar || "", literal: m.literal || "",
+    related: String(m.related || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean),
     poster: m.poster || "", imageCredit: m.imagecredit || "", imageSource: m.imagesource || "",
     // Which part of the photo to keep when it is cropped, e.g. "center 15%" (only letters, digits, % and spaces).
     imagePos: /^[\w% .-]{1,30}$/.test(m.imageposition || "") ? m.imageposition : "",
@@ -304,8 +315,9 @@ function getPage(id) {
 /* Articles and pages shown in the menus of the top bar, in order. */
 const MENUS = {
   teachings: [
-    { label: "menu.truths", id: "ariya-sacca", icon: "wheel" },
-    { label: "menu.path", id: "ariya-magga", icon: "path" },
+    { label: "menu.truths", id: "four-noble-truths", icon: "wheel" },
+    { label: "menu.path", id: "eightfold-path", icon: "path" },
+    { label: "menu.creed", id: "theravada-creed", icon: "gem" },
     { label: "menu.more", href: "library.html?t=encyclopedia", icon: "more" }
   ],
   charity: [

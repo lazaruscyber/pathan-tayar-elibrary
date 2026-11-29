@@ -46,6 +46,12 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Blog articles.** Removed all old blog articles. There are now three, all fully translated: The Purpose of Life (`purpose-of-life`, also the Spotlight), Good Friends (`good-friendship`) and Depression (`depression`). They have charity-style photo headers with photo credits; `imageposition:` chooses which part of a photo stays visible when cropped.
 - **Authors.** Added the `authors/` folder, a byline with an author icon on blog articles, and `author.html` profile pages that list the author's articles.
 
+## Session of 2026-11-30
+
+- **Encyclopedia.** All 13 entries rewritten as dictionary entries (headword, `grammar`, `english`, `literal`, text with ```defs blocks, "In the texts" references, `related` links), translated into all 7 languages. Facts from the Abhidhammattha Saṅgaha, Visuddhimagga and suttas.
+- **Buddha’s Teachings menu.** Now Noble Truths, Eightfold Path, Theravāda Creed (new) and View more. Each opens a blog article: `four-noble-truths`, `eightfold-path`, `theravada-creed` (refuges, the three recollections, the five precepts), all translated.
+- **Wording.** Don't keep repeating "orthodox" on the site; it was removed from the description, footer, author bio, llms.txt and the share image.
+
 ## Open points
 
 - The Articles section still has a "Charity" section with no articles in it.

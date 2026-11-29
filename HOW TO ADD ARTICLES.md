@@ -43,6 +43,9 @@ Details you can use at the top:
 | `poster` | for videos: optional picture shown before the video plays |
 | `filetype` | optional, for example `PDF` (taken from the file name if left out) |
 | `filesize` | for example `88 MB` |
+| `grammar` | for encyclopedia entries: the word class, for example `noun, neuter`. Shown under the headword |
+| `literal` | for encyclopedia entries: the literal meaning or word origin, shown after “Literally” |
+| `related` | for encyclopedia entries: other entries to link at the bottom, by file name, separated by commas, for example `citta, cetasika, rupa` |
 
 ## 3. Formatting in the text
 
@@ -144,6 +147,17 @@ send | Distributing Dhamma books | optional small text
 
 Each line is one card: an icon name, a title, and optional small text, separated by `|`.
 
+## Definition lists (used in encyclopedia entries)
+
+````
+```defs
+Citta | consciousness, the knowing of an object
+Cetasika | mental factors arising together with consciousness
+```
+````
+
+Each line is one entry: a label, then `|`, then its explanation. Words in `*stars*` are shown in italics. Encyclopedia pages are laid out like a dictionary entry: the Pāli headword, the word class, the English rendering and the literal meaning at the top, then the text, then the related entries.
+
 ## Forms (sent by email to lyan.lha23@gmail.com)
 
 ````
@@ -166,7 +180,7 @@ When the site is opened from your computer, pressing Send opens your email app w
 
 ## Icon names
 
-gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, encyclopedia, wheel, path, more
+gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, encyclopedia, wheel, path, gem, more
 
 # Large files (books and audio) on the live website
 

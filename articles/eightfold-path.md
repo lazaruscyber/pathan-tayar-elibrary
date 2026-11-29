@@ -1,0 +1,31 @@
+---
+type: article
+group: general
+date: 2026-11-30 01:00
+author: pathan-tayar-editors
+title: The Noble Eightfold Path
+english: The way that leads to the end of suffering
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Forest_path_surrounded_by_green_trees.jpg/1920px-Forest_path_surrounded_by_green_trees.jpg
+imagecredit: Photo: Zed Can77, CC0
+imagesource: https://commons.wikimedia.org/wiki/File:Forest_path_surrounded_by_green_trees.jpg
+excerpt: The Buddha compared the path to an ancient road, overgrown and forgotten, that he had found again in the forest. It has eight factors, and every one of them can be practised.
+---
+The Buddha once described his awakening with a simple picture. Suppose, he said, a man wandering through a forest came upon an ancient path, a road travelled by people long ago. Following it, he found an ancient city, with parks and groves and lotus ponds, surrounded by walls, a beautiful place where people had once lived. He went to the king and said, "Sire, rebuild that city," and the king did, and in time it became prosperous and full of people again. "So too, bhikkhave, I saw the ancient path, the ancient road travelled by the Perfectly Enlightened Ones of the past. And what is that ancient path? It is this Noble Eightfold Path" (Saṃyutta Nikāya 12.65).
+
+The Buddha did not claim to have invented the way to freedom. He rediscovered it, cleared it, and showed it to others. In his first discourse he called it the middle way, because it turns away from both indulgence in sense pleasures and the self-torment that many ascetics of his time believed would purify them. It is the fourth of the Four Noble Truths, the truth of the way leading to the end of suffering, and it has eight factors.
+
+Right view comes first. The Buddha defined it as knowledge of suffering, of its origin, of its cessation and of the way leading to its cessation (Saṃyutta Nikāya 45.8). At the beginning of the path it is a sound understanding taken on trust and tested in life: that actions have results, that generosity and virtue bear fruit, that there is this world and the next, and that there are those who have realised the truth and teach it. At the end of the path it becomes direct seeing. In the Great Forty Discourse (Majjhima Nikāya 117) the Buddha explained that right view leads the way, because it is by right view that one recognises wrong view as wrong and right view as right, and so every other factor depends on it.
+
+Right intention is the intention of renunciation, of non-ill will and of harmlessness. It is the turning of the heart away from craving and cruelty, towards letting go, goodwill and compassion. Then come three factors of conduct. Right speech is abstaining from false speech, divisive speech, harsh speech and idle chatter. Right action is abstaining from killing, from taking what is not given, and from sexual misconduct. Right livelihood is giving up a wrong way of living and earning one's living in a right way, without harm or deceit.
+
+Right effort is the fourfold effort: to prevent unwholesome states that have not yet arisen, to abandon those that have arisen, to arouse wholesome states that have not yet arisen, and to maintain and perfect those that have. Right mindfulness is the four foundations of mindfulness, by which a bhikkhu dwells contemplating the body as body, feelings as feelings, mind as mind and phenomena as phenomena, ardent, clearly comprehending and mindful, having put away longing and distress for the world. Right concentration is the four jhānas, the deep stillness of a mind gathered and unified on its object.
+
+These eight are not stages to be completed one after another, like rungs on a ladder. When the layman Visākha asked the Bhikkhunī Dhammadinnā how the factors are arranged, she explained that they fall into three trainings (Majjhima Nikāya 44). Right speech, right action and right livelihood make up the training in virtue. Right effort, right mindfulness and right concentration make up the training in concentration. Right view and right intention make up the training in wisdom. Virtue steadies the mind, a steady mind can see clearly, and clear seeing in turn makes virtue natural rather than forced. The three grow together, each supporting the others.
+
+For most of us the path begins in ordinary life, with the five precepts kept carefully, with honest work, with kind and truthful speech, with a little time each day given to calming the mind and reflecting on the Dhamma. This is already the path. The Buddha did not reserve it for those who could leave the world, though he praised the life of the bhikkhu as the most favourable condition for walking it to the end. Many of his lay disciples, such as the merchant Anāthapiṇḍika and the laywoman Visākhā, became stream-enterers while living as householders.
+
+The path reaches its completion at the moment of awakening. The commentaries explain that in the supramundane path consciousness all eight factors arise together in a single moment, with Nibbāna as their object, cutting off defilements that could never be removed by ordinary effort alone. There are four such moments, the paths of stream-entry, once-returning, non-returning and arahantship, and with the last of them suffering is brought to an end.
+
+In the final hours of his life, lying between two sāla trees at Kusinārā, the Buddha was approached by a wandering ascetic named Subhadda, who asked whether the other famous teachers of the day had truly understood. The Buddha set the question aside and said: "In whatever Dhamma and Discipline the Noble Eightfold Path is not found, no ascetic of the first, second, third or fourth degree is found there. In this Dhamma and Discipline the Noble Eightfold Path is found, and here are found ascetics of the first, second, third and fourth degree" (Dīgha Nikāya 16). Subhadda went forth that night and became the last disciple the Buddha received in person, and before long he too became an arahant.
+
+The ancient road is still there. It has been kept clear for more than two and a half thousand years by those who walked it before us, and every step taken along it, however small, leads in the same direction: towards the city of peace that the Buddha found and opened to the world.

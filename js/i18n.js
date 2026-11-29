@@ -52,7 +52,10 @@ var EN = {
   "ts.small": "Small",
   "ts.default": "Default",
   "ts.large": "Large",
-  "meta.description": "A free library of orthodox Theravāda Dhamma: articles, books and recordings from the Pāli Tipiṭaka and its commentaries, in eight languages.",
+  "meta.description": "A free library of Theravāda Dhamma: articles, books and recordings from the Pāli Tipiṭaka and its commentaries, in eight languages.",
+  "dict.literal": "Literally",
+  "dict.related": "Related entries",
+  "menu.creed": "Theravāda Creed",
   "menu.browse": "Browse",
   "menu.browse.text": "Search everything",
   "nav.browse": "Browse / Search Everything",
@@ -90,7 +93,7 @@ var EN = {
   "author.none": "No articles yet.",
   "author.notfound": "Author not found",
 
-  "foot.text": "A library of orthodox Theravāda Dhamma, written from the Pāli Tipiṭaka and its commentaries.",
+  "foot.text": "A library of Theravāda Dhamma, written from the Pāli Tipiṭaka and its commentaries.",
   "foot.library": "The Library",
   "foot.browse": "Browse everything",
   "foot.about": "About",
@@ -224,7 +227,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=20"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {
@@ -238,14 +241,16 @@ var I18N = (function () {
     },
     art: function (a) {
       var src = (typeof CONTENT !== "undefined" && CONTENT[lang.code] || {})[a.id];
-      if (!src || lang.code === "en") return { title: a.title, english: a.english, body: a.body, excerpt: a.excerpt, md: a.md };
+      if (!src || lang.code === "en") return { title: a.title, english: a.english, body: a.body, excerpt: a.excerpt, md: a.md, grammar: a.grammar, literal: a.literal };
       var p = MD.parse(src), m = p.meta;
       return {
         title: m.title || a.title,
         english: m.english || a.english,
         body: p.body.length ? p.body : a.body,
         excerpt: m.excerpt || (p.body.length ? "" : a.excerpt),
-        md: p.md || a.md
+        md: p.md || a.md,
+        grammar: m.grammar || a.grammar,
+        literal: m.literal || a.literal
       };
     },
     size: function () { return size; },

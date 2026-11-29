@@ -1,6 +1,6 @@
 LANG_DATA.pt = {
   ui: {
-    "meta.description": "Uma biblioteca gratuita do Dhamma Theravāda ortodoxo: artigos, livros e gravações do Tipiṭaka Pāli e dos seus comentários, em oito línguas.",
+    "meta.description": "Uma biblioteca gratuita do Dhamma Theravāda: artigos, livros e gravações do Tipiṭaka Pāli e dos seus comentários, em oito línguas.",
     "opt.button": "Opções",
     "opt.title": "Opções do site",
     "opt.language": "Idioma",
@@ -17,6 +17,9 @@ LANG_DATA.pt = {
     "form.mail": "A sua aplicação de e-mail vai abrir com a mensagem pronta a enviar.",
     "menu.truths": "Nobres Verdades",
     "menu.path": "Óctuplo Caminho",
+    "menu.creed": "Credo Theravāda",
+    "dict.literal": "Literalmente",
+    "dict.related": "Entradas relacionadas",
     "menu.more": "Ver mais",
     "menu.browse": "Explorar",
     "menu.browse.text": "Pesquisar tudo",
@@ -68,7 +71,7 @@ LANG_DATA.pt = {
     "author.none": "Ainda não há artigos.",
     "author.notfound": "Autor não encontrado",
 
-    "foot.text": "Uma biblioteca do Dhamma theravāda ortodoxo, escrita a partir do Tipiṭaka pāli e de seus comentários.",
+    "foot.text": "Uma biblioteca do Dhamma theravāda, escrita a partir do Tipiṭaka pāli e de seus comentários.",
     "foot.library": "A biblioteca",
     "foot.browse": "Explorar tudo",
     "foot.about": "Sobre",

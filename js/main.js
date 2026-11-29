@@ -514,6 +514,22 @@
     var playable = a.type === "media" && a.file && MD.kind(a.file);
     var local = a.file && !/^https?:/i.test(a.file);
     // Blog articles (type "article") with a photo get the same photo header as the charity and search pages.
+    // Encyclopedia entries are laid out like a dictionary entry.
+    if (a.type === "encyclopedia") {
+      page.classList.add("dict");
+      var rel = a.related.map(byId).filter(Boolean);
+      page.innerHTML = '<header class="dict-head"><p class="dict-kicker">' + icon(TYPES.encyclopedia.icon) + "<span>" + esc(typeOne("encyclopedia")) + "</span></p>" +
+        '<h1 class="dict-word">' + esc(tr.title) + "</h1>" +
+        (tr.grammar ? '<p class="dict-gram">' + esc(tr.grammar) + "</p>" : "") +
+        (tr.english ? '<p class="dict-gloss">' + esc(tr.english) + "</p>" : "") +
+        (tr.literal ? '<p class="dict-lit"><span class="dict-label">' + esc(T("dict.literal")) + "</span>" + MD.inline(tr.literal) + "</p>" : "") +
+        "</header>" +
+        '<div class="page-body dict-body">' + MD.html(tr.md) + "</div>" +
+        (rel.length ? '<nav class="dict-related" aria-label="' + esc(T("dict.related")) + '"><h2>' + esc(T("dict.related")) + "</h2><ul>" +
+          rel.map(function (r) { var rt = I18N.art(r); return '<li><a href="' + url(r) + '"><span class="dr-word">' + esc(rt.title) + '</span><span class="dr-gloss">' + esc(rt.english) + "</span></a></li>"; }).join("") +
+          "</ul></nav>" : "");
+      return;
+    }
     var blogHero = a.type === "article" && a.image;
     if (blogHero) page.classList.add("blog");
     page.innerHTML = (blogHero ?

@@ -1,6 +1,6 @@
 LANG_DATA.tr = {
   ui: {
-    "meta.description": "Ortodoks Theravāda Dhamma’sının ücretsiz kütüphanesi: Pāli Tipiṭaka’dan ve yorumlarından makaleler, kitaplar ve kayıtlar, sekiz dilde.",
+    "meta.description": "Theravāda Dhamma’sının ücretsiz kütüphanesi: Pāli Tipiṭaka’dan ve yorumlarından makaleler, kitaplar ve kayıtlar, sekiz dilde.",
     "opt.button": "Seçenekler",
     "opt.title": "Site Seçenekleri",
     "opt.language": "Dil",
@@ -17,6 +17,9 @@ LANG_DATA.tr = {
     "form.mail": "E-posta uygulamanız, mesaj gönderilmeye hazır olarak açılacak.",
     "menu.truths": "Soylu Gerçekler",
     "menu.path": "Sekiz Aşamalı Yol",
+    "menu.creed": "Theravāda İnancı",
+    "dict.literal": "Kelime anlamı",
+    "dict.related": "İlgili maddeler",
     "menu.more": "Daha fazla",
     "menu.browse": "Göz At",
     "menu.browse.text": "Her şeyde ara",
@@ -68,7 +71,7 @@ LANG_DATA.tr = {
     "author.none": "Henüz makale yok.",
     "author.notfound": "Yazar bulunamadı",
 
-    "foot.text": "Pāli Tipiṭaka’ya ve şerhlerine dayanılarak yazılmış, ortodoks Theravāda Dhamma’sının kütüphanesi.",
+    "foot.text": "Pāli Tipiṭaka’ya ve şerhlerine dayanılarak yazılmış bir Theravāda Dhamma’sı kütüphanesi.",
     "foot.library": "Kütüphane",
     "foot.browse": "Tümüne göz at",
     "foot.about": "Hakkında",

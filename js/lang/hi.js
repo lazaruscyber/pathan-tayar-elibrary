@@ -1,7 +1,7 @@
 /* Hindi written in Latin (Roman) script */
 LANG_DATA.hi = {
   ui: {
-    "meta.description": "Paramparaagat Theravāda Dhamma ka ek nishulk pustakalay: Pāli Tipiṭaka aur uski aṭṭhakathāon se lekh, pustakein aur recordings, aath bhaashaon mein.",
+    "meta.description": "Theravāda Dhamma ka ek nishulk pustakalay: Pāli Tipiṭaka aur uski aṭṭhakathāon se lekh, pustakein aur recordings, aath bhaashaon mein.",
     "opt.button": "Vikalp",
     "opt.title": "Site ke vikalp",
     "opt.language": "Bhaasha",
@@ -18,6 +18,9 @@ LANG_DATA.hi = {
     "form.mail": "Aapka email app sandesh ke saath khulega, bhejne ke liye taiyaar.",
     "menu.truths": "Aarya Satya",
     "menu.path": "Ashtaangik Maarg",
+    "menu.creed": "Theravāda Shraddhā",
+    "dict.literal": "Shabdik arth",
+    "dict.related": "Sambandhit pravishtiyaan",
     "menu.more": "Aur dekhen",
     "menu.browse": "Dekhen",
     "menu.browse.text": "Sab kuchh khojen",
@@ -69,7 +72,7 @@ LANG_DATA.hi = {
     "author.none": "Abhi koi lekh nahin.",
     "author.notfound": "Lekhak nahin mila",
 
-    "foot.text": "Rūḍhivādi Theravāda Dhamma ka pustakalay, jo Pāli Tipiṭaka aur uski aṭṭhakathaon ke aadhaar par likha gaya hai.",
+    "foot.text": "Theravāda Dhamma ka pustakalay, jo Pāli Tipiṭaka aur uski aṭṭhakathaon ke aadhaar par likha gaya hai.",
     "foot.library": "Pustakalay",
     "foot.browse": "Sab dekhen",
     "foot.about": "Hamare baare mein",
