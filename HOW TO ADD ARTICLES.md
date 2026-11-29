@@ -32,6 +32,8 @@ Details you can use at the top:
 | `english` | the English rendering shown under the title |
 | `author` | for blog articles (type `article`): the author’s file name from the `authors` folder, for example `pathan-tayar-editors`. If left out, Pathan Tayar Editors is used |
 | `image` | optional photo address shown at the top |
+| `imagecredit` | optional photo credit shown on the photo, for example `Photo: Ermell, CC BY-SA 4.0`. Needed for CC BY and CC BY-SA photos |
+| `imagesource` | optional link for the credit, usually the photo’s Wikimedia Commons page |
 | `excerpt` | optional short text, used when the article is shown on the home page (Spotlight or Featured) |
 | `spotlight` | `true` on the one blog article shown at the top of the home page (Spotlight article) |
 | `featured` | `1`, `2` or `3` on the blog articles shown in the home page Featured section, in that order |

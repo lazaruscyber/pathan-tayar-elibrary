@@ -4,6 +4,9 @@ group: general
 author: pathan-tayar-editors
 title: Depression
 english: Finding light in the Buddha’s teaching
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Rain_on_window_pane_P1320871.jpg/1920px-Rain_on_window_pane_P1320871.jpg
+imagecredit: Photo: Ermell, CC BY-SA 4.0
+imagesource: https://commons.wikimedia.org/wiki/File:Rain_on_window_pane_P1320871.jpg
 excerpt: Depression is real, and you are not weak for having it. Here is what the Buddha’s teaching can offer when the mind feels heavy.
 featured: 3
 ---

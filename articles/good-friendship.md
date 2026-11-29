@@ -4,6 +4,9 @@ group: general
 author: pathan-tayar-editors
 title: Good Friends
 english: Why the company we keep matters so much
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/People-3280571.jpg/1920px-People-3280571.jpg
+imagecredit: Photo: SadahamYathra, CC0
+imagesource: https://commons.wikimedia.org/wiki/File:People-3280571.jpg
 excerpt: The Buddha’s closest attendant thought good friends were half of the spiritual life. The Buddha corrected him: they are the whole of it.
 featured: 2
 ---

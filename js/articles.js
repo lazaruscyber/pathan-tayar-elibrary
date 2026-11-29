@@ -257,7 +257,7 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     title: m.title || id, english: m.english || "",
     excerpt: m.excerpt || "", image: m.image || "", spotlight: m.spotlight === true, featured: Number(m.featured) || 0,
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
-    poster: m.poster || "",
+    poster: m.poster || "", imageCredit: m.imagecredit || "", imageSource: m.imagesource || "",
     // Every blog article has an author; it falls back to the editors when none is given.
     author: m.author || (m.type === "article" || !m.type ? DEFAULT_AUTHOR : ""),
     md: p.md, body: p.body.length ? p.body : [""]

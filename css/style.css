@@ -192,7 +192,7 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .btn-primary:hover { background: var(--robe-fold); color: #fff; }
 
 /* ---------- Home: hero ---------- */
-.hero-media { aspect-ratio: 16 / 6.6; background: var(--lid) center / cover no-repeat; }
+.hero-media { position: relative; aspect-ratio: 16 / 6.6; background: var(--lid) center / cover no-repeat; }
 .hero-caption { background: var(--robe-tint-2); padding: 44px 110px 50px; }
 .hero-kicker { font-size: 0.95rem !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--robe-sunlit); margin-bottom: 8px !important; }
 .hero-caption h1 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 700; margin-bottom: 18px; }
@@ -839,3 +839,8 @@ html[lang="ur"] .opt-tab-text { line-height: 1.9; }
 .profile-head { font-size: 1.5rem; margin: 40px 0 18px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .profile-count { font-size: 0.95rem; font-weight: 400; color: #b9afab; margin-inline-start: 6px; }
 @media (max-width: 600px) { .profile { gap: 16px; } .profile-ico { width: 72px; height: 72px; } .profile-ico .ico { width: 40px; height: 40px; } }
+
+/* Photo credit in the corner of a blog article's header photo. */
+.hero-credit { position: absolute; z-index: 1; right: 12px; top: 10px; padding: 3px 8px; font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); background: rgba(0, 0, 0, 0.4); text-decoration: none; }
+a.hero-credit:hover { color: #fff; text-decoration: underline; }
+[dir="rtl"] .hero-credit { right: auto; left: 12px; }

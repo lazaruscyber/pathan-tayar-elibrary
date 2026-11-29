@@ -4,8 +4,12 @@ group: general
 author: pathan-tayar-editors
 title: The Purpose of Life
 english: A Buddhist answer to an old question
+image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Buddhist_Monks_Beijing_Pier.jpeg
+imagecredit: Photo: Flickr user “gds”, CC BY-SA 2.0
+imagesource: https://commons.wikimedia.org/wiki/File:Buddhist_Monks_Beijing_Pier.jpeg
 excerpt: Most of us ask it at some point, usually late at night. The Buddha gave a clear answer, and it begins with how lucky we are to be here at all.
 featured: 1
+spotlight: true
 ---
 Most of us ask it at some point, usually at night, when the house is quiet and the noise of the day has stopped: what is all of this for? We work, we eat, we worry about money and about the people we love, and the years go by faster than we expected. Somewhere in the middle of it, the question comes.
 

@@ -278,7 +278,7 @@
     var f = ARTICLES.filter(function (a) { return a.type === "article" && a.spotlight; })[0];
     if (f) {
       var ft = I18N.art(f);
-      hero.innerHTML = '<div class="hero-media" style="background-image:url(\'' + esc(f.image || "") + '\')"></div>' +
+      hero.innerHTML = '<div class="hero-media" style="background-image:url(\'' + esc(f.image || "") + '\')">' + credit(f) + "</div>" +
         '<div class="hero-caption"><p class="hero-kicker">' + esc(T("home.kicker")) + '</p><h1><a class="hero-title" href="' + url(f) + '">' + esc(ft.title) + "</a></h1>" +
         "<p>" + esc(ft.excerpt || ft.body[0]) + "</p>" +
         '<a class="btn btn-primary" href="' + url(f) + '">' + esc(T("home.read")) + "</a></div>";
@@ -457,6 +457,13 @@
   function avatar(au, cls) {
     return '<span class="' + cls + '">' + (au.image ? '<img src="' + esc(au.image) + '" alt="">' : icon("author")) + "</span>";
   }
+  // Photo credit shown on the header photo (needed for CC BY / CC BY-SA photos).
+  function credit(a) {
+    if (!a.imageCredit) return "";
+    return /^https:\/\//.test(a.imageSource) ?
+      '<a class="hero-credit" href="' + esc(a.imageSource) + '" target="_blank" rel="noopener">' + esc(a.imageCredit) + "</a>" :
+      '<span class="hero-credit">' + esc(a.imageCredit) + "</span>";
+  }
   function byline(a) {
     var au = a.type === "article" && getAuthor(a.author);
     if (!au) return "";
@@ -499,7 +506,7 @@
     page.innerHTML = (blogHero ?
         '<header class="cpage-hero"><img src="' + esc(a.image) + '" alt=""><div class="cpage-hero-text">' +
         '<span class="cpage-ico">' + icon(TYPES.article.icon) + "</span><h1>" + esc(tr.title) + "</h1>" +
-        (tr.english ? '<p class="page-sub">' + esc(tr.english) + "</p>" : "") + "</div></header>" :
+        (tr.english ? '<p class="page-sub">' + esc(tr.english) + "</p>" : "") + "</div>" + credit(a) + "</header>" :
       (a.image && !playable ? '<img class="page-img" src="' + esc(a.image) + '" alt="">' : "") +
       "<h1>" + esc(tr.title) + "</h1>" +
       '<p class="page-sub">' + esc(tr.english) + "</p>") +
