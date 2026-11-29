@@ -98,7 +98,7 @@ var EN = {
   "type.book.blurb": "The canonical books, their commentaries and the manuals used to study them.",
   "type.encyclopedia": "Encyclopedia", "type.encyclopedia.one": "Encyclopedia article",
   "type.encyclopedia.blurb": "Theravāda teachings explained according to the Pāli canon and its commentaries.",
-  "group.general": "All Articles",
+  "group.general": "General",
   "group.suttanta": "Suttanta Piṭaka",
   "group.abhidhamma": "Abhidhamma Piṭaka",
   "group.charity": "Charity",

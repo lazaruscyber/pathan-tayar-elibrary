@@ -81,7 +81,7 @@ LANG_DATA.hi = {
     "type.media.blurb": "Dhamma ki audio aur video recordingen, sunne aur download karne ke liye.",
     "group.video": "Video",
     "group.audio": "Audio",
-    "group.general": "Sabhi lekh",
+    "group.general": "Saamaanya",
     "group.commentary": "Aṭṭhakathaayen",
     "group.manual": "Pustikaayen",
     "group.realities": "Paramattha yathaarth",

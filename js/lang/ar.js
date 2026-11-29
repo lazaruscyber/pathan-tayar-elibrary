@@ -80,7 +80,7 @@ LANG_DATA.ar = {
     "type.media.blurb": "تسجيلات صوتية ومرئية للدَّمّا، للاستماع والتنزيل.",
     "group.video": "فيديو",
     "group.audio": "صوت",
-    "group.general": "كل المقالات",
+    "group.general": "عام",
     "group.suttanta": "سوتّانتا بيتاكا",
     "group.abhidhamma": "أبهيدمّا بيتاكا",
     "group.commentary": "الشروح",

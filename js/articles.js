@@ -32,7 +32,7 @@ const TYPES = {
     download: false,
     blurb: "Articles on the Dhamma, written from the Theravāda sources.",
     groups: {
-      general: { name: "All Articles", short: "Articles on the Dhamma" },
+      general: { name: "General", short: "Articles on the Dhamma" },
       charity: { name: "Charity", short: "Giving, as taught in the Pāli canon" }
     }
   },

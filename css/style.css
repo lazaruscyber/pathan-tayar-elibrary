@@ -354,6 +354,12 @@ main .btn-primary, main .btn-primary:hover { color: #fff; }
 .search:focus { outline-color: var(--robe-faded); }
 .chip { background: var(--lid-d42); border-color: #5a524f; color: #ece4e1; }
 .chip.active { background: var(--robe); border-color: var(--robe); color: #fff; }
+/* Section chips are checkboxes: a tick shows which sections are included. */
+.chip-check { display: inline-flex; align-items: center; gap: 6px; }
+.chip-tick { width: 14px; height: 14px; flex: none; opacity: 0; margin-inline-start: -4px; transition: opacity 0.15s ease; }
+.chip-check.active .chip-tick { opacity: 1; }
+.chip-check:not(.active) { opacity: 0.75; }
+.chip-check:not(.active):hover { opacity: 1; }
 .letters a { background: var(--lid-d42); color: #d39a8b; }
 .letters span { background: var(--lid-d42); color: #5a524f; }
 .letter-head { color: #d39a8b !important; }

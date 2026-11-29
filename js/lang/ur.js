@@ -80,7 +80,7 @@ LANG_DATA.ur = {
     "type.media.blurb": "دھمّا کی آڈیو اور ویڈیو ریکارڈنگز، سننے اور ڈاؤن لوڈ کرنے کے لیے۔",
     "group.video": "ویڈیو",
     "group.audio": "آڈیو",
-    "group.general": "تمام مضامین",
+    "group.general": "عمومی",
     "group.suttanta": "سُتّنت پِٹک",
     "group.abhidhamma": "ابھِدھمّ پِٹک",
     "group.commentary": "شرحیں",

@@ -80,7 +80,7 @@ LANG_DATA.tr = {
     "type.media.blurb": "Dinlemek ve indirmek için Dhamma ses ve video kayıtları.",
     "group.video": "Video",
     "group.audio": "Ses",
-    "group.general": "Tüm makaleler",
+    "group.general": "Genel",
     "group.commentary": "Şerhler",
     "group.manual": "El kitapları",
     "group.realities": "Nihai gerçeklikler",

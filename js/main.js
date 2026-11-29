@@ -151,10 +151,9 @@
   var menuItems = {
     library: function () {
       var out = megaItem("library.html", "", T("menu.browse"), T("menu.browse.text"), 0, false, "search");
+      // Each type opens the search page with all of its sections ticked.
       Object.keys(TYPES).filter(function (k) { return TYPES[k].menu !== false; }).forEach(function (k, i) {
-        // Media opens the search page with every one of its groups (Video, Audio) selected.
-        var href = k === "media" ? libUrl(k, Object.keys(TYPES[k].groups).join(",")) : libUrl(k);
-        out += megaItem(href, "", typeName(k), T("type." + k + ".blurb"), i + 1, false, TYPES[k].icon);
+        out += megaItem(libUrl(k), "", typeName(k), T("type." + k + ".blurb"), i + 1, false, TYPES[k].icon);
       });
       return out;
     },
@@ -282,29 +281,41 @@
     var groupRow = document.getElementById("group-filters");
     var params = new URLSearchParams(location.search);
     // g is a list of selected groups; an empty list means every group.
+    // Sections work like checkboxes. state.g lists the ticked sections; an empty list means
+    // all of them are ticked, so "every section" has only one form (and no ?g= in the address).
     var state = { q: params.get("q") || "", t: params.get("t") || "all", g: (params.get("g") || "").split(",").filter(Boolean) };
     if (!TYPES[state.t]) state.t = "all";
-    state.g = state.t === "all" ? [] : state.g.filter(function (g) { return TYPES[state.t].groups[g]; });
+    function allGroups() { return state.t === "all" ? [] : Object.keys(TYPES[state.t].groups); }
+    function setGroups(list) {
+      var all = allGroups();
+      list = all.filter(function (g) { return list.indexOf(g) >= 0; });
+      state.g = list.length && list.length < all.length ? list : [];
+    }
+    function ticked(g) { return !state.g.length || state.g.indexOf(g) >= 0; }
+    setGroups(state.g);
     input.value = state.q;
 
+    var TICK = '<svg class="chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     function chip(kind, key, label, active) {
-      return '<button class="chip' + (active ? " active" : "") + '" data-' + kind + '="' + key + '">' + esc(label) + "</button>";
+      var check = kind === "group";
+      return '<button type="button" class="chip' + (check ? " chip-check" : "") + (active ? " active" : "") + '" data-' + kind + '="' + key + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+        (check ? TICK : "") + esc(label) + "</button>";
     }
     function drawFilters() {
       typeRow.innerHTML = chip("type", "all", T("lib.everything"), state.t === "all") +
         Object.keys(TYPES).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
-      if (state.t === "all") { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
-      var groups = TYPES[state.t].groups;
+      var groups = allGroups();
+      // A type with a single section has nothing to choose between.
+      if (groups.length < 2) { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
       groupRow.hidden = false;
-      groupRow.innerHTML = chip("group", "all", T("lib.all"), !state.g.length) +
-        Object.keys(groups).map(function (k) { return chip("group", k, groupName(k), state.g.indexOf(k) >= 0); }).join("");
+      groupRow.innerHTML = groups.map(function (k) { return chip("group", k, groupName(k), ticked(k)); }).join("");
     }
 
     function render() {
       var q = plain(state.q.trim());
       var items = ARTICLES.filter(function (a) {
         if (state.t !== "all" && a.type !== state.t) return false;
-        if (state.g.length && state.g.indexOf(a.group) < 0) return false;
+        if (!ticked(a.group)) return false;
         return !q || searchText(a).indexOf(q) !== -1;
       }).sort(byTitle);
 
@@ -341,11 +352,11 @@
       var b = e.target.closest(".chip");
       if (!b) return;
       if (b.dataset.type) { state.t = b.dataset.type; state.g = []; }
-      else if (b.dataset.group === "all") { state.g = []; }
       else if (b.dataset.group) {
-        // Section chips can be combined: each click adds or removes one.
-        var at = state.g.indexOf(b.dataset.group);
-        if (at >= 0) state.g.splice(at, 1); else state.g.push(b.dataset.group);
+        // Untick or tick one section. Unticking the last one ticks them all again.
+        var g = b.dataset.group;
+        var on = allGroups().filter(ticked);
+        setGroups(ticked(g) ? on.filter(function (x) { return x !== g; }) : on.concat(g));
       }
       render(); syncUrl();
     });

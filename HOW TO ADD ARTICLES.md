@@ -88,7 +88,7 @@ Text about the recording.
 ```
 
 Keep each file under 100 MB so GitHub accepts it. Long recordings can be made smaller, for example as a 64 kbps mono MP3.
-Media opens from the Library menu with both Video and Audio selected in the search page.
+On the search page each section (Video, Audio, ...) is a checkbox. All are ticked at first; untick the ones you don't want.
 
 # Pages (not articles)
 

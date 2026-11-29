@@ -80,7 +80,7 @@ LANG_DATA.fr = {
     "type.media.blurb": "Enregistrements audio et vidéo du Dhamma, à écouter et à télécharger.",
     "group.video": "Vidéo",
     "group.audio": "Audio",
-    "group.general": "Tous les articles",
+    "group.general": "Général",
     "group.commentary": "Commentaires",
     "group.manual": "Manuels",
     "group.realities": "Réalités ultimes",
