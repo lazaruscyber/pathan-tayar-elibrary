@@ -53,11 +53,6 @@ var EN = {
   "ts.default": "Default",
   "ts.large": "Large",
   "meta.description": "A free library of Theravāda Dhamma: articles, books and recordings from the Pāli Tipiṭaka and its commentaries, in eight languages.",
-  "dict.literal": "Literally",
-  "dict.related": "Related entries",
-  "dict.definition": "Meaning",
-  "dict.history": "Word history",
-  "dict.near": "Nearby entries",
   "menu.creed": "Theravāda Creed",
   "menu.browse": "Browse",
   "menu.browse.text": "Search everything",
@@ -71,8 +66,6 @@ var EN = {
   "home.more": "See More",
   "home.books": "Books",
   "home.books.text": "The canonical books, their commentaries and manuals for study.",
-  "home.enc": "Encyclopedia",
-  "home.enc.text": "Short articles on the teachings, from the Pāli sources.",
   "home.new": "New: Milindapañha",
   "home.new.text": "The Questions of King Milinda, in English, to read and download.",
   "home.gift": "The Gift of Dhamma",
@@ -80,7 +73,7 @@ var EN = {
   "home.gift.text": "Among all the things that can be given, the Blessed One placed the Dhamma above every other gift. This library is offered in that spirit, to everyone who seeks it.",
 
   "lib.title": "Search / Browse the Library",
-  "lib.intro": "Search books and encyclopedia articles by title or subject, or jump to a letter. Diacritics are optional: <em>patthana</em> finds <em>Paṭṭhāna</em>.",
+  "lib.intro": "Search articles, books and recordings by title or subject, or jump to a letter. Diacritics are optional: <em>patthana</em> finds <em>Paṭṭhāna</em>.",
   "lib.placeholder": "Search the library…",
   "lib.everything": "Everything",
   "lib.all": "All",
@@ -107,17 +100,12 @@ var EN = {
   "type.article.blurb": "Articles on the Dhamma, written from the Theravāda sources.",
   "type.book": "Books", "type.book.one": "Book",
   "type.book.blurb": "The canonical books, their commentaries and the manuals used to study them.",
-  "type.encyclopedia": "Encyclopedia", "type.encyclopedia.one": "Encyclopedia article",
-  "type.encyclopedia.blurb": "Theravāda teachings explained according to the Pāli canon and its commentaries.",
   "group.general": "General",
   "group.suttanta": "Suttanta Piṭaka",
   "group.abhidhamma": "Abhidhamma Piṭaka",
   "group.charity": "Charity",
   "group.commentary": "Commentaries",
   "group.manual": "Manuals",
-  "group.realities": "Ultimate Realities",
-  "group.analysis": "Abhidhamma Analysis",
-  "group.teachings": "Core Teachings",
   "type.media": "Media", "type.media.one": "Media",
   "type.media.blurb": "Audio and video recordings of the Dhamma, to play and download.",
   "group.video": "Video",
@@ -230,7 +218,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=22"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=23"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {
@@ -244,16 +232,14 @@ var I18N = (function () {
     },
     art: function (a) {
       var src = (typeof CONTENT !== "undefined" && CONTENT[lang.code] || {})[a.id];
-      if (!src || lang.code === "en") return { title: a.title, english: a.english, body: a.body, excerpt: a.excerpt, md: a.md, grammar: a.grammar, literal: a.literal };
+      if (!src || lang.code === "en") return { title: a.title, english: a.english, body: a.body, excerpt: a.excerpt, md: a.md };
       var p = MD.parse(src), m = p.meta;
       return {
         title: m.title || a.title,
         english: m.english || a.english,
         body: p.body.length ? p.body : a.body,
         excerpt: m.excerpt || (p.body.length ? "" : a.excerpt),
-        md: p.md || a.md,
-        grammar: m.grammar || a.grammar,
-        literal: m.literal || a.literal
+        md: p.md || a.md
       };
     },
     size: function () { return size; },

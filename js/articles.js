@@ -2,7 +2,7 @@
   Pathan Tayar Dhamma E-Library: the catalogue of every article.
 
   ARTICLE TYPES
-  Each type is a category of the library (Books, Encyclopedia, ...).
+  Each type is a category of the library (Books, Media, ...).
   To add a new category, add one entry to TYPES with its groups,
   then add articles with that type. The menus, footer and library filters pick it up.
     - name / singular:  shown on the site
@@ -52,20 +52,7 @@ const TYPES = {
       manual: { name: "Manuals", short: "Compendiums for study" }
     }
   },
-  encyclopedia: {
-    image: "https://images.unsplash.com/photo-1795451339531-5525c8f8ac67?w=1800&q=72&auto=format&fit=crop",
-    icon: "encyclopedia",
-    name: "Encyclopedia",
-    singular: "Encyclopedia article",
-    download: false,
-    menu: false,
-    blurb: "Theravāda teachings explained according to the Pāli canon and its commentaries.",
-    groups: {
-      realities: { name: "Ultimate Realities", short: "The paramattha dhammas and concepts" },
-      analysis: { name: "Abhidhamma Analysis", short: "How the realities are analysed and related" },
-      teachings: { name: "Core Teachings", short: "The foundations of the Dhamma" }
-    }
-  },
+
   media: {
     image: "https://images.unsplash.com/photo-1545925445-951b44952541?w=1800&q=72&auto=format&fit=crop",
     icon: "media",
@@ -112,7 +99,6 @@ var ICONS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
   article: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',
-  encyclopedia: '<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M10 4v6l2-1.5 2 1.5V4"/>',
   wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/>',
   path: '<path d="M12 3v18M12 6h7l2 2-2 2h-7M12 12H5l-2 2 2 2h7"/>',
   more: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -207,17 +193,10 @@ var MD = (function () {
     return '<figure class="md-media md-' + (k === "audio" ? "audio" : "video") + '">' + (k === "audio" ? '<span class="md-media-ico">' + icon("audio") + "</span>" : "") +
       el + (caption ? "<figcaption>" + inline(caption) + "</figcaption>" : "") + "</figure>";
   }
-  // ```defs block: one "Label | text" pair per line, shown as a definition list.
-  function defs(body) {
-    return '<dl class="md-defs">' + body.split("\n").filter(function (l) { return l.trim(); }).map(function (l) {
-      var i = l.indexOf("|");
-      return "<div><dt>" + inline(i < 0 ? l.trim() : l.slice(0, i).trim()) + "</dt><dd>" + inline(i < 0 ? "" : l.slice(i + 1).trim()) + "</dd></div>";
-    }).join("") + "</dl>";
-  }
   function html(src) {
     var fenced = [];
-    src = src.replace(/\r\n?/g, "\n").replace(/^```(cards|form|defs)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, function (m, kind, body) {
-      fenced.push(kind === "cards" ? cards(body) : kind === "defs" ? defs(body) : form(body));
+    src = src.replace(/\r\n?/g, "\n").replace(/^```(cards|form)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, function (m, kind, body) {
+      fenced.push(kind === "cards" ? cards(body) : form(body));
       return "\n\n\u0000" + (fenced.length - 1) + "\u0000\n\n";
     });
     return blocks(src).map(function (b) {
@@ -280,9 +259,6 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
     // Date added, for blog articles: "2026-11-29" or "2026-11-29 20:30". Newest are shown first.
     date: /^\d{4}-\d{2}-\d{2}( \d{1,2}:\d{2})?$/.test(String(m.date || "").trim()) ? String(m.date).trim() : "",
-    // Encyclopedia entries: grammar line, literal meaning, related entries (file names, comma separated).
-    grammar: m.grammar || "", literal: m.literal || "",
-    related: String(m.related || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean),
     poster: m.poster || "", imageCredit: m.imagecredit || "", imageSource: m.imagesource || "",
     // Which part of the photo to keep when it is cropped, e.g. "center 15%" (only letters, digits, % and spaces).
     imagePos: /^[\w% .-]{1,30}$/.test(m.imageposition || "") ? m.imageposition : "",
@@ -318,7 +294,7 @@ const MENUS = {
     { label: "menu.truths", id: "four-noble-truths", icon: "wheel" },
     { label: "menu.path", id: "eightfold-path", icon: "path" },
     { label: "menu.creed", id: "theravada-creed", icon: "gem" },
-    { label: "menu.more", href: "library.html?t=encyclopedia", icon: "more" }
+    { label: "menu.more", href: "library.html?t=article", icon: "more" }
   ],
   charity: [
     { page: "gift-of-dhamma" },

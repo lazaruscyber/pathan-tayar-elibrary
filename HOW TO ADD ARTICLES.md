@@ -12,8 +12,10 @@ Use lowercase letters, numbers and hyphens only.
 
 ```
 ---
-type: encyclopedia
-group: teachings
+type: article
+group: general
+date: 2026-11-30
+author: pathan-tayar-editors
 title: Mettā
 english: Loving-kindness
 ---
@@ -26,8 +28,8 @@ Details you can use at the top:
 
 | Detail | What it does |
 |---|---|
-| `type` | `article`, `book`, `encyclopedia` or `media` |
-| `group` | the section inside the type. Articles: `general`, `charity`. Books: `suttanta`, `abhidhamma`, `commentary`, `manual`. Encyclopedia: `realities`, `analysis`, `teachings`. Media: `video`, `audio` |
+| `type` | `article`, `book` or `media` |
+| `group` | the section inside the type. Articles: `general`, `charity`. Books: `suttanta`, `abhidhamma`, `commentary`, `manual`. Media: `video`, `audio` |
 | `title` | the Pāli title |
 | `english` | the English rendering shown under the title |
 | `date` | for blog articles (type `article`): the day it was added, as `2026-11-29`, or with a time as `2026-11-29 20:30`. In the library, blog articles are listed newest first |
@@ -43,9 +45,6 @@ Details you can use at the top:
 | `poster` | for videos: optional picture shown before the video plays |
 | `filetype` | optional, for example `PDF` (taken from the file name if left out) |
 | `filesize` | for example `88 MB` |
-| `grammar` | for encyclopedia entries: the word class, for example `noun, neuter`. Shown under the headword |
-| `literal` | for encyclopedia entries: the literal meaning or word origin, shown after “Literally” |
-| `related` | for encyclopedia entries: other entries to link at the bottom, by file name, separated by commas, for example `citta, cetasika, rupa` |
 
 ## 3. Formatting in the text
 
@@ -147,17 +146,6 @@ send | Distributing Dhamma books | optional small text
 
 Each line is one card: an icon name, a title, and optional small text, separated by `|`.
 
-## Definition lists (used in encyclopedia entries)
-
-````
-```defs
-Citta | consciousness, the knowing of an object
-Cetasika | mental factors arising together with consciousness
-```
-````
-
-Each line is one entry: a label, then `|`, then its explanation. Words in `*stars*` are shown in italics. Encyclopedia pages are laid out like a dictionary entry: the Pāli headword, the word class, the English rendering and the literal meaning at the top, then the text, then the related entries.
-
 ## Forms (sent by email to lyan.lha23@gmail.com)
 
 ````
@@ -180,7 +168,7 @@ When the site is opened from your computer, pressing Send opens your email app w
 
 ## Icon names
 
-gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, encyclopedia, wheel, path, gem, more
+gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, wheel, path, gem, more
 
 # Large files (books and audio) on the live website
 

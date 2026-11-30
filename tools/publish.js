@@ -223,8 +223,6 @@ for (const code of CODES) {
     let main;
     if (a.type === "book") main = { "@type": "Book", name: r.title, alternateName: r.english || undefined, url: SITE + url, inLanguage: "en", image: image || undefined, description };
     else if (a.type === "media") main = { "@type": /\.(mp4|m4v|webm|mov)$/i.test(a.file) ? "VideoObject" : "AudioObject", name: r.title, description, contentUrl: fileUrl || undefined, url: SITE + url, thumbnailUrl: image || undefined, uploadDate: undefined };
-    else if (a.type === "encyclopedia") main = { "@type": "DefinedTerm", name: r.title, alternateName: r.english || undefined, description, url: SITE + url, inLanguage: HTMLLANG[code] || code,
-      inDefinedTermSet: { "@type": "DefinedTermSet", name: t(code, "type.encyclopedia"), url: SITE + urlFor(code, "library", null, "t=encyclopedia") } };
     else main = { "@type": a.type === "article" ? "BlogPosting" : "Article", headline: r.title, description, image: image || undefined, inLanguage: HTMLLANG[code] || code, mainEntityOfPage: SITE + url,
       author: author ? { "@type": "Organization", name: author.name, url: SITE + urlFor(code, "author", a.author) } : undefined, publisher: { "@id": SITE + "/#org" },
       datePublished: a.date ? a.date.slice(0, 10) : undefined };

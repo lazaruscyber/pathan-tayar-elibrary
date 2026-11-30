@@ -514,51 +514,6 @@
     var playable = a.type === "media" && a.file && MD.kind(a.file);
     var local = a.file && !/^https?:/i.test(a.file);
     // Blog articles (type "article") with a photo get the same photo header as the charity and search pages.
-    // Encyclopedia entries are laid out like a dictionary entry.
-    if (a.type === "encyclopedia") {
-      page.classList.add("dict");
-      var rel = a.related.map(byId).filter(Boolean);
-      var body = document.createElement("div");
-      body.innerHTML = MD.html(tr.md);
-      // The opening paragraph belongs to the definition; the sections after it get anchors for the jump bar.
-      var lead = body.firstElementChild && body.firstElementChild.tagName === "P" ? body.removeChild(body.firstElementChild) : null;
-      var jumps = [["dict-def", T("dict.definition")]];
-      [].forEach.call(body.querySelectorAll("h3"), function (h, i) { h.id = "dict-s" + i; jumps.push([h.id, h.textContent]); });
-      if (tr.literal) jumps.push(["dict-hist", T("dict.history")]);
-      if (rel.length) jumps.push(["dict-rel", T("dict.related")]);
-      // Neighbouring entries in alphabetical order, like a printed dictionary.
-      var all = ARTICLES.filter(function (x) { return x.type === "encyclopedia"; })
-        .sort(function (x, y) { return MD.plain(x.title).localeCompare(MD.plain(y.title)); });
-      var at = all.indexOf(a), from = Math.max(0, Math.min(at - 3, all.length - 7));
-      var near = all.slice(from, from + 7);
-      var entry = function (r, cls) {
-        var rt = I18N.art(r);
-        return '<li><a href="' + url(r) + '"' + (cls ? ' class="' + cls + '" aria-current="page"' : "") + '><span class="dr-word">' + esc(rt.title) + '</span><span class="dr-gloss">' + esc(rt.english) + "</span></a></li>";
-      };
-      page.innerHTML =
-        '<header class="dict-head"><p class="dict-kicker">' + icon(TYPES.encyclopedia.icon) + "<span>" + esc(typeOne("encyclopedia")) + "</span></p>" +
-          '<h1 class="dict-word">' + esc(tr.title) + "</h1>" +
-          (tr.grammar ? '<p class="dict-gram">' + esc(tr.grammar) + "</p>" : "") +
-        "</header>" +
-        '<nav class="dict-jump" aria-label="' + esc(tr.title) + '"><ul>' +
-          jumps.map(function (j) { return '<li><a href="#' + j[0] + '">' + esc(j[1]) + "</a></li>"; }).join("") +
-        "</ul></nav>" +
-        '<div class="dict-cols"><div class="dict-main">' +
-          '<section class="dict-sec" id="dict-def"><h2 class="dict-h">' + esc(T("dict.definition")) + "</h2>" +
-            (tr.english ? '<p class="dict-sense"><span class="dict-colon">:</span>' + esc(tr.english) + "</p>" : "") +
-            (lead ? '<p class="dict-lead">' + lead.innerHTML + "</p>" : "") +
-          "</section>" +
-          '<div class="page-body dict-body">' + body.innerHTML + "</div>" +
-          (tr.literal ? '<section class="dict-sec" id="dict-hist"><h2 class="dict-h">' + esc(T("dict.history")) + '</h2><p class="dict-lit"><span class="dict-label">' + esc(T("dict.literal")) + "</span>" + MD.inline(tr.literal) + "</p></section>" : "") +
-        "</div>" +
-        '<aside class="dict-side">' +
-          (rel.length ? '<section class="dict-box" id="dict-rel"><h2>' + esc(T("dict.related")) + "</h2><ul>" + rel.map(function (r) { return entry(r); }).join("") + "</ul></section>" : "") +
-          (near.length > 1 ? '<section class="dict-box"><h2>' + esc(T("dict.near")) + '</h2><ul class="dict-near">' + near.map(function (r) { return entry(r, r === a ? "here" : ""); }).join("") + "</ul></section>" : "") +
-        "</aside></div>";
-      var hdr = document.querySelector(".site-header");
-      if (hdr) document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px");
-      return;
-    }
     var blogHero = a.type === "article" && a.image;
     if (blogHero) page.classList.add("blog");
     page.innerHTML = (blogHero ?

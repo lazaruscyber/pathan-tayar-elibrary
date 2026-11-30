@@ -12,7 +12,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Build step.** The markdown is bundled into `js/content.js` (`CONTENT`, `PAGES`, `AUTHORS`). After any markdown change run `python3 tools/build.py` (Linux/Windows). The owner's Mac uses `Update library.command`, which runs `tools/build.js`; keep both builders in step.
 - **Cache busting.** The HTML files load scripts and CSS with `?v=N`. Bump the number for every file you change (in all 5 HTML files: index, library, article, page, author).
 - **Key files.** `js/articles.js` holds `TYPES` (library categories, each with a header `image`), icons, the markdown renderer `MD`, `ARTICLES` and `getAuthor`. `js/main.js` renders every page. `js/i18n.js` holds the English UI strings; `js/lang/<code>.js` hold the translated ones.
-- **Library types.** `article` (called **blog articles**), `book` (PDF download), `encyclopedia` (hidden from the Library menu), `media` (audio/video player plus download; files in `media/`).
+- **Library types.** `article` (called **blog articles**), `book` (PDF download), `media` (audio/video player plus download; files in `media/`).
 - **Owner's guide.** `HOW TO ADD ARTICLES.md` documents every front-matter field and markdown block. Update it when you add a feature.
 - **Preview.** `.claude/launch.json` has a `site` server (`python3 -m http.server 8765`).
 
@@ -27,7 +27,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 
 ## The owner's rules (also add these to Claude memory)
 
-1. **Blog articles are only `type: article`.** Not books, encyclopedia or media.
+1. **Blog articles are only `type: article`.** Not books or media.
 2. **Every blog article must be translated into all 7 site languages** (es, pt, hi in Latin script, ur, ar, fr, tr), in `articles/<code>/<id>.md`. A translation file holds only `title`, `english`, `excerpt` and the text. Translate the title too.
 3. **Every blog article has a `date:`** (`2026-11-29`, optionally with a time). On the search page, the Articles filter shows blog articles as photo cards, newest first, without the A to Z bar.
 4. **Every blog article has an author** (`author:` line, a file name in `authors/`). Current author for all of them: `pathan-tayar-editors`.
@@ -48,7 +48,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 
 ## Session of 2026-11-30
 
-- **Encyclopedia.** All 13 entries rewritten as dictionary entries (headword, `grammar`, `english`, `literal`, text with ```defs blocks, "In the texts" references, `related` links), translated into all 7 languages. Facts from the Abhidhammattha Saṅgaha, Visuddhimagga and suttas.
+- **Encyclopedia removed.** At the owner's request the encyclopedia was removed completely: its 13 entries and their translations, the `encyclopedia` type, the dictionary layout, the ```defs block and its UI strings. "View more" in the Buddha’s Teachings menu now opens the blog articles.
 - **Buddha’s Teachings menu.** Now Noble Truths, Eightfold Path, Theravāda Creed (new) and View more. Each opens a blog article: `four-noble-truths`, `eightfold-path`, `theravada-creed` (refuges, the three recollections, the five precepts), all translated.
 - **Wording.** Don't keep repeating "orthodox" on the site; it was removed from the description, footer, author bio, llms.txt and the share image.
 
