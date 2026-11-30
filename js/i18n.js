@@ -55,6 +55,9 @@ var EN = {
   "meta.description": "A free library of Theravāda Dhamma: articles, books and recordings from the Pāli Tipiṭaka and its commentaries, in eight languages.",
   "dict.literal": "Literally",
   "dict.related": "Related entries",
+  "dict.definition": "Meaning",
+  "dict.history": "Word history",
+  "dict.near": "Nearby entries",
   "menu.creed": "Theravāda Creed",
   "menu.browse": "Browse",
   "menu.browse.text": "Search everything",
@@ -227,7 +230,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=20"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=22"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {
