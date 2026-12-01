@@ -68,6 +68,8 @@ var EN = {
   "home.books.text": "The canonical books, their commentaries and manuals for study.",
   "home.new": "New: Milindapañha",
   "home.new.text": "The Questions of King Milinda, in English, to read and download.",
+  "home.latest": "Latest Books",
+  "home.allbooks": "All Books",
   "home.gift": "The Gift of Dhamma",
   "home.gift.quote": "The gift of the Dhamma surpasses all gifts.",
   "home.gift.text": "Among all the things that can be given, the Blessed One placed the Dhamma above every other gift. This library is offered in that spirit, to everyone who seeks it.",
@@ -218,7 +220,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=23"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=24"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

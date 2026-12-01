@@ -218,7 +218,7 @@ for (const code of CODES) {
     const url = urlFor(code, "article", a.id);
     const description = summary(r.excerpt || r.body.join(" "), 160) || t(code, "meta.description");
     const author = a.author ? withLang(code, () => ctx.getAuthor(a.author)) : null;
-    const image = abs(a.image || a.poster);
+    const image = abs(a.image || a.poster || a.cover);
     const fileUrl = a.file ? abs(vm.runInContext("FILE_HOST", ctx) && /^(books|media)\//.test(a.file) ? vm.runInContext("FILE_HOST", ctx) + a.file : a.file) : "";
     let main;
     if (a.type === "book") main = { "@type": "Book", name: r.title, alternateName: r.english || undefined, url: SITE + url, inLanguage: "en", image: image || undefined, description };

@@ -6,6 +6,8 @@ english: Treasury of Truth, the Illustrated Dhammapada
 file: books/dhammapada.pdf
 filetype: PDF
 filesize: 27 MB
+date: 2026-11-29 19:46
+cover: img/covers/dhammapada.jpg
 ---
 The Dhammapada is the second book of the Khuddaka Nikāya of the Suttanta Piṭaka. It consists of 423 verses arranged in 26 vaggas, from the Yamaka Vagga, the Twin Verses, to the Brāhmaṇa Vagga.
 

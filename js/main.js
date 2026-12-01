@@ -272,6 +272,23 @@
       }).join("");
   }
 
+  /* ---------- home page: latest books (books with a file, newest date first) ---------- */
+  var shelf = document.getElementById("home-books");
+  if (shelf) {
+    var books = ARTICLES.filter(function (a) { return a.type === "book" && a.file; })
+      .sort(function (x, y) { return (y.date || "").localeCompare(x.date || ""); }).slice(0, 4);
+    if (!books.length) shelf.parentNode.hidden = true;
+    shelf.innerHTML = books.map(function (a) {
+      var tr = I18N.art(a);
+      var cover = a.cover ? '<img class="shelf-cover" src="' + esc(a.cover) + '" alt="" loading="lazy">' :
+        '<span class="shelf-cover shelf-cover-plain">' + icon(TYPES.book.icon) + "</span>";
+      return '<a class="shelf-book" href="' + url(a) + '">' + cover +
+        '<span class="shelf-title">' + esc(tr.title) + "</span>" +
+        (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") +
+        '<span class="shelf-file" dir="ltr">' + esc(a.filetype) + (a.filesize ? "<span>" + esc(a.filesize) + "</span>" : "") + "</span></a>";
+    }).join("");
+  }
+
   /* ---------- home page: hero shows the spotlight article ---------- */
   var hero = document.getElementById("home-hero");
   if (hero) {
@@ -516,6 +533,19 @@
     // Blog articles (type "article") with a photo get the same photo header as the charity and search pages.
     var blogHero = a.type === "article" && a.image;
     if (blogHero) page.classList.add("blog");
+    var dlBlock = a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(fileUrl(a.file)) + '" download' + (fileUrl(a.file) !== a.file ? ' target="_blank" rel="noopener"' : "") + ">" +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
+        "<span>" + esc(T("art.download")) + "</span></a>" +
+        '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +
+        (a.filesize ? '<span class="dl-size">' + esc(a.filesize) + "</span>" : "") + "</span></div>" : "";
+    // Books with a cover show it beside the title, with the download button right under the title.
+    if (a.type === "book" && a.cover) {
+      page.classList.add("book-page");
+      page.innerHTML = '<header class="book-top"><img class="book-cover" src="' + esc(a.cover) + '" alt=""><div class="book-top-text">' +
+        "<h1>" + esc(tr.title) + "</h1>" + (tr.english ? '<p class="page-sub">' + esc(tr.english) + "</p>" : "") + dlBlock + "</div></header>" +
+        '<div class="page-body">' + MD.html(tr.md) + "</div>";
+      return;
+    }
     page.innerHTML = (blogHero ?
         '<header class="cpage-hero"><img src="' + esc(a.image) + '" alt=""' + (a.imagePos ? ' style="object-position:' + esc(a.imagePos) + '"' : "") + '><div class="cpage-hero-text">' +
         '<span class="cpage-ico">' + icon(TYPES.article.icon) + "</span><h1>" + esc(tr.title) + "</h1>" +
@@ -526,10 +556,6 @@
       byline(a) +
       (playable ? MD.player(a.file, "", a.poster || a.image) : "") +
       '<div class="page-body">' + MD.html(tr.md) + "</div>" +
-      (a.file && local ? '<div class="dl"><a class="dl-btn" href="' + esc(fileUrl(a.file)) + '" download' + (fileUrl(a.file) !== a.file ? ' target="_blank" rel="noopener"' : "") + ">" +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
-        "<span>" + esc(T("art.download")) + "</span></a>" +
-        '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +
-        (a.filesize ? '<span class="dl-size">' + esc(a.filesize) + "</span>" : "") + "</span></div>" : "");
+      dlBlock;
   }
 })();

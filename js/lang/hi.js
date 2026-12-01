@@ -47,6 +47,8 @@ LANG_DATA.hi = {
     "home.books.text": "Pramaanik granth, unki aṭṭhakathaayen aur adhyayan ki pustikaayen.",
     "home.new": "Naya: Milindapañha",
     "home.new.text": "Raja Milinda ke prashn, angrezi mein, padhne aur download karne ke liye.",
+    "home.latest": "Nayi pustaken",
+    "home.allbooks": "Sabhi pustaken",
     "home.gift": "Dhamma ka daan",
     "home.gift.quote": "Dhamma ka daan sab daanon se shreshth hai.",
     "home.gift.text": "Jo kuchh bhi diya ja sakta hai, un sab mein Bhagavā ne Dhamma ko har doosre daan se ooncha rakha. Yah pustakalay usi bhaav se, har us vyakti ko arpit hai jo ise khojta hai.",

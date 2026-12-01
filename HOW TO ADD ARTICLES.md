@@ -45,6 +45,7 @@ Details you can use at the top:
 | `poster` | for videos: optional picture shown before the video plays |
 | `filetype` | optional, for example `PDF` (taken from the file name if left out) |
 | `filesize` | for example `88 MB` |
+| `cover` | for books: a picture of the cover, for example `img/covers/dhammapada.jpg`. Shown on the book page and in Latest Books on the home page |
 
 ## 3. Formatting in the text
 
@@ -188,3 +189,11 @@ Every article, page and author automatically gets its own preview (for Discord, 
 - The preview title and text come from `title`, `english` and `excerpt` (or the first lines of the text).
 - The preview picture is the `image:` of the article or page. Without one, the Pathan Tayar card is used.
 - Online, pages have clean addresses such as `pathantayar.com/article/depression/` or `pathantayar.com/es/article/depression/`. Links written as `article.html?id=...` in markdown keep working.
+
+# Fonts
+
+Blog article text uses Literata, a typeface made for long reading (files in `fonts/`, licence `fonts/Literata-OFL.txt`). Arabic and Urdu pages keep their own fonts.
+
+# Latest Books on the home page
+
+The home page shows the four newest books that have a `file:`, newest `date:` first. Give every new book a `date:` (the day it is added) and a `cover:`.

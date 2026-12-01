@@ -46,6 +46,8 @@ LANG_DATA.tr = {
     "home.books.text": "Kanonik kitaplar, şerhleri ve çalışma el kitapları.",
     "home.new": "Yeni: Milindapañha",
     "home.new.text": "Kral Milinda’nın Soruları, İngilizce, okumak ve indirmek için.",
+    "home.latest": "Son eklenen kitaplar",
+    "home.allbooks": "Tüm kitaplar",
     "home.gift": "Dhamma Armağanı",
     "home.gift.quote": "Dhamma armağanı bütün armağanları aşar.",
     "home.gift.text": "Verilebilecek her şeyin arasında Kutlu Olan, Dhamma’yı diğer bütün armağanların üstünde tuttu. Bu kütüphane, onu arayan herkese bu anlayışla sunulmaktadır.",

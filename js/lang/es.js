@@ -46,6 +46,8 @@ LANG_DATA.es = {
     "home.books.text": "Los libros canónicos, sus comentarios y manuales de estudio.",
     "home.new": "Nuevo: Milindapañha",
     "home.new.text": "Las preguntas del rey Milinda, en inglés, para leer y descargar.",
+    "home.latest": "Libros recientes",
+    "home.allbooks": "Todos los libros",
     "home.gift": "El don del Dhamma",
     "home.gift.quote": "El don del Dhamma supera todos los dones.",
     "home.gift.text": "De todo lo que se puede dar, el Bienaventurado puso el Dhamma por encima de cualquier otro don. Esta biblioteca se ofrece con ese espíritu, a todo el que la busque.",

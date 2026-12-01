@@ -27,6 +27,16 @@
 @font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap;
   unicode-range: U+0100-02BA, U+0304, U+0308, U+0323, U+1E00-1E9F; }
 
+/* Reading text in blog articles: Literata, a typeface designed for long reading */
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+0308, U+0323, U+1E00-1E9F; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-ext-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+0308, U+0323, U+1E00-1E9F; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-ext-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+0308, U+0323, U+1E00-1E9F; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-ext-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+0308, U+0323, U+1E00-1E9F; }
+
 :root {
   --robe: #5a2420;
   --robe-fold: #3d1714;
@@ -216,6 +226,35 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .feature-img-plain { display: grid; place-items: center; background: linear-gradient(135deg, var(--robe-fold), var(--robe)); color: rgba(255, 255, 255, 0.85); }
 .feature-img-plain .ico { width: 54px; height: 54px; }
 .feature:hover { color: #fff; }
+
+/* ---------- Home: latest books ---------- */
+.books-band { padding: 48px 110px 20px; }
+.book-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 220px)); gap: 40px; }
+.shelf-book { display: flex; flex-direction: column; color: #fff; text-decoration: none; }
+.shelf-cover { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.shelf-cover-plain { display: grid; place-items: center; background: var(--lid); color: rgba(255, 255, 255, 0.7); }
+.shelf-cover-plain .ico { width: 48px; height: 48px; }
+.shelf-book:hover .shelf-cover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5); }
+.shelf-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.shelf-book:hover .shelf-title { text-decoration: underline; }
+.shelf-sub { color: #cfc6c3; font-size: 0.98rem; margin-top: 3px; }
+.shelf-file { display: flex; gap: 10px; margin-top: 8px; color: #a39b98; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.shelf-book:hover { color: #fff; }
+
+/* ---------- Book page with a cover ---------- */
+.page.book-page { max-width: 1000px; }
+.book-top { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: end; margin-bottom: 40px; }
+.book-cover { width: 100%; display: block; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+.book-top h1 { margin-bottom: 6px; }
+.book-top .page-sub { margin-bottom: 0; }
+.book-top .dl { margin-top: 26px; }
+.page.book-page .page-body { max-width: 760px; }
+@media (max-width: 900px) {
+  .books-band { padding-left: 22px; padding-right: 22px; }
+  .book-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .book-top { grid-template-columns: 1fr; gap: 24px; }
+  .book-cover { max-width: 220px; }
+}
 
 /* ---------- Home: text band ---------- */
 .text-band { padding: 56px 110px 64px; }
@@ -869,14 +908,15 @@ a.hero-credit:hover { color: #fff; text-decoration: underline; }
 .blog-grid { margin-top: 8px; } .blog-grid .feature h3 { margin-top: 2px; }
 
 /* Blog articles: larger reading text */
-.page.blog .page-body, .page.blog .dl, .page.blog .byline { max-width: 860px; }
-.page.blog .page-body p, .page.blog .page-body li { font-size: 1.36rem; line-height: 1.85; }
+.page.blog .page-body, .page.blog .dl, .page.blog .byline { max-width: 780px; }
+html:not(.rtl) .page.blog .page-body p, html:not(.rtl) .page.blog .page-body li, html:not(.rtl) .page.blog .page-body blockquote { font-family: "Literata", Georgia, "Times New Roman", serif; color: #ece5e2; }
+.page.blog .page-body p, .page.blog .page-body li { font-size: 1.3rem; line-height: 1.8; }
 .page.blog .page-body p { margin-bottom: 1.25em; }
-.page.blog .page-body ul, .page.blog .page-body ol { font-size: 1.36rem; }
+.page.blog .page-body ul, .page.blog .page-body ol { font-size: 1.3rem; }
 .page.blog .page-body h2 { font-size: 1.9rem; }
 .page.blog .page-body h3, .page.blog .page-body h4 { font-size: 1.55rem; }
-.page.blog .page-body blockquote p { font-size: 1.36rem; }
+.page.blog .page-body blockquote p { font-size: 1.3rem; }
 html[lang="ur"] .page.blog .page-body p, html[lang="ur"] .page.blog .page-body li { line-height: 2.3; }
 @media (max-width: 900px) {
-  .page.blog .page-body p, .page.blog .page-body li, .page.blog .page-body ul, .page.blog .page-body ol, .page.blog .page-body blockquote p { font-size: 1.15rem; line-height: 1.8; }
+  .page.blog .page-body p, .page.blog .page-body li, .page.blog .page-body ul, .page.blog .page-body ol, .page.blog .page-body blockquote p { font-size: 1.12rem; line-height: 1.75; }
 }
