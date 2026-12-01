@@ -177,8 +177,10 @@ The live website is hosted on Cloudflare Pages, which refuses any file over 25 M
 
 When you add a book or recording:
 
-1. Put the file in the site folder as usual (`books/` or `media/`) and write `file: books/name.pdf` in the article. On your computer, the site uses this copy.
-2. Upload the same file to the R2 bucket, into the folder with the same name (`books` or `media`), with exactly the same file name. The live site fetches it from there.
+1. Upload the file to the R2 bucket, into the `books` or `media` folder.
+2. In the article write the same folder and file name, for example `file: books/theravada_basics.pdf`.
+
+Do not put these files in the site folder: they are not kept on GitHub (the `books/` and `media/` folders are ignored), and the site always fetches them from R2, also when opened from your computer.
 
 The address is set once, as `FILE_HOST` at the top of `js/articles.js`.
 

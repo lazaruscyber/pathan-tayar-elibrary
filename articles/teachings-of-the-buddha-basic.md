@@ -3,7 +3,7 @@ type: book
 group: manual
 title: The Teachings of the Buddha
 english: Basic Level
-file: books/teachings-of-the-buddha-basic.pdf
+file: books/theravada_basics.pdf
 filetype: PDF
 filesize: 49 MB
 date: 2026-12-01 19:30

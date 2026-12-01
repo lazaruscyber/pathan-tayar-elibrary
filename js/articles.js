@@ -115,13 +115,12 @@ function icon(name) {
 /*
   FILE_HOST: large files (books/ and media/) are kept in Cloudflare R2, not in
   the website itself, because Cloudflare Pages refuses files over 25 MiB.
-  Articles keep plain paths such as "books/milindapanha.pdf". Online, those
-  paths are fetched from FILE_HOST; opened from the computer, the copies in
-  the site folder are used.
+  Articles keep plain paths such as "books/milindapanha.pdf"; they are always
+  fetched from FILE_HOST. The files are not kept in the site folder or on GitHub.
 */
 var FILE_HOST = "https://files.pathantayar.com/";
 function fileUrl(path) {
-  if (!path || /^[a-z]+:/i.test(path) || location.protocol === "file:" || !FILE_HOST) return path;
+  if (!path || /^[a-z]+:/i.test(path) || !FILE_HOST) return path;
   return /^(books|media)\//.test(path) ? FILE_HOST + path : path;
 }
 
