@@ -132,48 +132,47 @@
   var onPage = I18N.route() === "page";
   var here = onPage ? null : I18N.pageId();
   var herePage = onPage ? I18N.pageId() : null;
-  function megaItem(href, kicker, title, sub, i, current, ic) {
-    return '<li style="--i:' + i + '"><a class="mega-item' + (ic ? " has-ico" : "") + '" href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" +
-      (ic ? '<span class="mi-ico">' + icon(ic) + "</span>" : "") +
-      (kicker ? '<span class="mi-kicker">' + esc(kicker) + "</span>" : "") +
-      '<span class="mi-title">' + esc(title).replace("Paṭiccasamuppāda", "Paṭicca&shy;samuppāda") + "</span>" +
-      (sub ? '<span class="mi-sub">' + esc(sub) + "</span>" : "") + "</a></li>";
+  // One row of a dropdown: a small picture (photo or icon), the title and a short line under it.
+  function megaItem(href, title, sub, current, ic, img) {
+    var pic = img ? '<span class="mi-pic" style="background-image:url(\'' + esc(img) + '\')"></span>' :
+      '<span class="mi-pic mi-pic-ico">' + icon(ic || "article") + "</span>";
+    return '<li><a class="mega-item" href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" + pic +
+      '<span class="mi-text"><span class="mi-title">' + esc(title) + "</span>" +
+      (sub ? '<span class="mi-sub">' + esc(sub) + "</span>" : "") + "</span></a></li>";
   }
-  function articleItems(ids) {
-    return ids.map(function (id, i) {
-      var a = ARTICLES.find(function (x) { return x.id === id; });
-      if (!a) return "";
-      var tr = I18N.art(a);
-      return megaItem("article.html?id=" + encodeURIComponent(a.id), "", tr.title, tr.english, i, here === a.id);
-    }).join("");
+  function moreLink(href, label) {
+    return '<a class="mega-more" href="' + href + '">' + esc(label) + "</a>";
   }
   var menuItems = {
     library: function () {
-      var out = megaItem("library.html", "", T("menu.browse"), T("menu.browse.text"), 0, false, "search");
-      // Each type opens the search page with all of its sections ticked.
-      Object.keys(TYPES).filter(function (k) { return TYPES[k].menu !== false; }).forEach(function (k, i) {
-        out += megaItem(libUrl(k), "", typeName(k), T("type." + k + ".blurb"), i + 1, false, TYPES[k].icon);
+      var rows = megaItem("library.html", T("menu.browse"), T("menu.browse.text"), false, "search");
+      Object.keys(TYPES).filter(function (k) { return TYPES[k].menu !== false; }).forEach(function (k) {
+        rows += megaItem(libUrl(k), typeName(k), T("type." + k + ".blurb"), false, TYPES[k].icon);
       });
-      return out;
+      return { rows: rows };
     },
     teachings: function () {
-      return MENUS.teachings.map(function (m, i) {
-        var href = m.href || "article.html?id=" + encodeURIComponent(m.id);
-        return megaItem(href, "", T(m.label), "", i, m.id && here === m.id, m.icon);
-      }).join("");
+      var rows = "", more = "";
+      MENUS.teachings.forEach(function (m) {
+        if (m.href) { more = moreLink(m.href, T(m.label)); return; }
+        var a = ARTICLES.find(function (x) { return x.id === m.id; });
+        if (!a) return;
+        var tr = I18N.art(a);
+        rows += megaItem("article.html?id=" + encodeURIComponent(a.id), T(m.label), tr.english, here === a.id, m.icon, a.image);
+      });
+      return { rows: rows, more: more };
     },
     charity: function () {
-      return MENUS.charity.map(function (m, i) {
+      return { rows: MENUS.charity.map(function (m) {
         var pg = getPage(m.page);
-        return pg ? megaItem("page.html?id=" + encodeURIComponent(pg.id), "", pg.title, "", i, herePage === pg.id, pg.icon) : "";
-      }).join("");
+        return pg ? megaItem("page.html?id=" + encodeURIComponent(pg.id), pg.title, pg.subtitle, herePage === pg.id, pg.icon, pg.image) : "";
+      }).join("") };
     }
   };
   document.querySelectorAll(".main-nav li.mega").forEach(function (li) {
-    var key = li.dataset.menu, panel = li.querySelector(".mega-panel");
+    var key = li.dataset.menu, panel = li.querySelector(".mega-panel"), m = menuItems[key]();
     if (I18N.lang.dir) panel.setAttribute("dir", "rtl");
-    panel.innerHTML = '<div class="box mega-inner"><div class="mega-intro"><p class="mega-name">' + esc(T("nav." + key)) +
-      '</p><p class="mega-text">' + esc(T("menu." + key)) + '</p></div><ul class="mega-list">' + menuItems[key]() + "</ul></div>";
+    panel.innerHTML = '<ul class="mega-list">' + m.rows + "</ul>" + (m.more || "");
     if (panel.querySelector('[aria-current="page"]')) li.classList.add("current");
   });
 
@@ -218,6 +217,7 @@
     Object.keys(TYPES).forEach(function (k) {
       var t = TYPES[k];
       footLib.insertAdjacentHTML("beforeend", '<li><a href="' + libUrl(k) + '">' + esc(typeName(k)) + "</a></li>");
+      if (k === "book") return; // books are shown together, without sections
       var col = document.createElement("div");
       col.className = "ft-col";
       col.innerHTML = "<h3>" + esc(typeName(k)) + "</h3><ul>" + Object.keys(t.groups).map(function (g) {
@@ -280,7 +280,7 @@
     shelf.innerHTML = books.map(function (a) {
       var tr = I18N.art(a);
       var cover = a.cover ? '<img class="shelf-cover" src="' + esc(a.cover) + '" alt="" loading="lazy">' :
-        '<span class="shelf-cover shelf-cover-plain">' + icon(TYPES.book.icon) + "</span>";
+        '<span class="shelf-cover shelf-cover-plain"><span>' + esc(tr.title) + "</span></span>";
       return '<a class="shelf-book" href="' + url(a) + '">' + cover +
         '<span class="shelf-title">' + esc(tr.title) + "</span>" +
         (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") + "</a>";
@@ -314,7 +314,8 @@
     // all of them are ticked, so "every section" has only one form (and no ?g= in the address).
     var state = { q: params.get("q") || "", t: params.get("t") || "all", g: (params.get("g") || "").split(",").filter(Boolean) };
     if (!TYPES[state.t]) state.t = "all";
-    function allGroups() { return state.t === "all" ? [] : Object.keys(TYPES[state.t].groups); }
+    // Books are shown all together as covers, without section filters.
+    function allGroups() { return state.t === "all" || state.t === "book" ? [] : Object.keys(TYPES[state.t].groups); }
     function setGroups(list) {
       var all = allGroups();
       list = all.filter(function (g) { return list.indexOf(g) >= 0; });
@@ -373,7 +374,7 @@
         return !q || searchText(a).indexOf(q) !== -1;
       });
       // Blog articles: newest first, shown as photo cards without the A to Z bar.
-      var blog = state.t === "article";
+      var blog = state.t === "article", shelf = state.t === "book";
       items.sort(blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : byTitle);
 
       countEl.textContent = items.length === 1 ? T("lib.one") : T("lib.many", { n: items.length });
@@ -381,8 +382,8 @@
 
       var groups = {};
       items.forEach(function (a) { (groups[firstLetter(a)] = groups[firstLetter(a)] || []).push(a); });
-      lettersEl.hidden = blog;
-      lettersEl.innerHTML = blog ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
+      lettersEl.hidden = blog || shelf;
+      lettersEl.innerHTML = blog || shelf ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
         return groups[L] ? '<a href="#letter-' + L + '">' + L + "</a>" : "<span>" + L + "</span>";
       }).join("");
 
@@ -396,6 +397,16 @@
           var img = a.image ? '<div class="feature-img" style="background-image:url(\'' + esc(a.image) + '\')' + (a.imagePos ? ";background-position:" + esc(a.imagePos) : "") + '"></div>' :
             '<div class="feature-img feature-img-plain">' + icon(TYPES.article.icon) + "</div>";
           return '<a class="feature" href="' + url(a) + '">' + img + "<h3>" + esc(tr.title) + "</h3></a>";
+        }).join("") + "</div>";
+        return;
+      }
+      if (shelf) {
+        list.innerHTML = '<div class="book-shelf lib-shelf">' + items.map(function (a) {
+          var tr = I18N.art(a);
+          var cover = a.cover ? '<img class="shelf-cover" src="' + esc(a.cover) + '" alt="" loading="lazy">' :
+            '<span class="shelf-cover shelf-cover-plain"><span>' + esc(tr.title) + "</span></span>";
+          return '<a class="shelf-book" href="' + url(a) + '">' + cover + '<span class="shelf-title">' + esc(tr.title) + "</span>" +
+            (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") + "</a>";
         }).join("") + "</div>";
         return;
       }
