@@ -238,7 +238,6 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .shelf-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .shelf-book:hover .shelf-title { text-decoration: underline; }
 .shelf-sub { color: #cfc6c3; font-size: 0.98rem; margin-top: 3px; }
-.shelf-file { display: flex; gap: 10px; margin-top: 8px; color: #a39b98; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .shelf-book:hover { color: #fff; }
 
 /* ---------- Book page with a cover ---------- */
@@ -762,7 +761,7 @@ html.ts-l { font-size: 115%; }
 /* ---------- Header: Options and language side by side ---------- */
 .opt-link, .lang-link { color: #e7dcd8; padding: 0 10px; }
 .opt-link { margin-left: auto; }
-.lang-link { margin-left: 0; }
+.lang-link { margin-left: auto; }
 .opt-link + .lang-link { border-left: 1px solid rgba(255, 255, 255, 0.14); }
 .lang-link + .hdr-search { margin-left: 16px; }
 

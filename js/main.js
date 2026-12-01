@@ -118,7 +118,6 @@
   langSearch.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { var b = opts.querySelector(".opt-langs li:not([hidden]) button"); if (b) b.click(); }
   });
-  document.querySelectorAll(".opt-link").forEach(function (b) { b.addEventListener("click", function () { openOpts("language"); }); });
   document.querySelectorAll(".lang-link").forEach(function (b) { b.addEventListener("click", function () { openOpts("language"); }); });
   opts.addEventListener("click", function (e) {
     var g = e.target.closest("button[data-go]"); if (g) { show(g.dataset.go); return; }
@@ -284,8 +283,7 @@
         '<span class="shelf-cover shelf-cover-plain">' + icon(TYPES.book.icon) + "</span>";
       return '<a class="shelf-book" href="' + url(a) + '">' + cover +
         '<span class="shelf-title">' + esc(tr.title) + "</span>" +
-        (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") +
-        '<span class="shelf-file" dir="ltr">' + esc(a.filetype) + (a.filesize ? "<span>" + esc(a.filesize) + "</span>" : "") + "</span></a>";
+        (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") + "</a>";
     }).join("");
   }
 
