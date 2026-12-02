@@ -345,6 +345,18 @@
     });
     footMenus.parentNode.removeChild(footMenus);
   }
+  /* Every page is at least one window tall (below the header), so the footer always starts below
+     the bottom of the window on short pages instead of moving up and down from page to page.
+     Measured in script because the site is zoomed to 80% on computer screens, which browsers
+     treat differently in CSS. Longer pages grow past this as normal. */
+  var mainEl = document.querySelector("main"), headEl = document.querySelector(".site-header");
+  function fitMain() {
+    if (!mainEl || !headEl) return;
+    var hh = headEl.getBoundingClientRect().height, z = headEl.offsetHeight ? hh / headEl.offsetHeight : 1;
+    mainEl.style.minHeight = Math.ceil(Math.max(0, window.innerHeight - hh) / (z || 1)) + "px";
+  }
+  fitMain();
+  window.addEventListener("resize", fitMain);
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
   document.querySelectorAll("[data-count]").forEach(function (el) {
@@ -699,6 +711,10 @@
           '<header class="thread-head"><span class="thread-ico thread-ico-lg">' + icon("question") + "</span><div><h1>" + esc(tr.title) + "</h1>" +
             '<p class="thread-meta"><a class="thread-sec" href="' + libUrl("question", a.group) + '">' + esc(groupName(a.group)) + "</a>" +
             (a.date ? "<span>" + esc(qaDate(a.date)) + "</span>" : "") + "</p></div></header>" +
+          // The question is posted first, on its own, then the answer under it.
+          '<h2 class="answers-head">' + esc(T("type.question.one")) + "</h2>" +
+          '<article class="post post-q"><div class="post-author"><span class="post-ava post-ava-q">' + icon("question") + "</span></div>" +
+            '<div class="post-content"><p class="post-question">' + esc(tr.title) + "</p></div></article>" +
           '<h2 class="answers-head">' + esc(T("qa.answer")) + "</h2>" +
           '<article class="post">' +
             (au ? '<div class="post-author">' + avatar(au, "post-ava") + '<a class="post-name" href="' + authorUrl(au.id) + '">' + esc(au.name) + "</a>" +

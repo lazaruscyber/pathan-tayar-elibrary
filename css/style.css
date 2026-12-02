@@ -951,6 +951,10 @@ main a.post-name:hover { text-decoration: underline; }
 .page .post-date { font-size: 0.85rem; color: #a3999a; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .post-body p, .post-body li { font-size: 1.05rem !important; line-height: 1.75 !important; color: #e8e0dc; }
 .page .post-lead { font-weight: 700; color: #fff; }
+.post-q .post-author { justify-content: center; padding: 18px 12px; }
+.post-ava-q { background: rgba(164, 103, 90, 0.22); color: #e2b2a5; }
+.post-q .post-content { display: flex; align-items: center; padding: 18px 24px; }
+.page .post-question { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.45; color: #fff; }
 .thread-page .forum-side { position: sticky; top: 130px; }
 @media (max-width: 900px) {
   .thread-page .forum { grid-template-columns: 1fr; }
@@ -963,7 +967,15 @@ main a.post-name:hover { text-decoration: underline; }
   .post-ava { width: 40px; height: 40px; }
   .post-ava .ico { width: 22px; height: 22px; }
   .post-author .post-role { display: none; }
+  .post-q .post-author { justify-content: flex-start; padding: 12px 16px; }
+  .post-q .post-content { padding: 14px 16px; }
+  .page .post-question { font-size: 1.12rem; }
   .post-content { padding: 14px 16px 4px; }
   .thread-ico-lg { width: 36px; height: 36px; }
   .thread-ico-lg .ico { width: 22px; height: 22px; }
 }
+
+/* Every page is at least one screen tall, so the footer always starts below the bottom of the
+   window and does not jump up and down on short pages. Longer pages simply grow past it. */
+main { min-height: calc(100vh - var(--top-h)); min-height: calc(100dvh - var(--top-h)); }
+@media (min-width: 901px) { main { min-height: calc(100vh - var(--top-h) - var(--nav-h)); min-height: calc(100dvh - var(--top-h) - var(--nav-h)); } }
