@@ -851,3 +851,52 @@ html[lang="ur"] .page.blog .page-body p, html[lang="ur"] .page.blog .page-body l
 @media (max-width: 900px) {
   .page.blog .page-body p, .page.blog .page-body li, .page.blog .page-body ul, .page.blog .page-body ol, .page.blog .page-body blockquote p { font-size: 1.12rem; line-height: 1.75; }
 }
+
+/* ---------- Questions and answers ---------- */
+/* In search results and the A to Z list: a question card (the question with its short answer). */
+.card.qa-card { border-top: 0; border-inline-start: 3px solid var(--robe-faded); color: inherit; text-decoration: none; }
+.card.qa-card:hover { background: #312a28; color: inherit; }
+.qa-card-q { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.qa-card-q h3 { margin: 0; color: #fff; line-height: 1.35; }
+.card.qa-card:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+.qa-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--robe); color: #fff; }
+.qa-mark .ico { width: 18px; height: 18px; }
+.qa-card p { color: #d4cac6; }
+
+/* On the Q&A page and under a question: one row per question. */
+.qa-head { margin-top: 36px; }
+.qa-head:first-child { margin-top: 22px; }
+.qa-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.qa-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.qa-row { display: flex; align-items: center; gap: 18px; padding: 18px 6px; color: inherit; text-decoration: none; }
+main a.qa-row { color: inherit; }
+.qa-row:hover, .qa-row:focus-visible { background: rgba(255, 255, 255, 0.04); }
+.qa-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.qa-row-q { font-size: 1.2rem; font-weight: 700; color: #fff; line-height: 1.35; }
+.qa-row:hover .qa-row-q { text-decoration: underline; text-underline-offset: 0.15em; }
+.qa-row-a { font-size: 0.98rem; color: #c9beba; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.qa-row-chev { flex: none; width: 20px; height: 20px; color: #a89c98; }
+[dir="rtl"] .qa-row-chev { transform: scaleX(-1); }
+
+/* A question's own page. */
+.page.qa-page { max-width: 780px; }
+.qa-back { margin: 0 0 22px; font-size: 0.95rem !important; }
+.qa-top { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+.qa-top h1 { margin: 0; line-height: 1.2; }
+.qa-mark-lg { width: 46px; height: 46px; margin-top: 4px; }
+.qa-mark-lg .ico { width: 28px; height: 28px; }
+.page .qa-short { font-size: 1.35rem; line-height: 1.65; color: #fff; padding: 4px 0 4px 20px; border-inline-start: 3px solid var(--robe-faded); margin: 0 0 34px; }
+[dir="rtl"] .page .qa-short { padding: 4px 20px 4px 0; }
+.page.qa-page .page-body p, .page.qa-page .page-body li { font-size: 1.3rem; line-height: 1.8; }
+.page.qa-page .page-body p { margin-bottom: 1.25em; }
+html:not(.rtl) .page.qa-page .page-body p, html:not(.rtl) .page.qa-page .page-body li, html:not(.rtl) .page .qa-short { font-family: "Literata", Georgia, "Times New Roman", serif; }
+html:not(.rtl) .page.qa-page .page-body p { color: #ece5e2; }
+.qa-more { margin-top: 48px; }
+.qa-more h2 { font-size: 1.5rem; margin: 0 0 14px; }
+@media (max-width: 600px) {
+  .qa-top { gap: 12px; }
+  .qa-mark-lg { width: 36px; height: 36px; margin-top: 2px; }
+  .qa-mark-lg .ico { width: 22px; height: 22px; }
+  .page .qa-short { font-size: 1.2rem; }
+  .page.qa-page .page-body p { font-size: 1.15rem; }
+}

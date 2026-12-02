@@ -1,0 +1,9 @@
+---
+title: Buddha kaun the?
+excerpt: Buddha Siddhattha Gotama the, Sakya jaati ke ek raajkumaar, jinhone dukh ka ant khojne ke liye apna mahal chhod diya. Paintees varsh ki aayu mein ve apne hi prayaas se poorn roop se jaag gaye, aur paintaalees varsh tak unhone doosron ko vah maarg sikhaaya jo unhone paaya tha.
+---
+Unka janm Lumbinī van mein hua, Sakyon ki raajdhaani Kapilavatthu ke paas, jo aaj dakshini Nepal mein hai. Unke pita Raaja Suddhodana the aur maata Raani Māyā, jinka unke janm ke saat din baad dehaant ho gaya. Ve har sukh-suvidha ke beech bade hue, Raajkumaari Yasodharā se vivaah kiya aur unka ek putra hua, Rāhula. Parantu ek boodhe, ek rogi aur ek shav ko dekhkar unhen samajh aaya ki koi bhi mahal budhaape, rog aur mṛtyu ko baahar nahin rakh sakta, aur ek shaant, ghoomte hue tapasvi ko dekhkar unhen laga ki shaayad inke paar koi maarg hai. Unatees varsh ki aayu mein unhone raat ke andhere mein ghar chhod diya.
+
+Chhah varsh tak unhone apne samay ki sabse kathor saadhanaayen keen, itna upavaas kiya ki sharir haddiyon ka dhaancha rah gaya, aur dekha ki ye kahin nahin le jaateen. Unhone phir se bhojan liya, Uruvelā mein Bodhi vṛksh ke neeche baithe aur sankalp kiya ki samjhe bina nahin uthenge. Vesākha ki poornima ko unhone Chaar Aarya Satyon ka saakshaatkaar kiya aur Sammāsambuddha bane, jo bina kisi guru ke apne aap poorn roop se jaage. Unka pehla upadesh, Dhammacakkappavattana Sutta (SN 56.11), Isipatana ke Mṛgadaav mein paanch puraane saathiyon ko diya gaya.
+
+Buddha ne kabhi yah daava nahin kiya ki ve koi devta ya kisi devta ke doot hain. Ve ek manushya the jinhone maarg khoja aur doosron ko dikhaaya: "Prayaas tumhen swayam karna hai; Tathāgata keval maarg batlaate hain" (Dhp 276). Assi varsh ki aayu mein Kusinārā mein unka parinibbāna hua, aur bhikkhuon se unke antim shabd the: "Sabhi sankhaar nashvar hain. Apramaad ke saath prayaas karo" (DN 16).

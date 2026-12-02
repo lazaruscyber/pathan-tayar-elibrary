@@ -1,0 +1,9 @@
+---
+title: Qui était le Bouddha ?
+excerpt: Le Bouddha était Siddhattha Gotama, un prince du peuple sakya qui quitta son palais pour chercher la fin de la souffrance. À trente-cinq ans, il s’éveilla pleinement par son propre effort, et pendant quarante-cinq ans il enseigna aux autres le chemin qu’il avait trouvé.
+---
+Il naquit dans le bosquet de Lumbinī, près de Kapilavatthu, la capitale des Sakyas, dans ce qui est aujourd’hui le sud du Népal. Son père était le roi Suddhodana et sa mère la reine Māyā, qui mourut sept jours après sa naissance. Il grandit entouré de tout le confort, épousa la princesse Yasodharā et eut un fils, Rāhula. Mais la vue d’un vieillard, d’un malade et d’un cadavre lui montra qu’aucun palais ne peut tenir à l’écart la vieillesse, la maladie et la mort, et la vue d’un ascète errant et paisible lui montra qu’il existait peut-être un chemin au-delà. À vingt-neuf ans, il quitta sa maison en pleine nuit.
+
+Pendant six ans, il essaya les pratiques les plus dures de son temps, se privant de nourriture jusqu’à n’avoir plus que la peau sur les os, et constata qu’elles ne menaient nulle part. Il reprit de la nourriture, s’assit sous l’arbre de la Bodhi à Uruvelā et résolut de ne pas se lever avant d’avoir compris. À la pleine lune de Vesākha, il réalisa les Quatre Nobles Vérités et devint le Sammāsambuddha, celui qui s’est pleinement éveillé par lui-même, sans maître. Son premier sermon, le Dhammacakkappavattana Sutta (SN 56.11), fut donné à cinq anciens compagnons dans le Parc aux Daims d’Isipatana.
+
+Le Bouddha n’a jamais prétendu être un dieu ni le messager d’un dieu. C’était un être humain qui a trouvé le chemin et l’a montré aux autres : « C’est à vous de faire l’effort ; les Tathāgatas ne font qu’indiquer la voie » (Dhp 276). Il s’éteignit à Kusinārā à l’âge de quatre-vingts ans, et ses dernières paroles aux bhikkhus furent : « Toutes les choses conditionnées sont sujettes au déclin. Efforcez-vous avec vigilance » (DN 16).

@@ -112,6 +112,15 @@ var EN = {
   "type.media.blurb": "Audio and video recordings of the Dhamma, to play and download.",
   "group.video": "Video",
   "group.audio": "Audio",
+  "type.question": "Questions", "type.question.one": "Question",
+  "type.question.blurb": "Clear answers to the questions newcomers ask most about the Buddha’s teaching.",
+  "group.basics": "The Basics",
+  "group.practice": "Practice",
+  "group.kamma": "Kamma and Rebirth",
+  "nav.qa": "Q&A",
+  "qa.title": "Questions & Answers",
+  "qa.intro": "Answers to the questions people most often ask about the Buddha’s teaching. Choose a question to read the full answer.",
+  "qa.more": "More questions",
 
 
 };
@@ -220,7 +229,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=25"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=26"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

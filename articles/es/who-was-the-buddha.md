@@ -1,0 +1,9 @@
+---
+title: ¿Quién fue el Buda?
+excerpt: El Buda fue Siddhattha Gotama, un príncipe del pueblo sakya que dejó su palacio para buscar el fin del sufrimiento. A los treinta y cinco años despertó plenamente por su propio esfuerzo, y durante cuarenta y cinco años enseñó a otros el camino que había encontrado.
+---
+Nació en el bosque de Lumbinī, cerca de Kapilavatthu, la capital de los sakyas, en lo que hoy es el sur de Nepal. Su padre fue el rey Suddhodana y su madre la reina Māyā, que murió siete días después de su nacimiento. Creció rodeado de todas las comodidades, se casó con la princesa Yasodharā y tuvo un hijo, Rāhula. Pero la vista de un anciano, de un enfermo y de un cadáver le mostró que ningún palacio puede impedir la entrada a la vejez, la enfermedad y la muerte, y la vista de un asceta errante y sereno le mostró que quizá existía un camino más allá de ellas. A los veintinueve años dejó su hogar en plena noche.
+
+Durante seis años probó las prácticas más duras de su tiempo y se privó de comida hasta quedar en los huesos, y comprobó que no llevaban a ninguna parte. Volvió a comer, se sentó bajo el árbol Bodhi en Uruvelā y decidió no levantarse hasta haber comprendido. En la luna llena de Vesākha realizó las Cuatro Nobles Verdades y se convirtió en el Sammāsambuddha, el que despertó plenamente por sí mismo, sin maestro. Su primer sermón, el Dhammacakkappavattana Sutta (SN 56.11), lo dio a cinco antiguos compañeros en el Parque de los Ciervos de Isipatana.
+
+El Buda nunca afirmó ser un dios ni el mensajero de un dios. Fue un ser humano que encontró el camino y lo señaló a los demás: «Vosotros mismos debéis esforzaros; los Tathāgatas solo muestran el camino» (Dhp 276). Falleció en Kusinārā a los ochenta años, y sus últimas palabras a los bhikkhus fueron: «Todas las cosas condicionadas están sujetas a la decadencia. Esforzaos con diligencia» (DN 16).

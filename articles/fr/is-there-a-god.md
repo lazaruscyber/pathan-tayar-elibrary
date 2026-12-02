@@ -1,0 +1,9 @@
+---
+title: Y a-t-il un Dieu dans le bouddhisme ?
+excerpt: Le Bouddha n’a pas enseigné de Dieu créateur. Le monde naît de causes et de conditions, et la vie de chaque être est façonnée par son propre kamma. Les textes pālis parlent bien de devas et de Brahmās, mais ce sont des êtres comme nous, puissants et à la vie très longue, mais encore soumis à la mort et à la renaissance.
+---
+Les suttas décrivent de nombreux mondes au-dessus du monde humain, peuplés de devas et des Brahmās des plans supérieurs. Les bouddhistes ne les nient pas. Ce que le Bouddha a nié, c’est que l’un d’eux ait créé le monde ou détienne la clé de notre libération. Dans le Brahmajāla Sutta (DN 1), il explique comment naît la croyance en un créateur. Quand un système de mondes se reforme après un long âge, le premier être qui renaît dans un monde de Brahmā vide se sent seul et souhaite de la compagnie. D’autres êtres y renaissent ensuite par leur propre kamma, et il pense : « C’est moi qui ai créé ces êtres. » Eux, à leur tour, le croient, parce qu’il était là le premier. Toute cette idée, dit le Bouddha, vient d’une erreur sur ce qui est venu en premier.
+
+Dans le Kevaddha Sutta (DN 11), un bhikkhu monte de ciel en ciel avec une question à laquelle aucun deva ne sait répondre, jusqu’à arriver devant Mahā Brahmā lui-même. Le grand Brahmā le prend à part, avoue qu’il ne sait pas et lui dit de retourner poser la question au Bouddha.
+
+C’est pourquoi les bouddhistes ne prient pas pour être sauvés. Nous pouvons respecter les devas et partager nos mérites avec eux, mais le refuge d’un bouddhiste est le Bouddha, le Dhamma et le Saṅgha, et le travail de libérer l’esprit nous revient. Comme le dit le Dhammapada : « C’est par soi-même que le mal est fait ; c’est par soi-même que l’on se purifie. Nul ne peut purifier autrui » (Dhp 165).

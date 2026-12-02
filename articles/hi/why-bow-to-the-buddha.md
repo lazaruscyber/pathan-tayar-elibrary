@@ -1,0 +1,9 @@
+---
+title: Bauddh Buddha pratima ke aage sir kyon jhukaate hain?
+excerpt: Bauddh kisi moorti ki pooja ke liye nahin, balki Buddha, Dhamma aur Saṅgha ke prati aadar aur kritagyata dikhaane ke liye sir jhukaate hain. Pratima Buddha ke gunon ki yaad dilaati hai, aur sir jhukaana ahankaar ko naram karta hai, jise Buddha ne ek mangal kaha.
+---
+Myanmar mein aap logon ko Buddha pratima ke saamne ghutne tekkar teen baar pranaam karte dekhenge: ek baar Buddha ke liye, ek baar Dhamma ke liye aur ek baar Saṅgha ke liye. Yah pranaam sharir ke paanch angon se zameen ko chhoota hai: maatha, dono baanhen aur dono ghutne. Koi yah nahin maanta ki moorti unki baat sunti hai ya Buddha uske andar rehte hain. Pranaam un gunon ko kiya jaata hai jinki yaad pratima dilaati hai: Buddha ki pragya, unki shuddhata aur unki karuna.
+
+Buddha svayam logon ko apne sharir se hataakar apni shiksha ki or modte the. Jab bhikkhu Vakkali unhen nihaarna band nahin kar paata tha, to Buddha ne kaha: "Bas, Vakkali. Is ashuchi sharir mein dekhne ko kya hai? Jo Dhamma ko dekhta hai vah mujhe dekhta hai; jo mujhe dekhta hai vah Dhamma ko dekhta hai" (SN 22.87). Pratima, pagoda ya teerth isliye mulyavaan hain ki ve hamein unki aur unke Dhamma ki yaad dilaate hain. Isiliye Mahāparinibbāna Sutta (DN 16) mein unhone chaar sthaan bataaye, jahaan unka janm hua, bodh hua, pehla upadesh hua aur parinibbāna hua, jahaan shraddhaavaan vyakti jaakar prerit ho sakta hai.
+
+Sir jhukaana jhukaane waale ke liye bhi ek abhyaas hai. Ahankaar apne andar dekhna kathin hai, aur sir neecha karna use dheela karne ka sabse seedha tareeka hai. Maṅgala Sutta (Sn 2.4) mein Buddha aadar aur vinamrata (gāravo ca nivāto ca) ko uttam mangalon mein ginte hain. Samajh ke saath kiya gaya pranaam ek chhota punya karm hai, aur bahut se Bauddh har din ki shuruaat aur ant ek pranaam se karte hain.

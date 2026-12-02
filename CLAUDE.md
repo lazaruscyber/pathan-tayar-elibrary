@@ -12,7 +12,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Build step.** The markdown is bundled into `js/content.js` (`CONTENT`, `PAGES`, `AUTHORS`). After any markdown change run `python3 tools/build.py` (Linux/Windows). The owner's Mac uses `Update library.command`, which runs `tools/build.js`; keep both builders in step.
 - **Cache busting.** The HTML files load scripts and CSS with `?v=N`. Bump the number for every file you change (in all 5 HTML files: index, library, article, page, author).
 - **Key files.** `js/articles.js` holds `TYPES` (library categories, each with a header `image`), icons, the markdown renderer `MD`, `ARTICLES` and `getAuthor`. `js/main.js` renders every page. `js/i18n.js` holds the English UI strings; `js/lang/<code>.js` hold the translated ones.
-- **Library types.** `article` (called **blog articles**), `book` (PDF download), `media` (audio/video player plus download; files in `media/`).
+- **Library types.** `article` (called **blog articles**), `book` (PDF download), `media` (audio/video player plus download; files in `media/`), `question` (Q&A: question as title, short answer in `excerpt`, own page layout; opened from "Q&A" in the top bar, kept out of the Library dropdown with `menu: false`).
 - **Owner's guide.** `HOW TO ADD ARTICLES.md` documents every front-matter field and markdown block. Update it when you add a feature.
 - **Preview.** `.claude/launch.json` has a `site` server (`python3 -m http.server 8765`).
 
@@ -51,6 +51,11 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Encyclopedia removed.** At the owner's request the encyclopedia was removed completely: its 13 entries and their translations, the `encyclopedia` type, the dictionary layout, the ```defs block and its UI strings. "View more" in the Buddha’s Teachings menu now opens the blog articles.
 - **Buddha’s Teachings menu.** Now Noble Truths, Eightfold Path, Theravāda Creed (new) and View more. Each opens a blog article: `four-noble-truths`, `eightfold-path`, `theravada-creed` (refuges, the three recollections, the five precepts), all translated.
 - **Wording.** Don't keep repeating "orthodox" on the site; it was removed from the description, footer, author bio, llms.txt and the share image.
+
+## Session of 2026-12-02
+
+- **Q&A.** New `question` type and a "Q&A" link in the top bar after Buddha’s Teachings (plain link with class `nav-qa`, in all 5 HTML files). It opens `library.html?t=question`, which then gets its own heading, introduction and Bagan header photo (with photo credit, set by `imageCredit`/`imageSource` on the type), and lists the questions by section (The Basics, Practice, Kamma and Rebirth) as rows of question plus short answer. In search results and the A to Z list questions are `qa-card` cards. A question's page (`qa-page`): back link, question with icon, short answer, full answer in Literata, then "More questions". `publish.js` writes QAPage JSON-LD for them. Six questions, all translated.
+- **Books.** Added The Teachings of the Buddha, Higher Level, volumes 1 and 2.
 
 ## Open points
 

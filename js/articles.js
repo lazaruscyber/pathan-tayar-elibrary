@@ -64,6 +64,24 @@ const TYPES = {
       video: { name: "Video", short: "Dhamma talks and chanting on video" },
       audio: { name: "Audio", short: "Dhamma talks and chanting to listen to" }
     }
+  },
+  /* Questions and answers: each question has its own page. Opened from "Q&A" in the top bar,
+     so it is kept out of the Library dropdown. "order:" sets the order inside a section. */
+  question: {
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Old_Bagan%2C_Myanmar%2C_Landscape_of_ancient_Bagan_city.jpg/1920px-Old_Bagan%2C_Myanmar%2C_Landscape_of_ancient_Bagan_city.jpg",
+    imageCredit: "Photo: Vyacheslav Argenberg, CC BY 4.0",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Old_Bagan,_Myanmar,_Landscape_of_ancient_Bagan_city.jpg",
+    icon: "question",
+    name: "Questions",
+    singular: "Question",
+    download: false,
+    menu: false,
+    blurb: "Clear answers to the questions newcomers ask most about the Buddha’s teaching.",
+    groups: {
+      basics: { name: "The Basics", short: "First questions about the Buddha and his teaching" },
+      practice: { name: "Practice", short: "Becoming a Buddhist and living as one" },
+      kamma: { name: "Kamma and Rebirth", short: "Actions, their results, and what follows death" }
+    }
   }
 };
 /* Header photo on the search page when "Everything" is chosen (each type above has its own "image"). */
@@ -105,7 +123,8 @@ var ICONS = {
   gem: '<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>',
   author: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/>',
   audio: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.2"/><rect x="17" y="14" width="4" height="6" rx="1.2"/>',
-  media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'
+  media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>',
+  question: '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6v.1"/>'
 };
 function icon(name) {
   var d = ICONS[name];
@@ -258,6 +277,8 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     file: m.file || "", filetype: m.filetype || (m.file ? String(m.file).split(".").pop().toUpperCase() : ""), filesize: m.filesize || "",
     // Date added, for blog articles: "2026-11-29" or "2026-11-29 20:30". Newest are shown first.
     date: /^\d{4}-\d{2}-\d{2}( \d{1,2}:\d{2})?$/.test(String(m.date || "").trim()) ? String(m.date).trim() : "",
+    // Position inside its section (questions): lower numbers first.
+    order: Number(m.order) || 0,
     poster: m.poster || "", cover: m.cover || "", imageCredit: m.imagecredit || "", imageSource: m.imagesource || "",
     // Which part of the photo to keep when it is cropped, e.g. "center 15%" (only letters, digits, % and spaces).
     imagePos: /^[\w% .-]{1,30}$/.test(m.imageposition || "") ? m.imageposition : "",

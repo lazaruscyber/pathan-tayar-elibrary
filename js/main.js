@@ -31,10 +31,30 @@
     return cut.slice(0, cut.lastIndexOf(" ")) + "…";
   }
   function card(a, max, showType) {
+    if (a.type === "question") return qaCard(a, showType);
     var tr = I18N.art(a);
     var tag = showType ? '<div class="tag">' + esc(typeOne(a.type)) + "</div>" : "";
     return '<article class="card ruled">' + tag + '<h3><a href="' + url(a) + '">' + esc(tr.title) + "</a></h3>" +
       '<div class="meta">' + esc(tr.english) + "</div><p>" + esc(summary(tr.body[0], max || 200)) + "</p></article>";
+  }
+  /* Questions look different from other library items: the question itself, with the short
+     answer under it, and the whole block opens the question's own page. */
+  function qaShort(a) { var tr = I18N.art(a); return tr.excerpt || summary(tr.body[0] || "", 180); }
+  function qaCard(a, showType) {
+    var tr = I18N.art(a);
+    return '<a class="card qa-card" href="' + url(a) + '">' + (showType ? '<span class="tag">' + esc(typeOne(a.type)) + "</span>" : "") +
+      '<span class="qa-card-q"><span class="qa-mark">' + icon("question") + "</span><h3>" + esc(tr.title) + "</h3></span>" +
+      "<p>" + esc(qaShort(a)) + "</p></a>";
+  }
+  function qaRow(a) {
+    var tr = I18N.art(a);
+    return '<li><a class="qa-row" href="' + url(a) + '"><span class="qa-row-text"><span class="qa-row-q">' + esc(tr.title) + "</span>" +
+      '<span class="qa-row-a">' + esc(qaShort(a)) + "</span></span>" +
+      '<svg class="qa-row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>';
+  }
+  function qaOrder(x, y) {
+    var g = Object.keys(TYPES.question.groups);
+    return g.indexOf(x.group) - g.indexOf(y.group) || (x.order || 999) - (y.order || 999) || byTitle(x, y);
   }
   function searchText(a) {
     var tr = I18N.art(a);
@@ -223,6 +243,14 @@
     if (panel.querySelector('[aria-current="page"]')) li.classList.add("current");
   });
 
+  // "Q&A" in the top bar is marked while the questions are shown or a question is open.
+  function markQa(on) {
+    document.querySelectorAll('.main-nav a.nav-qa').forEach(function (a) {
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  if (I18N.route() === "article") { var hereArt = byId(I18N.pageId()); markQa(!!hereArt && hereArt.type === "question"); }
+
   /* ---------- navigation behaviour ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
@@ -390,8 +418,18 @@
 
     // Header photo and icon follow the chosen type; the new photo fades in over the old one.
     var hero = document.querySelector(".lib-hero"), heroIco = document.getElementById("lib-hero-ico");
+    var libTitle = document.querySelector('h1[data-i18n="lib.title"]'), libIntro = document.querySelector('p[data-i18n-html="lib.intro"]');
     function drawHero() {
       if (!hero) return;
+      // The questions get their own heading and introduction.
+      var qa = state.t === "question";
+      if (libTitle) libTitle.textContent = qa ? T("qa.title") : T("lib.title");
+      if (libIntro) libIntro.innerHTML = qa ? esc(T("qa.intro")) : T("lib.intro");
+      markQa(qa);
+      // Photo credit for a type photo that needs one (CC BY / CC BY-SA).
+      var t = state.t !== "all" && TYPES[state.t], cr = hero.querySelector(".hero-credit");
+      if (cr) cr.remove();
+      if (t && t.imageCredit) hero.insertAdjacentHTML("beforeend", credit({ imageCredit: t.imageCredit, imageSource: t.imageSource }));
       var first = !drawHero.done;
       drawHero.done = true;
       var src = (state.t !== "all" && TYPES[state.t].image) || (typeof LIB_IMAGE !== "undefined" && LIB_IMAGE);
@@ -422,18 +460,18 @@
         return (scores[a.id] = searchScore(a, q)) > 0;
       });
       // Blog articles: newest first, shown as photo cards without the A to Z bar.
-      var blog = state.t === "article", shelf = state.t === "book";
+      var blog = state.t === "article", shelf = state.t === "book", qa = state.t === "question";
       // While searching, the best matches come first and the A to Z grouping is not used.
       items.sort(q ? function (x, y) { return scores[y.id] - scores[x.id] || byTitle(x, y); } :
-        blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : byTitle);
+        blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : qa ? qaOrder : byTitle);
 
       countEl.textContent = items.length === 1 ? T("lib.one") : T("lib.many", { n: items.length });
       drawFilters();
 
       var groups = {};
       items.forEach(function (a) { (groups[firstLetter(a)] = groups[firstLetter(a)] || []).push(a); });
-      lettersEl.hidden = blog || shelf || !!q;
-      lettersEl.innerHTML = blog || shelf || q ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
+      lettersEl.hidden = blog || shelf || qa || !!q;
+      lettersEl.innerHTML = blog || shelf || qa || q ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
         return groups[L] ? '<a href="#letter-' + L + '">' + L + "</a>" : "<span>" + L + "</span>";
       }).join("");
 
@@ -448,6 +486,15 @@
             '<div class="feature-img feature-img-plain">' + icon(TYPES.article.icon) + "</div>";
           return '<a class="feature" href="' + url(a) + '">' + img + "<h3>" + esc(tr.title) + "</h3></a>";
         }).join("") + "</div>";
+        return;
+      }
+      // Questions: one list per section (or one ranked list while searching).
+      if (qa) {
+        if (q) { list.innerHTML = '<ul class="qa-list">' + items.map(qaRow).join("") + "</ul>"; return; }
+        list.innerHTML = Object.keys(TYPES.question.groups).map(function (g) {
+          var inG = items.filter(function (a) { return a.group === g; });
+          return inG.length ? '<h2 class="letter-head qa-head">' + esc(groupName(g)) + '</h2><ul class="qa-list">' + inG.map(qaRow).join("") + "</ul>" : "";
+        }).join("");
         return;
       }
       if (shelf) {
@@ -601,6 +648,18 @@
         "<span>" + esc(T("art.download")) + "</span></a>" +
         '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +
         (a.filesize ? '<span class="dl-size">' + esc(a.filesize) + "</span>" : "") + "</span></div>" : "";
+    // A question: the question, its short answer, the full answer, then more questions from the same section.
+    if (a.type === "question") {
+      page.classList.add("qa-page");
+      var more = ARTICLES.filter(function (x) { return x.type === "question" && x.id !== a.id; })
+        .sort(function (x, y) { return (x.group === a.group ? 0 : 1) - (y.group === a.group ? 0 : 1) || qaOrder(x, y); }).slice(0, 4);
+      page.innerHTML = '<p class="qa-back"><a href="' + libUrl("question") + '">' + esc(T("qa.title")) + "</a></p>" +
+        '<header class="qa-top"><span class="qa-mark qa-mark-lg">' + icon("question") + "</span><h1>" + esc(tr.title) + "</h1></header>" +
+        (tr.excerpt ? '<p class="qa-short">' + esc(tr.excerpt) + "</p>" : "") +
+        '<div class="page-body">' + MD.html(tr.md) + "</div>" +
+        (more.length ? '<section class="qa-more"><h2>' + esc(T("qa.more")) + '</h2><ul class="qa-list">' + more.map(qaRow).join("") + "</ul></section>" : "");
+      return;
+    }
     // Books with a cover show it beside the title, with the download button right under the title.
     if (a.type === "book" && a.cover) {
       page.classList.add("book-page");

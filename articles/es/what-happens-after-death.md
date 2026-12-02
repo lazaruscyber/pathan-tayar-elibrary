@@ -1,0 +1,9 @@
+---
+title: ¿Qué ocurre después de la muerte?
+excerpt: En la muerte la mente no se detiene sin más. Una nueva vida surge de inmediato, en un plano que corresponde al kamma que madura en ese momento. Ninguna alma inmutable pasa de una vida a otra, pero la nueva vida no está desconectada de la anterior, igual que una llama se enciende de otra.
+---
+Según el Abhidhamma, el último momento de conciencia de una vida, la conciencia de muerte (cuticitta), va seguido de inmediato por la conciencia de reenlace (paṭisandhicitta) de la siguiente. No hay un lugar de espera entre ambas. Qué vida sigue depende del kamma que surge en la mente cerca de la muerte, y por eso las familias birmanas se reúnen alrededor de un pariente moribundo para recitar las parittas y recordarle las buenas obras que ha hecho: una mente serena y luminosa al final lleva a un buen renacimiento.
+
+El Buda enseñó que hay treinta y un planos de existencia, desde los infiernos y el mundo animal, pasando por el mundo humano y los cielos de los devas, hasta los mundos de Brahmā. Todos son temporales. Hemos vagado por ellos durante tanto tiempo que este viaje no tiene un comienzo que pueda encontrarse; las lágrimas que hemos derramado en él, dijo el Buda, son más que el agua de los cuatro grandes océanos (SN 15.3).
+
+Una vez el rey Milinda preguntó al bhikkhu Nāgasena si quien renace es la misma persona u otra. «Ni la misma ni otra», respondió Nāgasena, y puso el ejemplo de una lámpara que arde toda la noche. La llama de la última vigilia no es la misma que la de la primera, pero tampoco es otro fuego, porque cada una depende de la anterior. Así ocurre con una vida y la siguiente. La meta que señaló el Buda está más allá de toda esta rueda: el Nibbāna, donde el deseo se extingue y ya no hay nacimiento, y por tanto tampoco vejez ni muerte.

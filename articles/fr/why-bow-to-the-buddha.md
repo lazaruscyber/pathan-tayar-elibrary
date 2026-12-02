@@ -1,0 +1,9 @@
+---
+title: Pourquoi les bouddhistes s’inclinent-ils devant l’image du Bouddha ?
+excerpt: Les bouddhistes s’inclinent pour montrer leur respect et leur gratitude envers le Bouddha, le Dhamma et le Saṅgha, non pour adorer une statue. L’image rappelle les qualités du Bouddha, et s’incliner adoucit l’orgueil, ce que le Bouddha appelait une bénédiction.
+---
+Au Myanmar, vous verrez les gens s’agenouiller et se prosterner trois fois devant une image du Bouddha : une fois pour le Bouddha, une fois pour le Dhamma et une fois pour le Saṅgha. La prosternation touche le sol par cinq points du corps : le front, les deux avant-bras et les deux genoux. Personne ne croit que la statue les entend ni que le Bouddha vit à l’intérieur. La prosternation s’adresse aux qualités que l’image rappelle : la sagesse du Bouddha, sa pureté et sa compassion.
+
+Le Bouddha lui-même détournait les gens de son corps pour les tourner vers son enseignement. Quand le bhikkhu Vakkali ne pouvait cesser de le contempler, le Bouddha lui dit : « Assez, Vakkali. Qu’y a-t-il à voir dans ce corps impur ? Celui qui voit le Dhamma me voit ; celui qui me voit voit le Dhamma » (SN 22.87). Une image, une pagode ou un lieu de pèlerinage ont de la valeur parce qu’ils nous aident à nous souvenir de lui et de son Dhamma. C’est pourquoi, dans le Mahāparinibbāna Sutta (DN 16), il nomma quatre lieux, là où il naquit, s’éveilla, enseigna pour la première fois et s’éteignit, qu’une personne de foi pouvait visiter pour en être émue.
+
+S’incliner est aussi un entraînement pour celui qui s’incline. L’orgueil est difficile à voir en soi-même, et baisser la tête est l’une des façons les plus simples de le desserrer. Dans le Maṅgala Sutta (Sn 2.4), le Bouddha compte le respect et l’humilité (gāravo ca nivāto ca) parmi les plus hautes bénédictions. Une prosternation faite avec compréhension est un petit acte méritoire, et beaucoup de bouddhistes commencent et terminent chaque journée par l’une d’elles.

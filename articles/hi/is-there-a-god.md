@@ -1,0 +1,9 @@
+---
+title: Kya Buddh-dharm mein koi Ishvar hai?
+excerpt: Buddha ne kisi srishtikarta Ishvar ki shiksha nahin di. Sansaar kaaranon aur sthitiyon se banta hai, aur har praani ka jeevan uske apne kamma se gadhta hai. Pāli granth devon aur Brahmāon ki baat karte hain, parantu ve bhi hamaare jaise praani hain: lambi aayu waale aur shaktishaali, phir bhi mṛtyu aur punarjanm ke adheen.
+---
+Suttaon mein manushya lok ke oopar kai lokon ka varnan hai, jinmein dev aur oonche lokon ke Brahmā rehte hain. Bauddh unhen nahin nakaarte. Buddha ne jo nakaara, vah yah tha ki unmein se kisi ne sansaar banaaya ya hamaari mukti ki chaabi unke haath mein hai. Brahmajāla Sutta (DN 1) mein ve samjhaate hain ki srishtikarta ki maanyata kaise paida hoti hai. Jab ek lambe yug ke baad ek lok-vyavastha phir se banti hai, to ek khaali Brahmā lok mein sabse pehle janma praani akela mehsoos karta hai aur saath chaahta hai. Phir doosre praani apne kamma se vahaan janm lete hain, aur vah sochta hai: "In praaniyon ko maine banaaya." Ve bhi uski baat maan lete hain, kyonki vah vahaan pehle se tha. Buddha ne kaha, yah poora vichaar is bhool se aata hai ki pehle kaun aaya.
+
+Kevaddha Sutta (DN 11) mein ek bhikkhu ek aisa prashn lekar ek svarg se doosre svarg tak jaata hai jiska uttar koi dev nahin de paata, aur ant mein svayam Mahā Brahmā ke saamne pahunchta hai. Mahā Brahmā use ek or le jaakar maan lete hain ki unhen nahin pata, aur kehte hain ki jaakar Buddha se poochho.
+
+Isiliye Bauddh bachaaye jaane ke liye praarthana nahin karte. Hum devon ka aadar kar sakte hain aur unke saath apna punya baant sakte hain, parantu ek Bauddh ki sharan Buddha, Dhamma aur Saṅgha hain, aur mann ko mukt karne ka kaam hamaara apna hai. Jaisa Dhammapada kehta hai: "Paap apne se hi kiya jaata hai; apne se hi shuddhi hoti hai. Koi doosre ko shuddh nahin kar sakta" (Dhp 165).
