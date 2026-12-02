@@ -106,7 +106,9 @@
   }
   function searchScore(a, q) {
     var tr = I18N.art(a);
-    var titles = [tr.title, a.title], subs = [tr.english, a.english];
+    return scoreFields([tr.title, a.title], [tr.english, a.english], searchText(a), q);
+  }
+  function scoreFields(titles, subs, text, q) {
     var full = plain(q.trim()), score = 0;
     titles.forEach(function (t) {
       var p = plain(t || "");
@@ -115,7 +117,7 @@
       else if (p.indexOf(full) === 0) score = Math.max(score, 800);
       else if (p.indexOf(full) > 0) score = Math.max(score, 500);
     });
-    var text = searchText(a), titleWords = words(titles.join(" ")), subWords = words(subs.join(" "));
+    var titleWords = words(titles.join(" ")), subWords = words(subs.join(" "));
     var tokens = words(q);
     for (var k = 0; k < tokens.length; k++) {
       var w = tokens[k], best = 0;
@@ -129,7 +131,8 @@
         if (t.indexOf(w) === 0) best = Math.max(best, 60);
         else if (t.indexOf(w) > 0) best = Math.max(best, 25);
       });
-      if (!best && text.indexOf(w) !== -1) best = 5;
+      // Found only in the text: the more often it comes up, the more the item is about it.
+      if (!best && text.indexOf(w) !== -1) best = 5 + Math.min(text.split(w).length - 1, 10) * 2;
       // One or two letters only match the start of a word in the title or subtitle.
       if (!best || (w.length < 3 && best < 60)) return 0;
       score += best;
@@ -319,11 +322,12 @@
   if (footLib && footAnchor) {
     Object.keys(TYPES).forEach(function (k) {
       var t = TYPES[k];
-      footLib.insertAdjacentHTML("beforeend", '<li><a href="' + libUrl(k) + '">' + esc(typeName(k)) + "</a></li>");
-      if (k === "book") return; // books are shown together, without sections
+      // Questions are not part of the library; their column is headed Q&A.
+      if (k !== "question") footLib.insertAdjacentHTML("beforeend", '<li><a href="' + libUrl(k) + '">' + esc(typeName(k)) + "</a></li>");
+      if (k === "book" || k === "article") return; // shown together, without sections
       var col = document.createElement("div");
       col.className = "ft-col";
-      col.innerHTML = "<h3>" + esc(typeName(k)) + "</h3><ul>" + Object.keys(t.groups).map(function (g) {
+      col.innerHTML = "<h3>" + esc(k === "question" ? T("nav.qa") : typeName(k)) + "</h3><ul>" + Object.keys(t.groups).map(function (g) {
         return '<li><a href="' + libUrl(k, g) + '">' + esc(groupName(g)) + "</a></li>";
       }).join("") + "</ul>";
       footAnchor.parentNode.insertBefore(col, footAnchor);
@@ -436,7 +440,8 @@
       state.t = best ? best.type : "article";
     }
     // Books are shown all together as covers, without section filters.
-    function allGroups() { return state.t === "all" || state.t === "book" ? [] : Object.keys(TYPES[state.t].groups); }
+    // Books and blog articles are shown all together, without section filters.
+    function allGroups() { return state.t === "book" || state.t === "article" || state.t === "question" ? [] : Object.keys(TYPES[state.t].groups); }
     function setGroups(list) {
       var all = allGroups();
       list = all.filter(function (g) { return list.indexOf(g) >= 0; });
@@ -453,7 +458,8 @@
         (check ? TICK : "") + esc(label) + "</button>";
     }
     function drawFilters() {
-      typeRow.innerHTML = Object.keys(TYPES).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
+      // Questions are not part of the library: they have their own page (Q&A in the top bar).
+      typeRow.innerHTML = Object.keys(TYPES).filter(function (k) { return k !== "question"; }).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
       var groups = allGroups();
       // A type with a single section has nothing to choose between.
       if (groups.length < 2) { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
@@ -595,6 +601,123 @@
       render(); syncUrl();
     });
     render();
+  }
+
+  /* ---------- smart search page (search.html): one box, results from everything ---------- */
+  var ssInput = document.getElementById("ss-input");
+  if (ssInput) {
+    var ssList = document.getElementById("ss-results"), ssNone = document.getElementById("ss-none"), ssWrap = document.getElementById("smart-search");
+    // Words people often type in their Sanskrit or English form, searched as the Pāli the library uses.
+    var SAME = { karma: "kamma", dharma: "dhamma", nirvana: "nibbana", sutra: "sutta", sutras: "suttas", monk: "bhikkhu", monks: "bhikkhu",
+      nun: "bhikkhuni", nuns: "bhikkhuni", meditation: "bhavana", reincarnation: "rebirth", gods: "deva" };
+    // Also look for the plain stem of a word: "giving" finds "give", "precepts" finds "precept".
+    function stem(w) { return w.length > 5 ? w.replace(/(ings|ing|ed|es|s)$/, "") : w.length > 4 ? w.replace(/s$/, "") : w; }
+    function alt(q) { return words(q).map(function (w) { return stem(SAME[w] || w); }).join(" "); }
+    var esc2 = esc;
+    // Everything that can be found: library items, questions, charity pages and authors.
+    function docs() {
+      var list = ARTICLES.map(function (a) {
+        var tr = I18N.art(a), kind = a.type === "media" ? groupName(a.group) : typeOne(a.type);
+        var thumb = a.type === "book" && a.cover ? { img: a.cover, cover: true } : a.image && a.type !== "media" ? { img: a.image } : { ic: TYPES[a.type].icon };
+        return { href: url(a), title: tr.title, sub: tr.english || "", kind: kind, thumb: thumb,
+          paras: (tr.excerpt ? [tr.excerpt] : []).concat(tr.body), score: function (q) { return searchScore(a, q); } };
+      });
+      Object.keys((typeof PAGES !== "undefined" && PAGES.en) || {}).forEach(function (id) {
+        var pg = getPage(id), body = MD.parse(pg.md).body;
+        list.push({ href: "page.html?id=" + encodeURIComponent(id), title: pg.title, sub: pg.subtitle, kind: T("ss.page"),
+          thumb: pg.image ? { img: pg.image } : { ic: pg.icon || "article" }, paras: body,
+          score: function (q) { return scoreFields([pg.title], [pg.subtitle], plain([pg.title, pg.subtitle].concat(body).join(" ")), q); } });
+      });
+      Object.keys((typeof AUTHORS !== "undefined" && AUTHORS.en) || {}).forEach(function (id) {
+        var au = getAuthor(id), body = MD.parse(au.md).body;
+        list.push({ href: authorUrl(id), title: au.name, sub: au.role, kind: T("ss.author"), thumb: au.image ? { img: au.image } : { ic: "author" }, paras: body,
+          score: function (q) { return scoreFields([au.name], [au.role], plain([au.name, au.role].concat(body).join(" ")), q); } });
+      });
+      return list;
+    }
+    var DOCS = docs();
+
+    // A short passage around the first word found, with the words found marked.
+    function snippet(d, q) {
+      var toks = words(q).concat(words(alt(q))).filter(function (w) { return w.length > 1; });
+      var para = "", at = -1;
+      for (var i = 0; i < d.paras.length && at < 0; i++) {
+        var pp = plain(d.paras[i]);
+        for (var k = 0; k < toks.length; k++) { var j = pp.indexOf(toks[k]); if (j >= 0) { para = d.paras[i]; at = j; break; } }
+      }
+      if (at < 0) { para = d.paras[0] || ""; at = 0; }
+      var start = Math.max(0, at - 70), end = Math.min(para.length, start + 220);
+      if (start > 0) start = para.indexOf(" ", start) + 1 || start;
+      var text = para.slice(start, end);
+      if (end < para.length) text = text.slice(0, text.lastIndexOf(" ")) + "…";
+      if (start > 0) text = "…" + text;
+      return mark(text, toks);
+    }
+    // Mark the words found, ignoring diacritics (so "patthana" marks "Paṭṭhāna").
+    function mark(text, toks) {
+      var flat = "", map = [];
+      for (var i = 0; i < text.length; i++) { var c = plain(text[i]); for (var k = 0; k < c.length; k++) { flat += c[k]; map.push(i); } }
+      var hit = new Array(text.length + 1).join("0").split("");
+      toks.forEach(function (w) {
+        var from = 0, j;
+        while ((j = flat.indexOf(w, from)) >= 0) { for (var k = j; k < j + w.length; k++) hit[map[k]] = "1"; from = j + w.length; }
+      });
+      var out = "", on = false;
+      for (var i2 = 0; i2 < text.length; i2++) {
+        var h = hit[i2] === "1";
+        if (h && !on) { out += "<mark>"; on = true; } else if (!h && on) { out += "</mark>"; on = false; }
+        out += esc2(text[i2]);
+      }
+      return out + (on ? "</mark>" : "");
+    }
+    function thumbHtml(t) {
+      if (t.img) return '<span class="ss-thumb' + (t.cover ? " ss-thumb-cover" : "") + '"><img src="' + esc(t.img) + '" alt="" loading="lazy"></span>';
+      return '<span class="ss-thumb ss-thumb-ico">' + icon(t.ic) + "</span>";
+    }
+    var active = -1;
+    function ssRender() {
+      var q = ssInput.value.trim(), q2 = alt(q);
+      active = -1;
+      if (!q) { ssList.innerHTML = ""; ssNone.hidden = true; ssWrap.classList.remove("has-q"); ssInput.setAttribute("aria-expanded", "false"); return; }
+      ssWrap.classList.add("has-q");
+      var found = DOCS.map(function (d) { return { d: d, s: Math.max(d.score(q), q2 !== plain(q) ? d.score(q2) : 0) }; })
+        .filter(function (x) { return x.s > 0; }).sort(function (x, y) { return y.s - x.s; }).slice(0, 25);
+      ssNone.hidden = found.length > 0;
+      ssInput.setAttribute("aria-expanded", found.length ? "true" : "false");
+      ssList.innerHTML = found.map(function (x, i) {
+        var d = x.d;
+        return '<li role="option" id="ss-opt-' + i + '"><a class="ss-opt" href="' + d.href + '">' + thumbHtml(d.thumb) +
+          '<span class="ss-txt"><span class="ss-kind">' + esc(d.kind) + '</span><span class="ss-name">' + mark(d.title, words(q).concat(words(q2))) + "</span>" +
+          (d.sub ? '<span class="ss-sub">' + esc(d.sub) + "</span>" : "") +
+          '<span class="ss-snip">' + snippet(d, q) + "</span></span></a></li>";
+      }).join("");
+    }
+    function setActive(i) {
+      var opts = ssList.querySelectorAll(".ss-opt");
+      if (!opts.length) return;
+      active = (i + opts.length) % opts.length;
+      opts.forEach(function (o, k) { o.classList.toggle("active", k === active); });
+      ssInput.setAttribute("aria-activedescendant", "ss-opt-" + active);
+      opts[active].scrollIntoView({ block: "nearest" });
+    }
+    ssInput.addEventListener("input", function () {
+      ssRender();
+      var p = new URLSearchParams(location.search);
+      if (ssInput.value.trim()) p.set("q", ssInput.value); else p.delete("q");
+      var qs = p.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+    });
+    ssInput.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Enter") {
+        var opts = ssList.querySelectorAll(".ss-opt");
+        if (opts.length) { e.preventDefault(); opts[active >= 0 ? active : 0].click(); }
+      }
+    });
+    ssInput.value = new URLSearchParams(location.search).get("q") || "";
+    ssRender();
+    if (!ssInput.value) ssInput.focus();
   }
 
   /* ---------- custom page (from the pages folder) ---------- */

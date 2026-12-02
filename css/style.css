@@ -977,3 +977,42 @@ main a.post-name:hover { text-decoration: underline; }
    window and does not jump up and down on short pages. Longer pages simply grow past it. */
 main { min-height: calc(100vh - var(--top-h)); min-height: calc(100dvh - var(--top-h)); }
 @media (min-width: 901px) { main { min-height: calc(100vh - var(--top-h) - var(--nav-h)); min-height: calc(100dvh - var(--top-h) - var(--nav-h)); } }
+
+/* ---------- Smart search page: one box, results from everything as a list of options ---------- */
+.ss { max-width: 780px; margin: 0 auto; padding: 22vh 24px 64px; transition: padding-top 0.25s ease; }
+.ss.has-q { padding-top: 48px; }
+@media (prefers-reduced-motion: reduce) { .ss { transition: none; } }
+.ss-title { text-align: center; font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 22px; }
+.ss.has-q .ss-title { display: none; }
+.ss-box { position: relative; }
+.ss-box-ico { position: absolute; inset-inline-start: 18px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); color: #a3999a; pointer-events: none; }
+.ss-box input { width: 100%; height: 58px; font: inherit; font-size: 1.15rem; padding: 0 20px 0 52px; border: 1px solid #5a524f; border-radius: 4px; background: var(--lid-d42); color: #fff; }
+[dir="rtl"] .ss-box input, .rtl .ss-box input { padding: 0 52px 0 20px; }
+.ss-box input:focus { outline: none; border-color: var(--robe-faded); box-shadow: 0 0 0 3px rgba(164, 103, 90, 0.25); }
+.ss-results { list-style: none; margin: 18px 0 0; padding: 0; }
+.ss-opt { display: flex; gap: 16px; align-items: flex-start; padding: 14px 14px; border-radius: 4px; text-decoration: none; color: inherit; }
+main a.ss-opt { color: inherit; }
+.ss-opt:hover, .ss-opt.active { background: rgba(255, 255, 255, 0.06); }
+.ss-opt.active { box-shadow: inset 3px 0 0 var(--robe-faded); }
+.ss-thumb { flex: none; width: 64px; height: 64px; border-radius: 4px; overflow: hidden; background: var(--lid-d42); display: grid; place-items: center; }
+.ss-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ss-thumb-cover { width: 48px; height: 66px; border-radius: 2px; margin-inline: 8px; }
+.ss-thumb-ico { color: #e2b2a5; background: rgba(164, 103, 90, 0.18); }
+.ss-thumb-ico .ico { width: 28px; height: 28px; }
+.ss-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ss-kind { font-size: 0.85rem; color: #a3999a; }
+.ss-name { font-size: 1.2rem; font-weight: 700; color: #f0c4b8; line-height: 1.3; }
+.ss-opt:hover .ss-name, .ss-opt.active .ss-name { text-decoration: underline; text-underline-offset: 0.15em; }
+.ss-sub { font-size: 0.92rem; font-style: italic; color: #c9beba; }
+.ss-snip { font-size: 0.95rem; line-height: 1.55; color: #d4cac6; margin-top: 3px; }
+.ss mark { background: none; color: #fff; font-weight: 700; }
+.ss-none { text-align: center; color: #b9afab; margin-top: 28px; }
+@media (max-width: 600px) {
+  .ss { padding: 14vh 16px 48px; }
+  .ss.has-q { padding-top: 24px; }
+  .ss-opt { gap: 12px; padding: 12px 8px; }
+  .ss-thumb { width: 48px; height: 48px; }
+  .ss-thumb-cover { width: 38px; height: 52px; margin-inline: 5px; }
+  .ss-name { font-size: 1.08rem; }
+}
+.ss-box input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.8); cursor: pointer; }

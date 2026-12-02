@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | Pathan Tayar Dhamma E-Library</title>
+<meta name="description" content="Search everything in the Pathan Tayar Dhamma E-Library.">
+<link rel="stylesheet" href="css/style.css?v=49">
+<script src="js/i18n.js?v=27"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="site-header">
+  <div class="hdr-top">
+    <div class="box">
+      <a class="logo-block" href="index.html" aria-label="Pathan Tayar, home"><span>PATHAN</span><span>TAYAR</span></a>
+      <a class="site-title" href="index.html" data-i18n="site.title">Dhamma E-Library</a>
+      <button class="lang-link" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-current">English</span></button>
+      <form class="hdr-search" action="library.html" method="get" role="search"><label class="skip" for="q-top" data-i18n="search.label">Search the library</label><input id="q-top" name="q" type="search" data-i18n-ph="search" placeholder="Search" autocomplete="off"><button type="submit" data-i18n-aria="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form>
+      <button class="nav-toggle" data-i18n-aria="menu" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <div class="box">
+      <ul>
+        <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span data-i18n="nav.home">Home</span></a></li>
+        <li class="mega" data-menu="library">
+          <button class="drop" type="button" aria-expanded="false" aria-controls="menu-library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m15.5 5.2 3.8-1 3.2 15.4-3.8 1z"/></svg><span data-i18n="nav.library">Library</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega-panel" id="menu-library"></div>
+        </li>
+        <li class="mega" data-menu="teachings">
+          <button class="drop" type="button" aria-expanded="false" aria-controls="menu-teachings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/></svg><span data-i18n="nav.teachings">Buddha’s Teachings</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega-panel" id="menu-teachings"></div>
+        </li>
+        <li><a class="nav-qa" href="library.html?t=question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6v.1"/></svg><span data-i18n="nav.qa">Q&amp;A</span></a></li>
+        <li class="mega" data-menu="charity">
+          <button class="drop" type="button" aria-expanded="false" aria-controls="menu-charity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5h3.5l3.2 1.2h3.6a1.5 1.5 0 0 1 0 3H9.8"/><path d="M13.6 18.7 19 16.4a1.6 1.6 0 0 1 1.6 2.7L14 22H6.5L3 20.5"/><path d="M14.5 4.3c.9-1 2.6-.9 3.2.4.5 1-.1 2.2-1 3L14 10l-2.7-2.3c-.9-.8-1.5-2-1-3 .6-1.3 2.3-1.4 3.2-.4l.5.5z"/></svg><span data-i18n="nav.charity">Charity</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega-panel" id="menu-charity"></div>
+        </li>
+        <li class="nav-search"><form class="hdr-search" action="library.html" method="get" role="search"><label class="skip" for="q-nav" data-i18n="search.label">Search the library</label><input id="q-nav" name="q" type="search" data-i18n-ph="search" placeholder="Search" autocomplete="off"><button type="submit" data-i18n-aria="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="main" class="ss-main">
+
+<section class="ss" id="smart-search">
+  <h1 class="ss-title" data-i18n="ss.title">Search</h1>
+  <div class="ss-box" role="search">
+    <svg class="ss-box-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <label class="skip" for="ss-input" data-i18n="ss.title">Search</label>
+    <input id="ss-input" type="search" data-i18n-ph="ss.placeholder" placeholder="Search everything…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ss-results" aria-autocomplete="list">
+  </div>
+  <ul class="ss-results" id="ss-results" role="listbox"></ul>
+  <p class="ss-none" id="ss-none" hidden data-i18n="ss.none">Nothing found. Try other words.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="box ft-main">
+    <div class="ft-brand">
+      <a class="logo" href="index.html"><span class="logo-mark"><span>PATHAN</span><span>TAYAR</span></span><span class="logo-tag" data-i18n="site.title">Dhamma E-Library</span></a>
+      <p data-i18n="foot.text">A library of Theravāda Dhamma, written from the Pāli Tipiṭaka and its commentaries.</p>
+    </div>
+    <nav class="ft-cols" aria-label="Footer">
+      <div class="ft-col">
+        <h3 data-i18n="foot.library">The Library</h3>
+        <ul id="footer-library">
+        </ul>
+      </div>
+      <div class="ft-col" id="footer-types-anchor" hidden></div>
+      <div class="ft-col" id="footer-menus-anchor" hidden></div>
+    </nav>
+  </div>
+  <div class="ft-bar">
+    <div class="box ft-bar-inner">
+      <span>&copy; <span id="year">2026</span> Pathan Tayar. <span data-i18n="foot.rights">All rights reserved.</span></span>
+      <a href="#main" class="ft-top" data-i18n="foot.top">Back to top</a>
+    </div>
+  </div>
+</footer>
+<script src="js/content.js?v=27"></script>
+<script src="js/articles.js?v=26"></script>
+<script src="js/main.js?v=46"></script>
+</body>
+</html>

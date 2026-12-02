@@ -121,6 +121,11 @@ var EN = {
   "qa.title": "Questions & Answers",
   "qa.intro": "Answers to the questions people most often ask about the Buddha’s teaching. Choose a question to read the full answer.",
   "qa.more": "More questions",
+  "ss.title": "Search",
+  "ss.placeholder": "Search everything…",
+  "ss.none": "Nothing found. Try other words.",
+  "ss.page": "Page",
+  "ss.author": "Author",
   "qa.section": "Section",
   "qa.answeredby": "Answered by",
   "qa.date": "Date",
@@ -158,7 +163,7 @@ var I18N = (function () {
   remember();
   if (size !== "m") document.documentElement.classList.add("ts-" + size);
 
-  var ROUTES = { index: 1, library: 1, article: 1, page: 1, author: 1 };
+  var ROUTES = { index: 1, library: 1, search: 1, article: 1, page: 1, author: 1 };
   function cleanUrl(href) {
     var hash = "", i = href.indexOf("#");
     if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
@@ -168,7 +173,7 @@ var I18N = (function () {
     q.delete("id"); q.delete("lang"); q.delete("ts");
     if (size !== "m") q.set("ts", size);
     var path = (code === "en" ? "" : "/" + code) + "/";
-    if (m[1] === "library") path += "library/";
+    if (m[1] === "library" || m[1] === "search") path += m[1] + "/";
     else if (m[1] !== "index") { if (!id) return null; path += m[1] + "/" + encodeURIComponent(id) + "/"; }
     var qs = q.toString();
     return path + (qs ? "?" + qs : "") + hash;
@@ -237,7 +242,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=27"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=28"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

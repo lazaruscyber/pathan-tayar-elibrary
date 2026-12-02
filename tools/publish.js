@@ -73,7 +73,7 @@ const abs = (u) => (!u ? "" : /^https?:/i.test(u) ? u : SITE + "/" + u.replace(/
 /* ---------- addresses ---------- */
 function urlFor(code, route, id, query) {
   let p = (code === "en" ? "" : "/" + code) + "/";
-  if (route === "library") p += "library/";
+  if (route === "library" || route === "search") p += route + "/";
   else if (route !== "home") p += route + "/" + encodeURIComponent(id) + "/";
   return p + (query ? "?" + query : "");
 }
@@ -83,8 +83,8 @@ function cleanLinks(html, code) {
     const q = new URLSearchParams((qs || "").replace(/&amp;/g, "&"));
     const id = q.get("id"); q.delete("id"); q.delete("lang");
     const route = name === "index" ? "home" : name;
-    if (!["home", "library", "article", "page", "author"].includes(route)) return m;
-    if (route !== "home" && route !== "library" && !id) return m;
+    if (!["home", "library", "search", "article", "page", "author"].includes(route)) return m;
+    if (route !== "home" && route !== "library" && route !== "search" && !id) return m;
     const rest = q.toString();
     return attr + '="' + esc(urlFor(code, route, id, rest)) + (hash || "") + '"';
   });
@@ -92,7 +92,7 @@ function cleanLinks(html, code) {
 
 /* ---------- page assembly ---------- */
 const TEMPLATES = {};
-["index", "library", "article", "page", "author"].forEach((n) => { TEMPLATES[n] = read(n + ".html"); });
+["index", "library", "search", "article", "page", "author"].forEach((n) => { TEMPLATES[n] = read(n + ".html"); });
 
 function translateStatic(html, code) {
   if (code === "en") return html;
@@ -169,7 +169,7 @@ function crumbs(code, items) {
 /* ---------- copy static files ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ["library.html", "article.html", "page.html", "author.html"]) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+for (const f of ["library.html", "search.html", "article.html", "page.html", "author.html"]) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 for (const d of ["css", "js", "fonts", "img"]) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
 
 const sitemap = []; // { route, id }
@@ -196,6 +196,13 @@ for (const code of CODES) {
       body, bodyTarget: /<div class="feature-grid" id="home-featured"><\/div>/
     }));
   }
+
+  /* search page (the smart search: one box, results from everything) */
+  write((code === "en" ? "" : code + "/") + "search/index.html", build({
+    tpl: "search", code, route: "search", title: t(code, "ss.title") + " | " + siteName(code),
+    description: t(code, "meta.description"),
+    jsonld: { "@context": "https://schema.org", "@type": "SearchResultsPage", name: t(code, "ss.title"), url: SITE + urlFor(code, "search"), inLanguage: HTMLLANG[code] || code, isPartOf: { "@id": SITE + "/#site" } }
+  }));
 
   /* library */
   {
@@ -277,7 +284,7 @@ write("404.html", build({
 }).replace(' data-route="page"', ' data-route="notfound"'));
 
 /* ---------- sitemap, robots, llms ---------- */
-const entries = [["home"], ["library"]].concat(ARTICLES.map((a) => ["article", a.id]), Object.keys(PAGES.en || {}).map((id) => ["page", id]), Object.keys((AUTHORS && AUTHORS.en) || {}).map((id) => ["author", id]));
+const entries = [["home"], ["library"], ["search"]].concat(ARTICLES.map((a) => ["article", a.id]), Object.keys(PAGES.en || {}).map((id) => ["page", id]), Object.keys((AUTHORS && AUTHORS.en) || {}).map((id) => ["author", id]));
 const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
 for (const [route, id] of entries) for (const code of CODES) {
   xml.push("<url><loc>" + SITE + urlFor(code, route, id) + "</loc>" +

@@ -10,7 +10,3 @@ excerpt: A Pāli protection gāthā in which the Supreme Buddha and the Supreme 
 The Sirasmin Gatha is a Pāli protection gāthā. In reciting it, one binds the Supreme Buddha and the Supreme Arahants to one's own body, placing them on each part of the body as a protection.
 
 It is recited daily as a protection against all dangers.
-
-## Listening
-
-Press play above to listen, or download the recording to keep and listen to it offline.
