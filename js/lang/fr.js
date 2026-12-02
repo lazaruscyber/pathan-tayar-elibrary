@@ -98,6 +98,7 @@ LANG_DATA.fr = {
     "ss.none": "Aucun résultat. Essayez d’autres mots.",
     "ss.page": "Page",
     "ss.author": "Auteur",
+    "give.ways": "Comment donner",
     "ss.menu": "Recherche intelligente",
     "ss.menu.text": "Rechercher dans tout à la fois",
     "qa.section": "Section",

@@ -302,6 +302,9 @@ function getPage(id) {
     subtitle: (tr && tr.meta.subtitle) || base.meta.subtitle || "",
     image: base.meta.image || "",
     icon: base.meta.icon || "",
+    // "layout: give" draws the page as the Gift of Dhamma page (photo beside the title, ways to give as tabs).
+    layout: base.meta.layout || "",
+    imageCredit: base.meta.imagecredit || "", imageSource: base.meta.imagesource || "",
     md: (tr && tr.md) || base.md
   };
 }
@@ -315,8 +318,6 @@ const MENUS = {
     { label: "menu.more", href: "library.html?t=article", icon: "more" }
   ],
   charity: [
-    { page: "gift-of-dhamma" },
-    { page: "support-monasteries" },
-    { page: "support-the-team" }
+    { page: "gift-of-dhamma" }
   ]
 };

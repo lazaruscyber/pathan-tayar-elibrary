@@ -98,6 +98,7 @@ LANG_DATA.pt = {
     "ss.none": "Nada encontrado. Tente outras palavras.",
     "ss.page": "Página",
     "ss.author": "Autor",
+    "give.ways": "Formas de dar",
     "ss.menu": "Pesquisa inteligente",
     "ss.menu.text": "Pesquisar em tudo de uma vez",
     "qa.section": "Secção",

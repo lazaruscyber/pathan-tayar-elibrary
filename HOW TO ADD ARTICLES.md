@@ -151,7 +151,9 @@ image: optional photo address
 Text of the page.
 ```
 
-The address of a page is `page.html?id=<file name>`, for example `page.html?id=support-monasteries`.
+The address of a page is `page.html?id=<file name>`, for example `page.html?id=gift-of-dhamma`.
+
+The Gift of Dhamma page has `layout: give` at the top. Its markdown keeps the usual blocks, and the page arranges them: the first line (the Dhammapada verse, with its reference in brackets) is shown as a quote beside the `image:` photo (with `imagecredit:` and `imagesource:` under it), each ```form becomes one of the "Ways to give" tabs, and the ```cards block is shown beside them under its heading.
 After adding or editing a page, double-click **Update library.command** as usual.
 
 A page can also have `icon:` (shown in the Charity menu and on the photo at the top). See the icon names below.

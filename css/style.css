@@ -1016,3 +1016,45 @@ main a.ss-opt { color: inherit; }
   .ss-name { font-size: 1.08rem; }
 }
 .ss-box input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.8); cursor: pointer; }
+
+/* ---------- Gift of Dhamma page ("layout: give") ---------- */
+.page.give { max-width: 1180px; padding-top: 48px; }
+.give-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.give-ico { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 18px; border-radius: 50%; background: var(--robe); color: #fff; }
+.give-ico .ico { width: 27px; height: 27px; }
+.give-intro h1 { font-size: clamp(2.2rem, 4.6vw, 3.2rem) !important; line-height: 1.12; margin: 0 0 26px !important; }
+.give-quote { margin: 0; padding: 0; border: 0; }
+.page .give-quote p { font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.45; color: #f3ebe8; margin: 0 0 12px; }
+.rtl .page .give-quote p { font-family: inherit; }
+.give-quote cite { font-style: normal; font-size: 0.95rem; color: #b9afab; }
+.give-quote cite::before { content: "— "; }
+.give-photo { margin: 0; }
+.give-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #f4f1ec; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.give-photo figcaption { margin-top: 10px; font-size: 0.82rem; color: #a3999a; }
+main .give-photo figcaption a { color: #a3999a; text-decoration: none; }
+main .give-photo figcaption a:hover { color: #fff; text-decoration: underline; }
+
+.give-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; padding-top: 44px; }
+.give-ways h2, .give-uses h2 { font-size: 1.5rem !important; margin: 0 0 18px !important; }
+.give-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.give-tabs button { display: inline-flex; align-items: center; gap: 9px; font: inherit; font-size: 0.98rem; padding: 10px 16px; border: 1px solid #5a524f; border-radius: 2px; background: var(--lid-d42); color: #ece4e1; cursor: pointer; }
+.give-tabs button .ico { width: 19px; height: 19px; flex: none; }
+.give-tabs button:hover { border-color: var(--robe-faded); color: #fff; }
+.give-tabs button[aria-selected="true"] { background: var(--robe); border-color: var(--robe); color: #fff; }
+.give-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.give-panel > p { font-size: 1.05rem !important; color: #ddd3cf; margin: 0 0 12px !important; }
+.give-panel .md-form { margin: 0 0 16px; }
+.give-panel .md-form-text { margin-top: 0 !important; }
+.give-uses { padding: 24px 24px 8px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.give-uses > p { font-size: 1rem !important; color: #c9beba; margin: 0 0 6px !important; }
+.give-uses .md-card-ico { box-shadow: 0 0 0 6px var(--lid-d20); }
+
+@media (max-width: 900px) {
+  .give-top { grid-template-columns: 1fr; gap: 32px; }
+  .give-photo { order: -1; }
+  .give-main { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 600px) {
+  .page.give { padding-top: 24px; }
+  .give-tabs button { flex: 1 1 100%; }
+}

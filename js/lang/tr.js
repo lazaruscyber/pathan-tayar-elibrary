@@ -98,6 +98,7 @@ LANG_DATA.tr = {
     "ss.none": "Hiçbir şey bulunamadı. Başka kelimeler deneyin.",
     "ss.page": "Sayfa",
     "ss.author": "Yazar",
+    "give.ways": "Bağış yolları",
     "ss.menu": "Akıllı Arama",
     "ss.menu.text": "Her şeyde aynı anda ara",
     "qa.section": "Bölüm",

@@ -99,6 +99,7 @@ LANG_DATA.hi = {
     "ss.none": "Kuchh nahin mila. Doosre shabd aazmaaiye.",
     "ss.page": "Prishth",
     "ss.author": "Lekhak",
+    "give.ways": "Daan ke tareeke",
     "ss.menu": "Smart Search",
     "ss.menu.text": "Sab kuchh ek saath khojiye",
     "qa.section": "Vibhaag",

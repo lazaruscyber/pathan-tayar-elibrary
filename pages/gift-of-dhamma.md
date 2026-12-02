@@ -1,7 +1,10 @@
 ---
 title: Give the Gift of Dhamma
 icon: gift
-image: https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1800&q=72&auto=format&fit=crop
+layout: give
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Burmese-Pali_Manuscript_Wellcome_L0067944.jpg/1280px-Burmese-Pali_Manuscript_Wellcome_L0067944.jpg
+imagecredit: Burmese-Pāli manuscript. Photo: Wellcome Collection, CC BY 4.0
+imagesource: https://commons.wikimedia.org/wiki/File:Burmese-Pali_Manuscript_Wellcome_L0067944.jpg
 ---
 The gift of the Dhamma excels all gifts (Dhammapada 354).
 
@@ -61,4 +64,4 @@ Recipient's email * | email
 Message to the recipient | long
 ```
 
-What you give for a gift to someone you know also goes into the Dhamma fund above.
+What you give for a gift to someone you know also goes into the Dhamma fund.

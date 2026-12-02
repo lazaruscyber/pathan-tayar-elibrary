@@ -282,6 +282,8 @@
     });
   }
   if (I18N.route() === "article") { var hereArt = byId(I18N.pageId()); markQa(!!hereArt && hereArt.type === "question"); }
+  // "Charity" in the top bar is a plain link to the Gift of Dhamma page.
+  if (herePage === "gift-of-dhamma") document.querySelectorAll(".main-nav a.nav-charity").forEach(function (a) { a.setAttribute("aria-current", "page"); });
 
   /* ---------- navigation behaviour ---------- */
   var toggle = document.querySelector(".nav-toggle");
@@ -729,6 +731,7 @@
       cpage.innerHTML = "<h1>" + esc(T("art.notfound")) + "</h1><p>" + esc(T("art.notfound.text")) + "</p>";
     } else {
       document.title = pg.title + " | Pathan Tayar";
+      if (pg.layout === "give") { givePage(pg); return; }
       cpage.classList.add("cpage");
       cpage.innerHTML = (pg.image ?
           '<header class="cpage-hero"><img src="' + esc(pg.image) + '" alt=""><div class="cpage-hero-text">' +
@@ -737,6 +740,70 @@
           "<h1>" + esc(pg.title) + "</h1>" + (pg.subtitle ? '<p class="page-sub">' + esc(pg.subtitle) + "</p>" : "")) +
         '<div class="page-body">' + MD.html(pg.md) + "</div>";
     }
+  }
+
+  /* ---------- the Gift of Dhamma page ("layout: give") ----------
+     The markdown keeps its usual blocks; they are arranged here: the title and the opening quote
+     beside a photo, then the ways to give as tabs (one per form, so only one form shows at a time),
+     and beside them where the gifts go (the ```cards block). */
+  function givePage(pg) {
+    var md = pg.md.replace(/\r\n?/g, "\n");
+    var parts = md.split(/^## +/m), intro = parts.shift().trim(), uses = null, ways = [];
+    parts.forEach(function (sec) {
+      var nl = sec.indexOf("\n"), head = sec.slice(0, nl).trim(), body = sec.slice(nl + 1);
+      // Pieces of the section: plain text, ```cards and ```form blocks, in order.
+      var bits = [], re = /^```(cards|form)[^\n]*\n[\s\S]*?\n```[ \t]*$/gm, m, last = 0;
+      while ((m = re.exec(body))) { bits.push({ kind: "text", md: body.slice(last, m.index) }); bits.push({ kind: m[1], md: m[0] }); last = re.lastIndex; }
+      bits.push({ kind: "text", md: body.slice(last) });
+      var hasCards = bits.some(function (b) { return b.kind === "cards"; });
+      bits.forEach(function (b, i) {
+        if (b.kind === "cards") uses = { head: head, text: (bits[i - 1] || {}).md || "", cards: b.md };
+        if (b.kind !== "form") return;
+        var meta = {};
+        b.md.split("\n").forEach(function (l) { var k = l.indexOf(":"); if (k > 0) meta[l.slice(0, k).trim()] = l.slice(k + 1).trim(); });
+        var before = !hasCards && bits[i - 1] && bits[i - 1].kind === "text" ? bits[i - 1].md : "";
+        var after = bits[i + 1] && bits[i + 1].kind === "text" && !bits[i + 2] ? bits[i + 1].md : "";
+        var sub = (meta.subject || "").toLowerCase();
+        ways.push({ label: meta.title || head, md: [before, b.md.replace(/^title:.*\n/m, ""), after].join("\n\n"),
+          ic: /book/.test(sub) && !/ebook/.test(sub) ? "book" : /ebook/.test(sub) ? "mail" : "heart" });
+      });
+    });
+    // The opening line is the Dhammapada verse; its reference in brackets becomes the citation.
+    var cite = "", quote = MD.plain(intro), cm = /\s*\(([^)]+)\)\s*([.\u06d4])?\s*$/.exec(quote);
+    if (cm) { cite = cm[1]; quote = quote.slice(0, cm.index) + (cm[2] || "."); }
+    cpage.classList.add("give");
+    cpage.innerHTML = '<header class="give-top"><div class="give-intro">' +
+        '<span class="give-ico">' + icon(pg.icon || "gift") + "</span><h1>" + esc(pg.title) + "</h1>" +
+        (quote ? '<blockquote class="give-quote"><p>' + esc(quote) + "</p>" + (cite ? "<cite>" + esc(cite) + "</cite>" : "") + "</blockquote>" : "") +
+        "</div>" + (pg.image ? '<figure class="give-photo"><img src="' + esc(pg.image) + '" alt="">' +
+          (pg.imageCredit ? "<figcaption>" + (/^https:\/\//.test(pg.imageSource) ? '<a href="' + esc(pg.imageSource) + '" target="_blank" rel="noopener">' + esc(pg.imageCredit) + "</a>" : esc(pg.imageCredit)) + "</figcaption>" : "") +
+          "</figure>" : "") + "</header>" +
+      '<div class="give-main"><section class="give-ways"><h2>' + esc(T("give.ways")) + '</h2><div class="give-tabs" role="tablist">' +
+        ways.map(function (w, i) {
+          return '<button type="button" role="tab" id="give-tab-' + i + '" aria-controls="give-panel-' + i + '" aria-selected="' + (i ? "false" : "true") + '"' + (i ? ' tabindex="-1"' : "") + ">" +
+            icon(w.ic) + "<span>" + esc(w.label) + "</span></button>";
+        }).join("") + "</div>" +
+        ways.map(function (w, i) {
+          return '<div class="give-panel" role="tabpanel" id="give-panel-' + i + '" aria-labelledby="give-tab-' + i + '"' + (i ? " hidden" : "") + ">" + MD.html(w.md) + "</div>";
+        }).join("") + "</section>" +
+      (uses ? '<aside class="give-uses"><h2>' + esc(uses.head) + "</h2>" + MD.html(uses.text) + MD.html(uses.cards) + "</aside>" : "") + "</div>";
+    var tabs = cpage.querySelectorAll('[role="tab"]');
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        if (on) t.removeAttribute("tabindex"); else t.setAttribute("tabindex", "-1");
+        cpage.querySelector("#give-panel-" + k).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(i); });
+      t.addEventListener("keydown", function (e) {
+        var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); if (I18N.lang.dir && (e.key === "ArrowRight" || e.key === "ArrowLeft")) d = -d; pick((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
   }
 
   /* ---------- forms written in markdown: sent by email ---------- */
