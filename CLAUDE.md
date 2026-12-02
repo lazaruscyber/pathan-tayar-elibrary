@@ -43,7 +43,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Search page.** Section filters became checkboxes (no duplicate "All"); the header photo and icon change with the chosen category.
 - **Books.** Added the Dhammapada, Treasury of Truth (`books/dhammapada.pdf`).
 - **Home page.** The hero label is now "Spotlight article" (`spotlight: true`). The Featured section shows blog articles marked `featured: 1`, `2`, `3`.
-- **Blog articles.** Removed all old blog articles. There are now three, all fully translated: The Purpose of Life (`purpose-of-life`, also the Spotlight), Good Friends (`good-friendship`) and Depression (`depression`). They have charity-style photo headers with photo credits; `imageposition:` chooses which part of a photo stays visible when cropped.
+- **Blog articles.** Removed all old blog articles. There are now three, all fully translated: The Purpose of Life (`purpose-of-life`), Good Friends (`good-friendship`) and Depression (`depression`). They have charity-style photo headers with photo credits; `imageposition:` chooses which part of a photo stays visible when cropped.
 - **Authors.** Added the `authors/` folder, a byline with an author icon on blog articles, and `author.html` profile pages that list the author's articles.
 
 ## Session of 2026-11-30
@@ -60,6 +60,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **No "Everything" filter.** Each type has its own layout, so the search page always shows one type. Without `?t=` (e.g. a search from the top bar) it opens the type of the best match, otherwise Articles. The "Browse" dropdown item and the footer "Browse everything" link were removed.
 - **Questions are not part of the library.** No Questions button on the search page and not in the footer's Library list; their footer column is headed Q&A. A search from the top bar can still open them when they are the best match. Blog articles and books have no section filters (only Media has Video and Audio).
 - **Smart search (experiment).** `search.html`, at `/search/` (and `/es/search/` etc.): one search box, no filters; it searches everything (library items, questions, charity pages, authors) and lists the results under the box as options that open the item's own page (mouse, or arrow keys and Enter). Results show a picture (photo, cover or icon), the kind, the title, and a passage with the words found marked. It understands common other spellings (karma, dharma, nirvana, sutra, monk, nun, meditation, reincarnation) and simple word endings (giving, precepts). `search` is a route in `i18n.js` and `publish.js`. It is the first item of the Library dropdown, and the search box in the top bar (both forms, `hdr-search`) sends its words there.
+- **New blog article: The World Is Burning** (`the-world-is-burning`), all 7 translations, now the Spotlight article. Header photo: a forest fire at night (National Park Service, public domain).
 - **Page height.** `fitMain()` in `main.js` gives `<main>` a minimum height of one window below the header (measured in script because of the 80% zoom on computer screens), so the footer always starts below the window on short pages.
 
 ## Open points
