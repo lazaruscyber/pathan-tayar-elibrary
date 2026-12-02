@@ -57,8 +57,8 @@ LANG_DATA.pt = {
     "lib.placeholder": "Pesquisar na biblioteca…",
     "lib.everything": "Tudo",
     "lib.all": "Todos",
-    "lib.one": "1 artigo",
-    "lib.many": "{n} artigos",
+    "lib.one": "1 resultado",
+    "lib.many": "{n} resultados",
     "lib.empty": "Nenhum artigo corresponde à sua pesquisa.",
 
     "art.notfound": "Artigo não encontrado",

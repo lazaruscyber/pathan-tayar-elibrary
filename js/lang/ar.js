@@ -57,8 +57,8 @@ LANG_DATA.ar = {
     "lib.placeholder": "ابحث في المكتبة…",
     "lib.everything": "الكل",
     "lib.all": "الجميع",
-    "lib.one": "مقالة واحدة",
-    "lib.many": "{n} مقالة",
+    "lib.one": "نتيجة واحدة",
+    "lib.many": "{n} نتيجة",
     "lib.empty": "لا توجد مقالات تطابق بحثك.",
 
     "art.notfound": "المقالة غير موجودة",

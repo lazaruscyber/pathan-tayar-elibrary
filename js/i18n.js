@@ -79,8 +79,8 @@ var EN = {
   "lib.placeholder": "Search the library…",
   "lib.everything": "Everything",
   "lib.all": "All",
-  "lib.one": "1 article",
-  "lib.many": "{n} articles",
+  "lib.one": "1 result",
+  "lib.many": "{n} results",
   "lib.empty": "No articles match your search.",
 
   "art.notfound": "Article not found",
@@ -220,7 +220,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=24"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=25"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

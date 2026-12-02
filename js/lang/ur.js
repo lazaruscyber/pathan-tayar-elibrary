@@ -57,8 +57,8 @@ LANG_DATA.ur = {
     "lib.placeholder": "کتب خانے میں تلاش کریں…",
     "lib.everything": "سب کچھ",
     "lib.all": "تمام",
-    "lib.one": "1 مضمون",
-    "lib.many": "{n} مضامین",
+    "lib.one": "1 نتیجہ",
+    "lib.many": "{n} نتائج",
     "lib.empty": "آپ کی تلاش سے کوئی مضمون نہیں ملا۔",
 
     "art.notfound": "مضمون نہیں ملا",

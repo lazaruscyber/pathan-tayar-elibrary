@@ -57,8 +57,8 @@ LANG_DATA.fr = {
     "lib.placeholder": "Rechercher dans la bibliothèque…",
     "lib.everything": "Tout",
     "lib.all": "Tous",
-    "lib.one": "1 article",
-    "lib.many": "{n} articles",
+    "lib.one": "1 résultat",
+    "lib.many": "{n} résultats",
     "lib.empty": "Aucun article ne correspond à votre recherche.",
 
     "art.notfound": "Article introuvable",

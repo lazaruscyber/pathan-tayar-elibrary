@@ -58,8 +58,8 @@ LANG_DATA.hi = {
     "lib.placeholder": "Pustakalay mein khojen…",
     "lib.everything": "Sab",
     "lib.all": "Sabhi",
-    "lib.one": "1 lekh",
-    "lib.many": "{n} lekh",
+    "lib.one": "1 parinaam",
+    "lib.many": "{n} parinaam",
     "lib.empty": "Aapki khoj se koi lekh mel nahin khaata.",
 
     "art.notfound": "Lekh nahin mila",

@@ -57,8 +57,8 @@ LANG_DATA.es = {
     "lib.placeholder": "Buscar en la biblioteca…",
     "lib.everything": "Todo",
     "lib.all": "Todos",
-    "lib.one": "1 artículo",
-    "lib.many": "{n} artículos",
+    "lib.one": "1 resultado",
+    "lib.many": "{n} resultados",
     "lib.empty": "Ningún artículo coincide con su búsqueda.",
 
     "art.notfound": "Artículo no encontrado",

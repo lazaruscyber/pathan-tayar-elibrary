@@ -38,8 +38,55 @@
   }
   function searchText(a) {
     var tr = I18N.art(a);
-    var parts = [a.title, a.english, tr.title, tr.english].concat(a.body, tr.body);
+    var parts = [a.title, a.english, tr.title, tr.english, a.excerpt, tr.excerpt].concat(a.body, tr.body);
     return plain(parts.join(" "));
+  }
+
+  // Search score: 0 means no match. Every word typed must be found somewhere; words found in the
+  // title (or its start) count far more than words found only in the text, so the item you are
+  // looking for comes first even after a few letters. Small typos in title words are forgiven.
+  function words(s) { return plain(s).split(/[^a-z0-9\u0080-\uffff]+/).filter(Boolean); }
+  function oneTypo(a, b) {
+    if (Math.abs(a.length - b.length) > 1 || a.length < 4) return false;
+    var i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++e > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  }
+  function searchScore(a, q) {
+    var tr = I18N.art(a);
+    var titles = [tr.title, a.title], subs = [tr.english, a.english];
+    var full = plain(q.trim()), score = 0;
+    titles.forEach(function (t) {
+      var p = plain(t || "");
+      if (!p) return;
+      if (p === full) score = Math.max(score, 1000);
+      else if (p.indexOf(full) === 0) score = Math.max(score, 800);
+      else if (p.indexOf(full) > 0) score = Math.max(score, 500);
+    });
+    var text = searchText(a), titleWords = words(titles.join(" ")), subWords = words(subs.join(" "));
+    var tokens = words(q);
+    for (var k = 0; k < tokens.length; k++) {
+      var w = tokens[k], best = 0;
+      titleWords.forEach(function (t) {
+        if (t === w) best = Math.max(best, 120);
+        else if (t.indexOf(w) === 0) best = Math.max(best, 90);
+        else if (t.indexOf(w) > 0) best = Math.max(best, 40);
+        else if (oneTypo(w, t.slice(0, w.length + 1)) || oneTypo(w, t)) best = Math.max(best, 30);
+      });
+      subWords.forEach(function (t) {
+        if (t.indexOf(w) === 0) best = Math.max(best, 60);
+        else if (t.indexOf(w) > 0) best = Math.max(best, 25);
+      });
+      if (!best && text.indexOf(w) !== -1) best = 5;
+      // One or two letters only match the start of a word in the title or subtitle.
+      if (!best || (w.length < 3 && best < 60)) return 0;
+      score += best;
+    }
+    return score;
   }
 
   /* ---------- language: fixed text on the page ---------- */
@@ -367,23 +414,26 @@
 
     function render() {
       drawHero();
-      var q = plain(state.q.trim());
+      var q = state.q.trim(), scores = {};
       var items = ARTICLES.filter(function (a) {
         if (state.t !== "all" && a.type !== state.t) return false;
         if (!ticked(a.group)) return false;
-        return !q || searchText(a).indexOf(q) !== -1;
+        if (!q) return true;
+        return (scores[a.id] = searchScore(a, q)) > 0;
       });
       // Blog articles: newest first, shown as photo cards without the A to Z bar.
       var blog = state.t === "article", shelf = state.t === "book";
-      items.sort(blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : byTitle);
+      // While searching, the best matches come first and the A to Z grouping is not used.
+      items.sort(q ? function (x, y) { return scores[y.id] - scores[x.id] || byTitle(x, y); } :
+        blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : byTitle);
 
       countEl.textContent = items.length === 1 ? T("lib.one") : T("lib.many", { n: items.length });
       drawFilters();
 
       var groups = {};
       items.forEach(function (a) { (groups[firstLetter(a)] = groups[firstLetter(a)] || []).push(a); });
-      lettersEl.hidden = blog || shelf;
-      lettersEl.innerHTML = blog || shelf ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
+      lettersEl.hidden = blog || shelf || !!q;
+      lettersEl.innerHTML = blog || shelf || q ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
         return groups[L] ? '<a href="#letter-' + L + '">' + L + "</a>" : "<span>" + L + "</span>";
       }).join("");
 
@@ -408,6 +458,10 @@
           return '<a class="shelf-book" href="' + url(a) + '">' + cover + '<span class="shelf-title">' + esc(tr.title) + "</span>" +
             (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") + "</a>";
         }).join("") + "</div>";
+        return;
+      }
+      if (q) {
+        list.innerHTML = '<div class="grid-3 search-results">' + items.map(function (a) { return card(a, 220, true); }).join("") + "</div>";
         return;
       }
       list.innerHTML = Object.keys(groups).sort().map(function (L) {

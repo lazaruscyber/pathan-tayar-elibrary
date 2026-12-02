@@ -57,8 +57,8 @@ LANG_DATA.tr = {
     "lib.placeholder": "Kütüphanede ara…",
     "lib.everything": "Tümü",
     "lib.all": "Hepsi",
-    "lib.one": "1 makale",
-    "lib.many": "{n} makale",
+    "lib.one": "1 sonuç",
+    "lib.many": "{n} sonuç",
     "lib.empty": "Aramanızla eşleşen makale yok.",
 
     "art.notfound": "Makale bulunamadı",
