@@ -5,9 +5,10 @@ date: 2026-11-30 02:00
 author: pathan-tayar-editors
 title: The Theravāda Creed
 english: Going for refuge to the Triple Gem
-image: https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/2016_Rangun%2C_Pagoda_Szwedagon_%28004%29.jpg/1920px-2016_Rangun%2C_Pagoda_Szwedagon_%28004%29.jpg
-imagecredit: Photo: Marcin Konsek, CC BY-SA 4.0
-imagesource: https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(004).jpg
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tradition_of_Buddhism.jpg/1920px-Tradition_of_Buddhism.jpg
+imageposition: center 45%
+imagecredit: Photo: Mrsoethuaung, CC BY 4.0
+imagesource: https://commons.wikimedia.org/wiki/File:Tradition_of_Buddhism.jpg
 excerpt: A person becomes a disciple of the Buddha by going for refuge to the Buddha, the Dhamma and the Saṅgha. These are the words that have been recited, in Pāli, for more than two thousand years.
 ---
 Every gathering in a Theravāda monastery, whether in Myanmar, Sri Lanka or Thailand, begins in the same way. The lay people kneel, bow three times, and ask a bhikkhu for the refuges and precepts. Then, line by line after him, they recite in Pāli:
