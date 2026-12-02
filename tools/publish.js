@@ -170,7 +170,8 @@ function crumbs(code, items) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of ["library.html", "search.html", "article.html", "page.html", "author.html"]) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
-for (const d of ["css", "js", "fonts", "img"]) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
+// "research" is a separate test site at /research (not linked, not in the sitemap, marked noindex).
+for (const d of ["css", "js", "fonts", "img", "research"]) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
 
 const sitemap = []; // { route, id }
 const siteName = (code) => t(code, "site.title") + " | Pathan Tayar";

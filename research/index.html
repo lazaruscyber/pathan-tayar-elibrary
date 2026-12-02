@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathan Tayar Research</title>
+<meta name="description" content="Pathan Tayar Research: the Pāli texts, their commentaries and the study of the Dhamma.">
+<!-- A test site: kept out of search engines and not linked from the main site. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/literata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/literata-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+:root {
+  --navy: #0f3557;
+  --navy-deep: #0a2742;
+  --ink: #1d1d1f;
+  --line: #c9d9e8;
+  --link: #075ca8;
+  --wrap: 1200px;
+  --sans: "Noto Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: #fff; line-height: 1.5; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.skip { position: absolute; left: -9999px; }
+
+/* Top bar: name on the left, way back to the library on the right */
+.rs-top { border-bottom: 2px solid var(--line); }
+.rs-top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.rs-brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--navy-deep); }
+.rs-brand-a { font-weight: 800; font-size: 1.45rem; letter-spacing: 0.01em; font-variant: small-caps; text-transform: lowercase; }
+.rs-brand-a::first-letter { text-transform: uppercase; }
+.rs-brand-b { font-family: "Literata", Georgia, serif; font-size: 1.75rem; }
+.rs-top-link { font-weight: 700; text-decoration: none; }
+.rs-top-link:hover { text-decoration: underline; }
+
+/* Navigation bar */
+.rs-nav .wrap { display: flex; align-items: center; height: 62px; gap: 30px; }
+.rs-nav a { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.rs-nav a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.rs-nav .sep { width: 2px; align-self: stretch; margin: 12px 0; background: var(--line); }
+.rs-nav .end { margin-left: auto; display: flex; gap: 26px; }
+.rs-nav svg { width: 21px; height: 21px; flex: none; }
+
+/* Header band with the search box */
+.rs-hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+.rs-hero-img { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Manuscript_of_Vinaya_Pitaka.jpg/1920px-Manuscript_of_Vinaya_Pitaka.jpg") center / cover no-repeat; }
+.rs-hero-img::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy) 0%, rgba(15, 53, 87, 0.86) 28%, rgba(15, 53, 87, 0.35) 70%, rgba(15, 53, 87, 0.2) 100%); }
+.rs-hero .wrap { position: relative; padding-top: 52px; padding-bottom: 56px; }
+.rs-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 0 0 34px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.rs-hero label { display: block; font-weight: 700; font-size: 1.12rem; margin-bottom: 10px; }
+.rs-search { position: relative; max-width: 640px; }
+.rs-search input { width: 100%; height: 54px; border: 2px solid #0a0a0a; border-radius: 4px; padding: 0 62px 0 16px; font: inherit; font-size: 1.1rem; color: var(--ink); background: #fff; }
+.rs-search input:focus { outline: 3px solid #f5c04a; outline-offset: 1px; }
+.rs-search button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 46px; height: 42px; border: 0; background: none; color: var(--link); cursor: pointer; display: grid; place-items: center; }
+.rs-search button svg { width: 28px; height: 28px; }
+.rs-adv { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 1.05rem; color: #fff; text-underline-offset: 0.25em; }
+.rs-facts { display: flex; flex-wrap: wrap; gap: 18px 64px; margin: 34px 0 0; padding: 0; list-style: none; }
+.rs-facts b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.rs-facts span { font-size: 1.08rem; }
+
+/* Three photo cards */
+.rs-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 54px 0 0; }
+.rs-card { display: block; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; background: #fff; }
+.rs-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.rs-card h2 { margin: 0; padding: 18px 22px 20px; font-size: 1.45rem; line-height: 1.25; }
+.rs-card:hover h2 { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* The collections, written as text marks */
+.rs-coll { margin-top: 44px; border-top: 2px solid var(--line); padding: 24px 0 52px; }
+.rs-coll h2 { margin: 0 0 22px; font-size: 1.35rem; }
+.rs-marks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; align-items: center; list-style: none; margin: 0; padding: 0; }
+.rs-marks a { display: block; text-decoration: none; color: var(--navy-deep); line-height: 1.05; }
+.rs-marks a:hover { opacity: 0.75; }
+.m1 { font-family: "Literata", Georgia, serif; font-size: 1.55rem; }
+.m2 { font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; }
+.m3 { font-weight: 300; font-size: 1.5rem; }
+.m3 small { display: block; font-size: 1.05rem; }
+.m4 { font-family: "Literata", Georgia, serif; font-style: italic; font-size: 1.5rem; }
+.m5 { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.m6 { font-family: "Literata", Georgia, serif; font-size: 1.45rem; letter-spacing: 0.03em; }
+
+.rs-foot { background: #f1f5f9; padding: 30px 0 38px; font-size: 0.92rem; color: #3b4652; }
+.rs-foot p { margin: 0 0 6px; }
+.rs-foot a { color: var(--link); }
+
+@media (max-width: 980px) {
+  .rs-nav .wrap { gap: 22px; overflow-x: auto; }
+  .rs-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 18px; }
+  .rs-brand-a { font-size: 1.15rem; }
+  .rs-brand-b { font-size: 1.35rem; }
+  .rs-top-link { font-size: 0.92rem; }
+  .rs-nav .wrap { height: 54px; }
+  .rs-nav .end { display: none; }
+  .rs-hero-img { width: 100%; opacity: 0.45; }
+  .rs-cards { grid-template-columns: 1fr; }
+  .rs-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<header class="rs-top">
+  <div class="wrap">
+    <a class="rs-brand" href="/research/"><span class="rs-brand-a">Pathan Tayar</span><span class="rs-brand-b">Research</span></a>
+    <a class="rs-top-link" href="/">Dhamma E-Library</a>
+  </div>
+</header>
+
+<nav class="rs-nav" aria-label="Main">
+  <div class="wrap">
+    <a href="/library/?t=book">Find a text</a>
+    <a href="/library/?t=article">Read articles</a>
+    <a href="/library/?t=question">Questions &amp; answers</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>Search</a>
+    <span class="end">
+      <a href="/library/?t=book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6-.7 9 1.2 3-1.9 6-2.2 9-1.2V19c-3-1-6-.7-9 1.2-3-1.9-6-2.2-9-1.2zM12 6.7v13.5"/></svg>Books</a>
+      <a href="/library/?t=media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.2"/><rect x="17" y="14" width="4" height="6" rx="1.2"/></svg>Recordings</a>
+    </span>
+  </div>
+</nav>
+
+<main>
+<section class="rs-hero">
+  <div class="rs-hero-img" role="img" aria-label="A Burmese manuscript of the Vinaya Piṭaka"></div>
+  <div class="wrap">
+    <h1>Home for the study of the Dhamma</h1>
+    <form action="/search/" method="get" role="search">
+      <label for="rs-q">Search the Pāli texts, books, articles and questions</label>
+      <div class="rs-search">
+        <input id="rs-q" name="q" type="search" autocomplete="off">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+      </div>
+    </form>
+    <a class="rs-adv" href="/library/">Browse the library</a>
+    <ul class="rs-facts">
+      <li><b>3 Piṭakas</b><span>Vinaya, Sutta and Abhidhamma</span></li>
+      <li><b>84,000</b><span>sections of the Dhamma</span></li>
+      <li><b>6 Councils</b><span>the Sixth held in Yangon, 1954 to 1956</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="rs-cards">
+    <a class="rs-card" href="/library/?t=book">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Kuthodaw_Inscription_Shrines%2C_Kuthodaw_Pagoda%2C_Mandalay%2C_Myanmar_-_20141206-01.JPG/1280px-Kuthodaw_Inscription_Shrines%2C_Kuthodaw_Pagoda%2C_Mandalay%2C_Myanmar_-_20141206-01.JPG" alt="The inscription shrines of the Kuthodaw Pagoda, Mandalay" loading="lazy">
+      <h2>Read the Pāli texts</h2>
+    </a>
+    <a class="rs-card" href="/library/?t=article">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Burmese-Pali_Manuscript_Wellcome_L0067944.jpg/1280px-Burmese-Pali_Manuscript_Wellcome_L0067944.jpg" alt="A gilded Burmese Pāli manuscript" loading="lazy">
+      <h2>Articles on the Dhamma</h2>
+    </a>
+    <a class="rs-card" href="/library/?t=question">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Bagan-Pitakat_Taik-02-gje.jpg/1280px-Bagan-Pitakat_Taik-02-gje.jpg" alt="The Pitakat Taik, the scripture library of Bagan" loading="lazy">
+      <h2>Questions and answers</h2>
+    </a>
+  </section>
+
+  <section class="rs-coll">
+    <h2>Our collections</h2>
+    <ul class="rs-marks">
+      <li><a class="m1" href="/search/?q=vinaya">Vinaya</a></li>
+      <li><a class="m2" href="/search/?q=sutta">Suttanta</a></li>
+      <li><a class="m3" href="/search/?q=abhidhamma">Abhidhamma<small>the higher teaching</small></a></li>
+      <li><a class="m4" href="/search/?q=atthakatha">Aṭṭhakathā</a></li>
+      <li><a class="m5" href="/search/?q=tika">Ṭīkā</a></li>
+      <li><a class="m6" href="/search/?q=manual">Manuals</a></li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<footer class="rs-foot">
+  <div class="wrap">
+    <p>Pathan Tayar Research is part of the <a href="/">Pathan Tayar Dhamma E-Library</a>.</p>
+    <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Manuscript_of_Vinaya_Pitaka.jpg">Vinaya Piṭaka manuscript</a> (public domain);
+      <a href="https://commons.wikimedia.org/wiki/File:Kuthodaw_Inscription_Shrines,_Kuthodaw_Pagoda,_Mandalay,_Myanmar_-_20141206-01.JPG">Kuthodaw Pagoda</a>, Jacklee, CC BY-SA 4.0;
+      <a href="https://commons.wikimedia.org/wiki/File:Burmese-Pali_Manuscript_Wellcome_L0067944.jpg">Burmese-Pāli manuscript</a>, Wellcome Collection, CC BY 4.0;
+      <a href="https://commons.wikimedia.org/wiki/File:Bagan-Pitakat_Taik-02-gje.jpg">Pitakat Taik</a>, Gerd Eichmann, CC BY-SA 4.0.</p>
+  </div>
+</footer>
+
+</body>
+</html>
