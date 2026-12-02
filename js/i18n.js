@@ -126,6 +126,8 @@ var EN = {
   "ss.none": "Nothing found. Try other words.",
   "ss.page": "Page",
   "ss.author": "Author",
+  "ss.menu": "Smart Search",
+  "ss.menu.text": "Search everything at once",
   "qa.section": "Section",
   "qa.answeredby": "Answered by",
   "qa.date": "Date",
@@ -242,7 +244,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=28"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=29"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

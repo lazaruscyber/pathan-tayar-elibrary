@@ -243,7 +243,8 @@
   }
   var menuItems = {
     library: function () {
-      var rows = "";
+      // Smart Search first: one box that searches everything.
+      var rows = megaItem("search.html", T("ss.menu"), T("ss.menu.text"), I18N.route() === "search", "search");
       Object.keys(TYPES).filter(function (k) { return TYPES[k].menu !== false; }).forEach(function (k) {
         rows += megaItem(libUrl(k), typeName(k), T("type." + k + ".blurb"), false, TYPES[k].icon);
       });

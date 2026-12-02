@@ -98,6 +98,8 @@ LANG_DATA.es = {
     "ss.none": "No se encontró nada. Pruebe con otras palabras.",
     "ss.page": "Página",
     "ss.author": "Autor",
+    "ss.menu": "Búsqueda inteligente",
+    "ss.menu.text": "Buscar en todo a la vez",
     "qa.section": "Sección",
     "qa.answeredby": "Respondida por",
     "qa.date": "Fecha",

@@ -98,6 +98,8 @@ LANG_DATA.ur = {
     "ss.none": "کچھ نہیں ملا۔ دوسرے الفاظ آزمائیں۔",
     "ss.page": "صفحہ",
     "ss.author": "مصنف",
+    "ss.menu": "سمارٹ تلاش",
+    "ss.menu.text": "سب کچھ ایک ساتھ تلاش کریں",
     "qa.section": "حصہ",
     "qa.answeredby": "جواب دیا",
     "qa.date": "تاریخ",

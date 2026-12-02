@@ -98,6 +98,8 @@ LANG_DATA.ar = {
     "ss.none": "لم يُعثر على شيء. جرّب كلمات أخرى.",
     "ss.page": "صفحة",
     "ss.author": "الكاتب",
+    "ss.menu": "البحث الذكي",
+    "ss.menu.text": "ابحث في كل شيء دفعة واحدة",
     "qa.section": "القسم",
     "qa.answeredby": "أجاب",
     "qa.date": "التاريخ",
