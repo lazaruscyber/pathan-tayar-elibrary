@@ -240,7 +240,7 @@
   }
   var menuItems = {
     library: function () {
-      var rows = megaItem("library.html", T("menu.browse"), T("menu.browse.text"), false, "search");
+      var rows = "";
       Object.keys(TYPES).filter(function (k) { return TYPES[k].menu !== false; }).forEach(function (k) {
         rows += megaItem(libUrl(k), typeName(k), T("type." + k + ".blurb"), false, TYPES[k].icon);
       });
@@ -427,8 +427,14 @@
     // g is a list of selected groups; an empty list means every group.
     // Sections work like checkboxes. state.g lists the ticked sections; an empty list means
     // all of them are ticked, so "every section" has only one form (and no ?g= in the address).
-    var state = { q: params.get("q") || "", t: params.get("t") || "all", g: (params.get("g") || "").split(",").filter(Boolean) };
-    if (!TYPES[state.t]) state.t = "all";
+    var state = { q: params.get("q") || "", t: params.get("t") || "", g: (params.get("g") || "").split(",").filter(Boolean) };
+    // There is no "Everything" view: each type has its own layout. Without a type (for example a search
+    // from the top bar) the type of the best match is opened; with nothing to go on, Articles.
+    if (!TYPES[state.t]) {
+      var best = null, bestScore = 0;
+      if (state.q.trim()) ARTICLES.forEach(function (a) { var sc = searchScore(a, state.q); if (sc > bestScore) { bestScore = sc; best = a; } });
+      state.t = best ? best.type : "article";
+    }
     // Books are shown all together as covers, without section filters.
     function allGroups() { return state.t === "all" || state.t === "book" ? [] : Object.keys(TYPES[state.t].groups); }
     function setGroups(list) {
@@ -447,8 +453,7 @@
         (check ? TICK : "") + esc(label) + "</button>";
     }
     function drawFilters() {
-      typeRow.innerHTML = chip("type", "all", T("lib.everything"), state.t === "all") +
-        Object.keys(TYPES).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
+      typeRow.innerHTML = Object.keys(TYPES).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
       var groups = allGroups();
       // A type with a single section has nothing to choose between.
       if (groups.length < 2) { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
@@ -556,7 +561,7 @@
         return;
       }
       if (q) {
-        list.innerHTML = '<div class="grid-3 search-results">' + items.map(function (a) { return card(a, 220, true); }).join("") + "</div>";
+        list.innerHTML = '<div class="grid-3 search-results">' + items.map(function (a) { return card(a, 220); }).join("") + "</div>";
         return;
       }
       list.innerHTML = Object.keys(groups).sort().map(function (L) {
@@ -568,7 +573,7 @@
     function syncUrl() {
       var p = new URLSearchParams();
       if (state.q) p.set("q", state.q);
-      if (state.t !== "all") p.set("t", state.t);
+      p.set("t", state.t);
       if (state.g.length) p.set("g", state.g.join(","));
       var s = p.toString();
       history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
