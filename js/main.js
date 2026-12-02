@@ -711,15 +711,13 @@
           '<header class="thread-head"><span class="thread-ico thread-ico-lg">' + icon("question") + "</span><div><h1>" + esc(tr.title) + "</h1>" +
             '<p class="thread-meta"><a class="thread-sec" href="' + libUrl("question", a.group) + '">' + esc(groupName(a.group)) + "</a>" +
             (a.date ? "<span>" + esc(qaDate(a.date)) + "</span>" : "") + "</p></div></header>" +
-          // The question is posted first, on its own, then the answer under it.
-          '<h2 class="answers-head">' + esc(T("type.question.one")) + "</h2>" +
-          '<article class="post post-q"><div class="post-author"><span class="post-ava post-ava-q">' + icon("question") + "</span></div>" +
-            '<div class="post-content"><p class="post-question">' + esc(tr.title) + "</p></div></article>" +
           '<h2 class="answers-head">' + esc(T("qa.answer")) + "</h2>" +
           '<article class="post">' +
             (au ? '<div class="post-author">' + avatar(au, "post-ava") + '<a class="post-name" href="' + authorUrl(au.id) + '">' + esc(au.name) + "</a>" +
               (au.role ? '<span class="post-role">' + esc(au.role) + "</span>" : "") + "</div>" : "") +
+            // The answer post restates the question at its top, in its own box, before the answer text.
             '<div class="post-content">' + (a.date ? '<p class="post-date">' + esc(qaDate(a.date)) + "</p>" : "") +
+              '<div class="post-quote"><span class="post-quote-ico">' + icon("question") + '</span><p class="post-question">' + esc(tr.title) + "</p></div>" +
               '<div class="post-body">' + (tr.excerpt ? '<p class="post-lead">' + esc(tr.excerpt) + "</p>" : "") + MD.html(tr.md) + "</div></div>" +
           "</article></div>" +
         '<aside class="forum-side">' +
