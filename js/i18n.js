@@ -121,6 +121,14 @@ var EN = {
   "qa.title": "Questions & Answers",
   "qa.intro": "Answers to the questions people most often ask about the Buddha’s teaching. Choose a question to read the full answer.",
   "qa.more": "More questions",
+  "qa.section": "Section",
+  "qa.answeredby": "Answered by",
+  "qa.date": "Date",
+  "qa.sections": "Sections",
+  "qa.all": "All questions",
+  "qa.related": "Related questions",
+  "qa.answer": "Answer",
+  "qa.search": "Search the questions…",
 
 
 };
@@ -229,7 +237,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=26"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=27"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

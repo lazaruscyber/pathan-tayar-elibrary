@@ -65,12 +65,10 @@ const TYPES = {
       audio: { name: "Audio", short: "Dhamma talks and chanting to listen to" }
     }
   },
-  /* Questions and answers: each question has its own page. Opened from "Q&A" in the top bar,
+  /* Questions and answers, shown as a forum: a list of questions with a sections column, and each
+     question as a thread with the answer posted by its author. Opened from "Q&A" in the top bar,
      so it is kept out of the Library dropdown. "order:" sets the order inside a section. */
   question: {
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Old_Bagan%2C_Myanmar%2C_Landscape_of_ancient_Bagan_city.jpg/1920px-Old_Bagan%2C_Myanmar%2C_Landscape_of_ancient_Bagan_city.jpg",
-    imageCredit: "Photo: Vyacheslav Argenberg, CC BY 4.0",
-    imageSource: "https://commons.wikimedia.org/wiki/File:Old_Bagan,_Myanmar,_Landscape_of_ancient_Bagan_city.jpg",
     icon: "question",
     name: "Questions",
     singular: "Question",
@@ -283,7 +281,7 @@ var ARTICLES = Object.keys((typeof CONTENT !== "undefined" && CONTENT.en) || {})
     // Which part of the photo to keep when it is cropped, e.g. "center 15%" (only letters, digits, % and spaces).
     imagePos: /^[\w% .-]{1,30}$/.test(m.imageposition || "") ? m.imageposition : "",
     // Every blog article has an author; it falls back to the editors when none is given.
-    author: m.author || (m.type === "article" || !m.type ? DEFAULT_AUTHOR : ""),
+    author: m.author || (m.type === "article" || m.type === "question" || !m.type ? DEFAULT_AUTHOR : ""),
     md: p.md, body: p.body.length ? p.body : [""]
   };
 });
