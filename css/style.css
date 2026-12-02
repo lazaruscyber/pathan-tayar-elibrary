@@ -1020,14 +1020,11 @@ main a.ss-opt { color: inherit; }
 /* ---------- Gift of Dhamma page ("layout: give") ---------- */
 .page.give { max-width: 1180px; padding-top: 48px; }
 .give-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.give-ico { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 18px; border-radius: 50%; background: var(--robe); color: #fff; }
-.give-ico .ico { width: 27px; height: 27px; }
 .give-intro h1 { font-size: clamp(2.2rem, 4.6vw, 3.2rem) !important; line-height: 1.12; margin: 0 0 26px !important; }
 .give-quote { margin: 0; padding: 0; border: 0; }
 .page .give-quote p { font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.45; color: #f3ebe8; margin: 0 0 12px; }
 .rtl .page .give-quote p { font-family: inherit; }
 .give-quote cite { font-style: normal; font-size: 0.95rem; color: #b9afab; }
-.give-quote cite::before { content: "— "; }
 .give-photo { margin: 0; }
 .give-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #f4f1ec; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
 .give-photo figcaption { margin-top: 10px; font-size: 0.82rem; color: #a3999a; }

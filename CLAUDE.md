@@ -35,7 +35,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 6. **Photos.** Use photos that fit the topic. Never Mahayana or Tibetan monks. Use monks only if truly needed, and then only the orthodox Burmese Sangha. Wikimedia Commons works for finding free photos (Unsplash blocks automated access). For CC BY / CC BY-SA photos fill in `imagecredit` and `imagesource`.
 7. **Media pages get nothing invented.** No type/duration labels or made-up details; only what the owner gives.
 8. **Large files** go only to R2, never to GitHub. Long audio is stored as 64 kbps mono MP3.
-9. Commit and push only when the owner asks.
+9. **Always commit and push after every change**, without waiting to be asked (the owner asked for this on 2026-12-02).
 
 ## What was done in the last session (2026-11-29)
 
@@ -61,7 +61,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Questions are not part of the library.** No Questions button on the search page and not in the footer's Library list; their footer column is headed Q&A. A search from the top bar can still open them when they are the best match. Blog articles and books have no section filters (only Media has Video and Audio).
 - **Smart search (experiment).** `search.html`, at `/search/` (and `/es/search/` etc.): one search box, no filters; it searches everything (library items, questions, charity pages, authors) and lists the results under the box as options that open the item's own page (mouse, or arrow keys and Enter). Results show a picture (photo, cover or icon), the kind, the title, and a passage with the words found marked. It understands common other spellings (karma, dharma, nirvana, sutra, monk, nun, meditation, reincarnation) and simple word endings (giving, precepts). `search` is a route in `i18n.js` and `publish.js`. It is the first item of the Library dropdown, and the search box in the top bar (both forms, `hdr-search`) sends its words there.
 - **New blog article: The World Is Burning** (`the-world-is-burning`), all 7 translations, now the Spotlight article. Header photo: a forest fire at night (National Park Service, public domain).
-- **Charity.** Only one charity page is left, Give the Gift of Dhamma (`gift-of-dhamma`); Support Monasteries and Support The Team and their translations were removed. "Charity" in the top bar is a plain link to it (class `nav-charity`, no dropdown). The page has its own design (`layout: give`, `givePage()` in `main.js`): title and the Dhammapada 354 quote beside a framed photo (a Burmese-Pāli manuscript, Wellcome Collection, CC BY 4.0), then "Ways to give" as tabs, one per form, with "Where your gift goes" beside them.
+- **Charity.** Only one charity page is left, Give the Gift of Dhamma (`gift-of-dhamma`); Support Monasteries and Support The Team and their translations were removed. "Charity" in the top bar is a plain link to it (class `nav-charity`, no dropdown). The page has its own design (`layout: give`, `givePage()` in `main.js`): title and the Dhammapada 354 quote (no icon, no decorations) beside a framed photo (a Burmese-Pāli manuscript, Wellcome Collection, CC BY 4.0), then "Ways to give" as tabs, one per form, with "Where your gift goes" beside them.
 - **Page height.** `fitMain()` in `main.js` gives `<main>` a minimum height of one window below the header (measured in script because of the 80% zoom on computer screens), so the footer always starts below the window on short pages.
 
 ## Open points

@@ -773,7 +773,7 @@
     if (cm) { cite = cm[1]; quote = quote.slice(0, cm.index) + (cm[2] || "."); }
     cpage.classList.add("give");
     cpage.innerHTML = '<header class="give-top"><div class="give-intro">' +
-        '<span class="give-ico">' + icon(pg.icon || "gift") + "</span><h1>" + esc(pg.title) + "</h1>" +
+        "<h1>" + esc(pg.title) + "</h1>" +
         (quote ? '<blockquote class="give-quote"><p>' + esc(quote) + "</p>" + (cite ? "<cite>" + esc(cite) + "</cite>" : "") + "</blockquote>" : "") +
         "</div>" + (pg.image ? '<figure class="give-photo"><img src="' + esc(pg.image) + '" alt="">' +
           (pg.imageCredit ? "<figcaption>" + (/^https:\/\//.test(pg.imageSource) ? '<a href="' + esc(pg.imageSource) + '" target="_blank" rel="noopener">' + esc(pg.imageCredit) + "</a>" : esc(pg.imageCredit)) + "</figcaption>" : "") +
