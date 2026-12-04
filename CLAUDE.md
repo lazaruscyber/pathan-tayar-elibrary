@@ -68,6 +68,8 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Q&A removed.** At the owner's request the Q&A section was removed completely: the `question` type, the six questions and their translations, the Q&A link in the top bar, the forum layout and its styles and UI strings, and the QAPage data in `publish.js`.
 - **Themes.** Site Options has a third choice, Theme: Light (the default) or Dark (the site's original colours). `I18N.theme()` / `I18N.setTheme()` in `i18n.js` keep the choice (`pt-theme` in localStorage, `pt-th` in window.name) and put `class="dark"` on `<html>` before the page is drawn; switching needs no reload. In `css/style.css` every page colour is a `--t-*` variable: light values in `:root`, the original dark values under `html.dark`. The header, menus and footer stay dark in both themes. New colours must use these variables (or add a new pair) so both themes keep working.
 
+- **Book pages redesigned.** The owner did not like the old layout and wanted less information. A book page (`bk-page`) now has the cover large in a band of its own, then the title, the `english:` line, only the first sentence of the text, Download and Read online buttons (no file type or size), and a "More books" shelf (`shelfBook()`, shared with the home page).
+
 ## Open points
 
 - The Articles section still has a "Charity" section with no articles in it.

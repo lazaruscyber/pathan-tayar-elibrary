@@ -67,6 +67,8 @@ LANG_DATA.ur = {
     "art.notfound": "مضمون نہیں ملا",
     "art.notfound.text": "یہ مضمون کتب خانے میں موجود نہیں۔",
     "art.download": "ڈاؤن لوڈ کریں",
+    "book.read": "آن لائن پڑھیں",
+    "book.more": "مزید کتابیں",
     "author.kicker": "مصنف",
     "author.articles": "مضامین",
     "author.none": "ابھی کوئی مضمون نہیں۔",

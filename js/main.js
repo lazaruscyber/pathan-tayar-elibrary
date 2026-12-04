@@ -357,20 +357,23 @@
       }).join("");
   }
 
+  // One book on a shelf: its cover (or a plain cover with the title), the title and the line under it.
+  function shelfBook(a) {
+    var tr = I18N.art(a);
+    var cover = a.cover ? '<img class="shelf-cover" src="' + esc(a.cover) + '" alt="" loading="lazy">' :
+      '<span class="shelf-cover shelf-cover-plain"><span>' + esc(tr.title) + "</span></span>";
+    return '<a class="shelf-book" href="' + url(a) + '">' + cover +
+      '<span class="shelf-title">' + esc(tr.title) + "</span>" +
+      (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") + "</a>";
+  }
+
   /* ---------- home page: latest books (books with a file, newest date first) ---------- */
   var shelf = document.getElementById("home-books");
   if (shelf) {
     var books = ARTICLES.filter(function (a) { return a.type === "book" && a.file; })
       .sort(function (x, y) { return (y.date || "").localeCompare(x.date || ""); }).slice(0, 4);
     if (!books.length) shelf.parentNode.hidden = true;
-    shelf.innerHTML = books.map(function (a) {
-      var tr = I18N.art(a);
-      var cover = a.cover ? '<img class="shelf-cover" src="' + esc(a.cover) + '" alt="" loading="lazy">' :
-        '<span class="shelf-cover shelf-cover-plain"><span>' + esc(tr.title) + "</span></span>";
-      return '<a class="shelf-book" href="' + url(a) + '">' + cover +
-        '<span class="shelf-title">' + esc(tr.title) + "</span>" +
-        (tr.english ? '<span class="shelf-sub">' + esc(tr.english) + "</span>" : "") + "</a>";
-    }).join("");
+    shelf.innerHTML = books.map(shelfBook).join("");
   }
 
   /* ---------- home page: hero shows the spotlight article ---------- */
@@ -832,12 +835,27 @@
         "<span>" + esc(T("art.download")) + "</span></a>" +
         '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +
         (a.filesize ? '<span class="dl-size">' + esc(a.filesize) + "</span>" : "") + "</span></div>" : "";
-    // Books with a cover show it beside the title, with the download button right under the title.
-    if (a.type === "book" && a.cover) {
-      page.classList.add("book-page");
-      page.innerHTML = '<header class="book-top"><img class="book-cover" src="' + esc(a.cover) + '" alt=""><div class="book-top-text">' +
-        "<h1>" + esc(tr.title) + "</h1>" + (tr.english ? '<p class="page-sub">' + esc(tr.english) + "</p>" : "") + dlBlock + "</div></header>" +
-        '<div class="page-body">' + MD.html(tr.md) + "</div>";
+    // A book: the cover on its own, then the title, a short line about the book and the buttons
+    // to read it online or download it, then a shelf of other books. Only the first paragraph of the
+    // book's text is shown, cut to its first sentence, so the page stays short.
+    if (a.type === "book") {
+      page.classList.add("bk-page");
+      var about = tr.body[0] || "", sent = about.match(/[^.!?\u06d4\u0964]+[.!?\u06d4\u0964]+(\s|$)/g);
+      if (sent && sent.length > 1) about = sent[0].trim();
+      var others = ARTICLES.filter(function (x) { return x.type === "book" && x.id !== a.id && x.file; })
+        .sort(function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); }).slice(0, 5);
+      var fUrl = a.file ? fileUrl(a.file) : "";
+      page.innerHTML = '<div class="bk-stage">' + (a.cover ? '<img class="bk-cover" src="' + esc(a.cover) + '" alt="">' :
+          '<span class="bk-cover bk-cover-plain"><span>' + esc(tr.title) + "</span></span>") + "</div>" +
+        '<div class="bk-info"><h1>' + esc(tr.title) + "</h1>" + (tr.english ? '<p class="bk-sub">' + esc(tr.english) + "</p>" : "") +
+          (about ? '<p class="bk-about">' + MD.inline(about) + "</p>" : "") +
+          (a.file && local ? '<div class="bk-actions">' +
+            '<a class="dl-btn" href="' + esc(fUrl) + '" download' + (fUrl !== a.file ? ' target="_blank" rel="noopener"' : "") + ">" +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
+              "<span>" + esc(T("art.download")) + "</span></a>" +
+            '<a class="bk-read" href="' + esc(fUrl) + '" target="_blank" rel="noopener">' + esc(T("book.read")) + "</a></div>" : "") +
+        "</div>" +
+        (others.length ? '<section class="bk-more"><h2>' + esc(T("book.more")) + '</h2><div class="bk-shelf">' + others.map(shelfBook).join("") + "</div></section>" : "");
       return;
     }
     page.innerHTML = (blogHero ?

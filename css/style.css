@@ -326,18 +326,9 @@ main { flex: 1 0 auto; width: 100%; max-width: var(--box); margin: 0 auto; backg
 .shelf-book:hover { color: var(--t-ffffff); }
 
 /* ---------- Book page with a cover ---------- */
-.page.book-page { max-width: 1000px; }
-.book-top { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: end; margin-bottom: 40px; }
-.book-cover { width: 100%; display: block; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
-.book-top h1 { margin-bottom: 6px; }
-.book-top .page-sub { margin-bottom: 0; }
-.book-top .dl { margin-top: 26px; }
-.page.book-page .page-body { max-width: 760px; }
 @media (max-width: 900px) {
   .books-band { padding-left: 22px; padding-right: 22px; }
   .book-shelf, .lib-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-  .book-top { grid-template-columns: 1fr; gap: 24px; }
-  .book-cover { max-width: 220px; }
 }
 
 /* ---------- Home: text band ---------- */
@@ -1020,3 +1011,25 @@ main .give-photo figcaption a:hover { color: var(--t-ffffff); text-decoration: u
 .os-sample.ot-light { background: #efeceb; color: #1e1a19; }
 .os-sample.ot-dark { background: #25201e; color: #ece4e1; }
 .opt-themes { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- Book page: the cover, a short line, read or download, other books ---------- */
+.page.bk-page { max-width: 1180px; padding-top: 0; }
+.bk-stage { display: flex; justify-content: center; margin: 0 -40px; padding: 56px 24px 52px; background: rgba(var(--t-ink), 0.05); }
+.bk-cover { display: block; width: 250px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), 0 22px 44px rgba(0, 0, 0, 0.35); }
+.bk-cover-plain { display: grid; place-items: center; padding: 24px; text-align: center; background: var(--t-lid); color: var(--t-ece4e1); font-family: "EB Garamond", Georgia, serif; font-size: 1.6rem; line-height: 1.25; }
+.bk-info { max-width: 640px; margin: 0 auto; padding: 36px 0 12px; text-align: center; }
+.bk-info h1 { margin: 0 0 6px; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+.page .bk-sub { margin: 0; font-size: 1.15rem; color: var(--t-b9afab); }
+.page .bk-about { margin: 22px 0 0; font-size: 1.08rem; line-height: 1.7; color: var(--t-ddd3cf); }
+.bk-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+main a.bk-read { display: inline-flex; align-items: center; padding: 0 22px; min-height: 48px; border: 1px solid var(--t-5a524f); color: var(--t-ffffff); font-weight: 700; text-decoration: none; }
+main a.bk-read:hover { border-color: var(--robe-faded); color: var(--t-ffffff); }
+.bk-more { margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(var(--t-ink), 0.1); }
+.bk-more h2 { font-size: 1.5rem; margin: 0 0 22px; }
+.bk-shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 900px) { .bk-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .bk-stage { margin: 0 -20px; padding: 36px 16px; }
+  .bk-cover { width: 190px; }
+  .bk-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+}

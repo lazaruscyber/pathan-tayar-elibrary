@@ -202,6 +202,10 @@ Blog article text uses Literata, a typeface made for long reading (files in `fon
 
 The home page shows the four newest books that have a `file:`, newest `date:` first. Give every new book a `date:` (the day it is added) and a `cover:`.
 
+# Book pages
+
+A book's page shows the cover large on its own, then the title, the line under it (`english:`), only the first sentence of the text, and two buttons: Download and Read online (both use `file:`). Under them is a shelf of other books. Keep the first sentence a plain description of what the book is; the rest of the text is not shown.
+
 # Smart search
 
 The page `/search/` has one search box and looks through everything on the site at once: articles, books, medias, charity pages and authors. Nothing needs to be added for it: new markdown files are found automatically after you update the library.

@@ -67,6 +67,8 @@ LANG_DATA.pt = {
     "art.notfound": "Artigo não encontrado",
     "art.notfound.text": "Este artigo não está na biblioteca.",
     "art.download": "Baixar",
+    "book.read": "Ler online",
+    "book.more": "Mais livros",
     "author.kicker": "Autor",
     "author.articles": "Artigos",
     "author.none": "Ainda não há artigos.",

@@ -68,6 +68,8 @@ LANG_DATA.hi = {
     "art.notfound": "Lekh nahin mila",
     "art.notfound.text": "Yah lekh pustakalay mein nahin hai.",
     "art.download": "Download karen",
+    "book.read": "Online padhiye",
+    "book.more": "Aur kitaabein",
     "author.kicker": "Lekhak",
     "author.articles": "Lekh",
     "author.none": "Abhi koi lekh nahin.",

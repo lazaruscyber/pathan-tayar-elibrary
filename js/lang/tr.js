@@ -67,6 +67,8 @@ LANG_DATA.tr = {
     "art.notfound": "Makale bulunamadı",
     "art.notfound.text": "Bu makale kütüphanede yok.",
     "art.download": "İndir",
+    "book.read": "Çevrimiçi oku",
+    "book.more": "Diğer kitaplar",
     "author.kicker": "Yazar",
     "author.articles": "Makaleler",
     "author.none": "Henüz makale yok.",

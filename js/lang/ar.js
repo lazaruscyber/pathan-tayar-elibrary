@@ -67,6 +67,8 @@ LANG_DATA.ar = {
     "art.notfound": "المقالة غير موجودة",
     "art.notfound.text": "هذه المقالة ليست في المكتبة.",
     "art.download": "تنزيل",
+    "book.read": "اقرأ على الإنترنت",
+    "book.more": "مزيد من الكتب",
     "author.kicker": "الكاتب",
     "author.articles": "المقالات",
     "author.none": "لا توجد مقالات بعد.",
