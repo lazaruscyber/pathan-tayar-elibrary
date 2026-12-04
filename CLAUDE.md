@@ -64,6 +64,10 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Charity.** Only one charity page is left, Give the Gift of Dhamma (`gift-of-dhamma`); Support Monasteries and Support The Team and their translations were removed. "Charity" in the top bar is a plain link to it (class `nav-charity`, no dropdown). The page has its own design (`layout: give`, `givePage()` in `main.js`): title and the Dhammapada 354 quote (no icon, no decorations) beside a framed photo (a Burmese-Pāli manuscript, Wellcome Collection, CC BY 4.0), then "Ways to give" as tabs, one per form, with "Where your gift goes" beside them.
 - **Page height.** `fitMain()` in `main.js` gives `<main>` a minimum height of one window below the header (measured in script because of the 80% zoom on computer screens), so the footer always starts below the window on short pages.
 
+## Session of 2026-12-04
+
+- **Themes.** Site Options has a third choice, Theme: Light (the default) or Dark (the site's original colours). `I18N.theme()` / `I18N.setTheme()` in `i18n.js` keep the choice (`pt-theme` in localStorage, `pt-th` in window.name) and put `class="dark"` on `<html>` before the page is drawn; switching needs no reload. In `css/style.css` every page colour is a `--t-*` variable: light values in `:root`, the original dark values under `html.dark`. The header, menus and footer stay dark in both themes. New colours must use these variables (or add a new pair) so both themes keep working.
+
 ## Open points
 
 - The Articles section still has a "Charity" section with no articles in it.

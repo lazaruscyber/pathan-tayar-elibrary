@@ -46,6 +46,9 @@ var EN = {
   "opt.title": "Site Options",
   "opt.language": "Language",
   "opt.textsize": "Text size",
+  "opt.theme": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
   "opt.back": "Back",
   "lang.search": "Search for a language",
   "lang.none": "No language found.",
@@ -159,12 +162,15 @@ var I18N = (function () {
   var code = valid(urlLang) || valid(fromName("lang")) || valid(fromStore("lang")) || "en";
   var tsUrl = fromUrl("ts");
   var size = [tsUrl, urlLang ? null : fromName("ts"), urlLang ? null : fromStore("ts")].filter(function (x) { return SIZES.indexOf(x) >= 0; })[0] || "m";
+  // Site theme: light (the default) or dark. Set on <html> here, before the page is drawn.
+  var theme = (fromStore("theme") || fromName("th") || "") === "d" ? "d" : "l";
   function remember() {
-    try { localStorage.setItem("pt-lang", code); localStorage.setItem("pt-ts", size); } catch (e) {}
-    try { window.name = "pt-lang=" + code + ";pt-ts=" + size; } catch (e) {}
+    try { localStorage.setItem("pt-lang", code); localStorage.setItem("pt-ts", size); localStorage.setItem("pt-theme", theme); } catch (e) {}
+    try { window.name = "pt-lang=" + code + ";pt-ts=" + size + ";pt-th=" + theme; } catch (e) {}
   }
   remember();
   if (size !== "m") document.documentElement.classList.add("ts-" + size);
+  if (theme === "d") document.documentElement.classList.add("dark");
 
   var ROUTES = { index: 1, library: 1, search: 1, article: 1, page: 1, author: 1 };
   function cleanUrl(href) {
@@ -245,7 +251,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=30"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=31"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {
@@ -270,6 +276,8 @@ var I18N = (function () {
       };
     },
     size: function () { return size; },
+    theme: function () { return theme === "d" ? "dark" : "light"; },
+    setTheme: function (t) { theme = t === "dark" ? "d" : "l"; document.documentElement.classList.toggle("dark", theme === "d"); remember(); },
     pageId: function () { return R.id || new URLSearchParams(location.search).get("id"); },
     route: function () { return R.route || fileName().replace(/\.html$/, ""); },
     set: function (c) { code = c; reload(); },

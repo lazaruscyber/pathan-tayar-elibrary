@@ -160,12 +160,19 @@
     back: '<path d="m15 6-6 6 6 6"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
-    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    theme: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>'
   };
   var rtl = !!I18N.lang.dir;
   var nameIn = function (loc, c) { try { return new Intl.DisplayNames([loc], { type: "language" }).of(c); } catch (e) { return ""; } };
   var uiLoc = I18N.lang.code === "hi" ? "hi-Latn" : I18N.lang.code;
   var sizeName = { s: T("ts.small"), m: T("ts.default"), l: T("ts.large") };
+  var themeName = { light: T("theme.light"), dark: T("theme.dark") };
+  function themeRow(t) {
+    var on = t === I18N.theme();
+    return '<li><button type="button" data-theme="' + t + '"' + (on ? ' class="active" aria-current="true"' : "") + '><span class="os-sample ot-' + t + '">Aa</span><span class="opt-label">' +
+      esc(themeName[t]) + "</span>" + (on ? '<span class="ol-check">' + SVG(IC.check) + "</span>" : "") + "</button></li>";
+  }
   var opts = document.createElement("div");
   opts.className = "opt-modal";
   opts.hidden = true;
@@ -176,6 +183,7 @@
   opts.innerHTML = '<div class="opt-box" role="dialog" aria-modal="true" aria-labelledby="opt-title"' + (rtl ? ' dir="rtl"' : "") + ">" +
     '<aside class="opt-side"><h2 id="opt-title">' + esc(T("opt.title")) + "</h2>" +
       tab("language", IC.globe, T("opt.language"), I18N.lang.name) + tab("textsize", IC.text, T("opt.textsize"), sizeName[I18N.size()]) +
+      tab("theme", IC.theme, T("opt.theme"), themeName[I18N.theme()]) +
     "</aside>" +
     '<div class="opt-main"><button type="button" class="opt-close" aria-label="' + esc(T("lang.close")) + '">' + SVG(IC.close) + "</button>" +
       '<section class="opt-view" data-view="language"><h3>' + esc(T("opt.language")) + "</h3>" +
@@ -195,6 +203,8 @@
           return '<li><button type="button" data-size="' + z + '"' + (on ? ' class="active" aria-current="true"' : "") + '><span class="os-sample os-' + z + '">Aa</span><span class="opt-label">' +
             esc(sizeName[z]) + "</span>" + (on ? '<span class="ol-check">' + SVG(IC.check) + "</span>" : "") + "</button></li>";
         }).join("") + "</ul></section>" +
+      '<section class="opt-view" data-view="theme"><h3>' + esc(T("opt.theme")) + '</h3><ul class="opt-sizes opt-themes">' +
+        ["light", "dark"].map(themeRow).join("") + "</ul></section>" +
     "</div></div>";
   document.body.appendChild(opts);
   var langSearch = opts.querySelector(".opt-search input");
@@ -221,6 +231,16 @@
     var g = e.target.closest("button[data-go]"); if (g) { show(g.dataset.go); return; }
     var l = e.target.closest("button[data-lang]"); if (l) { if (l.dataset.lang === I18N.lang.code) closeOpts(); else I18N.set(l.dataset.lang); return; }
     var z = e.target.closest("button[data-size]"); if (z) { if (z.dataset.size === I18N.size()) closeOpts(); else I18N.setSize(z.dataset.size); return; }
+    // The theme changes at once, without reloading the page.
+    var th = e.target.closest("button[data-theme]");
+    if (th) {
+      if (th.dataset.theme === I18N.theme()) { closeOpts(); return; }
+      I18N.setTheme(th.dataset.theme);
+      opts.querySelector(".opt-themes").innerHTML = ["light", "dark"].map(themeRow).join("");
+      opts.querySelector('.opt-tab[data-go="theme"] .opt-value').textContent = themeName[I18N.theme()];
+      opts.querySelector(".opt-themes .active").focus();
+      return;
+    }
     if (e.target === opts || e.target.closest(".opt-close")) closeOpts();
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !opts.hidden) closeOpts(); });
