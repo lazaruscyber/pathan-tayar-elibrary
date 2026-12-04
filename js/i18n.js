@@ -115,15 +115,6 @@ var EN = {
   "type.media.blurb": "Audio and video recordings of the Dhamma, to play and download.",
   "group.video": "Video",
   "group.audio": "Audio",
-  "type.question": "Questions", "type.question.one": "Question",
-  "type.question.blurb": "Clear answers to the questions newcomers ask most about the Buddha’s teaching.",
-  "group.basics": "The Basics",
-  "group.practice": "Practice",
-  "group.kamma": "Kamma and Rebirth",
-  "nav.qa": "Q&A",
-  "qa.title": "Questions & Answers",
-  "qa.intro": "Answers to the questions people most often ask about the Buddha’s teaching. Choose a question to read the full answer.",
-  "qa.more": "More questions",
   "ss.title": "Search",
   "ss.placeholder": "Search everything…",
   "ss.none": "Nothing found. Try other words.",
@@ -132,14 +123,6 @@ var EN = {
   "give.ways": "Ways to give",
   "ss.menu": "Smart Search",
   "ss.menu.text": "Search everything at once",
-  "qa.section": "Section",
-  "qa.answeredby": "Answered by",
-  "qa.date": "Date",
-  "qa.sections": "Sections",
-  "qa.all": "All questions",
-  "qa.related": "Related questions",
-  "qa.answer": "Answer",
-  "qa.search": "Search the questions…",
 
 
 };
@@ -251,7 +234,7 @@ var I18N = (function () {
   document.documentElement.lang = lang.code === "hi" ? "hi-Latn" : lang.code;
   if (lang.dir) document.documentElement.classList.add("rtl");
   // Load the chosen language's file before the page scripts run.
-  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=31"><\/script>');
+  if (lang.code !== "en") document.write('<script src="js/lang/' + lang.code + '.js?v=32"><\/script>');
 
   function data() { return LANG_DATA[lang.code] || {}; }
   return {

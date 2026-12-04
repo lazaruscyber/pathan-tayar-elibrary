@@ -31,58 +31,10 @@
     return cut.slice(0, cut.lastIndexOf(" ")) + "…";
   }
   function card(a, max, showType) {
-    if (a.type === "question") return qaCard(a, showType);
     var tr = I18N.art(a);
     var tag = showType ? '<div class="tag">' + esc(typeOne(a.type)) + "</div>" : "";
     return '<article class="card ruled">' + tag + '<h3><a href="' + url(a) + '">' + esc(tr.title) + "</a></h3>" +
       '<div class="meta">' + esc(tr.english) + "</div><p>" + esc(summary(tr.body[0], max || 200)) + "</p></article>";
-  }
-  /* Questions look different from other library items: the question itself, with the short
-     answer under it, and the whole block opens the question's own page. */
-  function qaShort(a) { var tr = I18N.art(a); return tr.excerpt || summary(tr.body[0] || "", 180); }
-  function qaCard(a, showType) {
-    var tr = I18N.art(a);
-    return '<a class="card qa-card" href="' + url(a) + '">' + (showType ? '<span class="tag">' + esc(typeOne(a.type)) + "</span>" : "") +
-      '<span class="qa-card-q"><span class="qa-mark">' + icon("question") + "</span><h3>" + esc(tr.title) + "</h3></span>" +
-      "<p>" + esc(qaShort(a)) + "</p></a>";
-  }
-  /* Forum layout for questions: a thread list with a sections sidebar, and each question as a thread. */
-  function qaDate(d) {
-    if (!d) return "";
-    var loc = { en: "en-GB", hi: "en-IN" }[I18N.lang.code] || I18N.lang.code;
-    try { return new Date(d.slice(0, 10) + "T12:00:00").toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" }); }
-    catch (e) { return d.slice(0, 10); }
-  }
-  function qaBy(a, cls) {
-    var au = getAuthor(a.author);
-    return au ? '<span class="' + cls + '">' + avatar(au, "forum-ava") + '<span class="forum-by-name">' + esc(au.name) + "</span></span>" : "<span></span>";
-  }
-  function threadRow(a) {
-    var tr = I18N.art(a);
-    return '<li class="thread"><span class="thread-ico">' + icon("question") + "</span>" +
-      '<div class="thread-main"><a class="thread-title" href="' + url(a) + '">' + esc(tr.title) + "</a>" +
-      '<p class="thread-preview">' + esc(qaShort(a)) + "</p></div>" +
-      '<a class="thread-sec" href="' + libUrl("question", a.group) + '">' + esc(groupName(a.group)) + "</a>" +
-      qaBy(a, "thread-by") + '<span class="thread-date">' + esc(qaDate(a.date)) + "</span></li>";
-  }
-  function threadTable(items) {
-    return '<div class="threads-wrap"><div class="thread-headrow" aria-hidden="true"><span>' + esc(T("type.question.one")) + "</span><span>" +
-      esc(T("qa.section")) + "</span><span>" + esc(T("qa.answeredby")) + "</span><span>" + esc(T("qa.date")) + "</span></div>" +
-      '<ul class="threads">' + items.map(threadRow).join("") + "</ul></div>";
-  }
-  // Sections column. On the Q&A page the entries are buttons (filters); on a question page they are links.
-  function forumSections(current, asLinks) {
-    var keys = [""].concat(Object.keys(TYPES.question.groups));
-    return '<div class="forum-box"><h2>' + esc(T("qa.sections")) + '</h2><ul class="forum-secs">' + keys.map(function (g) {
-      var label = g ? groupName(g) : T("qa.all"), on = g === current;
-      return "<li>" + (asLinks ? '<a href="' + libUrl("question", g) + '"' + (on ? ' aria-current="page"' : "") + ">" :
-        '<button type="button" data-qsec="' + g + '"' + (on ? ' aria-current="true"' : "") + ">") +
-        esc(label) + (asLinks ? "</a>" : "</button>") + "</li>";
-    }).join("") + "</ul></div>";
-  }
-  function qaOrder(x, y) {
-    var g = Object.keys(TYPES.question.groups);
-    return g.indexOf(x.group) - g.indexOf(y.group) || (x.order || 999) - (y.order || 999) || byTitle(x, y);
   }
   function searchText(a) {
     var tr = I18N.art(a);
@@ -295,13 +247,6 @@
     if (panel.querySelector('[aria-current="page"]')) li.classList.add("current");
   });
 
-  // "Q&A" in the top bar is marked while the questions are shown or a question is open.
-  function markQa(on) {
-    document.querySelectorAll('.main-nav a.nav-qa').forEach(function (a) {
-      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-  }
-  if (I18N.route() === "article") { var hereArt = byId(I18N.pageId()); markQa(!!hereArt && hereArt.type === "question"); }
   // "Charity" in the top bar is a plain link to the Gift of Dhamma page.
   if (herePage === "gift-of-dhamma") document.querySelectorAll(".main-nav a.nav-charity").forEach(function (a) { a.setAttribute("aria-current", "page"); });
 
@@ -345,12 +290,11 @@
   if (footLib && footAnchor) {
     Object.keys(TYPES).forEach(function (k) {
       var t = TYPES[k];
-      // Questions are not part of the library; their column is headed Q&A.
-      if (k !== "question") footLib.insertAdjacentHTML("beforeend", '<li><a href="' + libUrl(k) + '">' + esc(typeName(k)) + "</a></li>");
+      footLib.insertAdjacentHTML("beforeend", '<li><a href="' + libUrl(k) + '">' + esc(typeName(k)) + "</a></li>");
       if (k === "book" || k === "article") return; // shown together, without sections
       var col = document.createElement("div");
       col.className = "ft-col";
-      col.innerHTML = "<h3>" + esc(k === "question" ? T("nav.qa") : typeName(k)) + "</h3><ul>" + Object.keys(t.groups).map(function (g) {
+      col.innerHTML = "<h3>" + esc(typeName(k)) + "</h3><ul>" + Object.keys(t.groups).map(function (g) {
         return '<li><a href="' + libUrl(k, g) + '">' + esc(groupName(g)) + "</a></li>";
       }).join("") + "</ul>";
       footAnchor.parentNode.insertBefore(col, footAnchor);
@@ -464,7 +408,7 @@
     }
     // Books are shown all together as covers, without section filters.
     // Books and blog articles are shown all together, without section filters.
-    function allGroups() { return state.t === "book" || state.t === "article" || state.t === "question" ? [] : Object.keys(TYPES[state.t].groups); }
+    function allGroups() { return state.t === "book" || state.t === "article" ? [] : Object.keys(TYPES[state.t].groups); }
     function setGroups(list) {
       var all = allGroups();
       list = all.filter(function (g) { return list.indexOf(g) >= 0; });
@@ -481,8 +425,7 @@
         (check ? TICK : "") + esc(label) + "</button>";
     }
     function drawFilters() {
-      // Questions are not part of the library: they have their own page (Q&A in the top bar).
-      typeRow.innerHTML = Object.keys(TYPES).filter(function (k) { return k !== "question"; }).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
+      typeRow.innerHTML = Object.keys(TYPES).map(function (k) { return chip("type", k, typeName(k), state.t === k); }).join("");
       var groups = allGroups();
       // A type with a single section has nothing to choose between.
       if (groups.length < 2) { groupRow.innerHTML = ""; groupRow.hidden = true; return; }
@@ -492,20 +435,8 @@
 
     // Header photo and icon follow the chosen type; the new photo fades in over the old one.
     var hero = document.querySelector(".lib-hero"), heroIco = document.getElementById("lib-hero-ico");
-    var libSection = document.querySelector(".lib-section");
-    var forumHead = document.createElement("header");
-    forumHead.className = "forum-head";
-    forumHead.innerHTML = '<span class="forum-head-ico">' + icon("question") + "</span><div><h1>" + esc(T("qa.title")) + "</h1><p>" + esc(T("qa.intro")) + "</p></div>";
-    hero.parentNode.insertBefore(forumHead, hero);
     function drawHero() {
       if (!hero) return;
-      // The questions get their own heading and introduction.
-      // Questions use the forum layout: its own heading instead of the photo header and filters.
-      var qa = state.t === "question";
-      libSection.classList.toggle("qa-mode", qa);
-      input.placeholder = qa ? T("qa.search") : T("lib.placeholder");
-      markQa(qa);
-      if (qa) return;
       // Photo credit for a type photo that needs one (CC BY / CC BY-SA).
       var t = state.t !== "all" && TYPES[state.t], cr = hero.querySelector(".hero-credit");
       if (cr) cr.remove();
@@ -540,26 +471,21 @@
         return (scores[a.id] = searchScore(a, q)) > 0;
       });
       // Blog articles: newest first, shown as photo cards without the A to Z bar.
-      var blog = state.t === "article", shelf = state.t === "book", qa = state.t === "question";
+      var blog = state.t === "article", shelf = state.t === "book";
       // While searching, the best matches come first and the A to Z grouping is not used.
       items.sort(q ? function (x, y) { return scores[y.id] - scores[x.id] || byTitle(x, y); } :
-        blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : qa ? qaOrder : byTitle);
+        blog ? function (x, y) { return (y.date || "").localeCompare(x.date || "") || byTitle(x, y); } : byTitle);
 
       countEl.textContent = items.length === 1 ? T("lib.one") : T("lib.many", { n: items.length });
       drawFilters();
 
       var groups = {};
       items.forEach(function (a) { (groups[firstLetter(a)] = groups[firstLetter(a)] || []).push(a); });
-      lettersEl.hidden = blog || shelf || qa || !!q;
-      lettersEl.innerHTML = blog || shelf || qa || q ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
+      lettersEl.hidden = blog || shelf || !!q;
+      lettersEl.innerHTML = blog || shelf || q ? "" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
         return groups[L] ? '<a href="#letter-' + L + '">' + L + "</a>" : "<span>" + L + "</span>";
       }).join("");
 
-      if (!items.length && qa) {
-        list.innerHTML = '<div class="forum"><aside class="forum-side">' + forumSections(state.g.length === 1 ? state.g[0] : "") + "</aside>" +
-          '<div class="forum-main"><p class="empty">' + esc(T("lib.empty")) + "</p></div></div>";
-        return;
-      }
       if (!items.length) {
         list.innerHTML = '<p class="empty">' + esc(T("lib.empty")) + "</p>";
         return;
@@ -571,12 +497,6 @@
             '<div class="feature-img feature-img-plain">' + icon(TYPES.article.icon) + "</div>";
           return '<a class="feature" href="' + url(a) + '">' + img + "<h3>" + esc(tr.title) + "</h3></a>";
         }).join("") + "</div>";
-        return;
-      }
-      // Questions: one list per section (or one ranked list while searching).
-      if (qa) {
-        list.innerHTML = '<div class="forum"><aside class="forum-side">' + forumSections(state.g.length === 1 ? state.g[0] : "") + "</aside>" +
-          '<div class="forum-main">' + threadTable(items) + "</div></div>";
         return;
       }
       if (shelf) {
@@ -610,8 +530,6 @@
 
     input.addEventListener("input", function () { state.q = input.value; render(); syncUrl(); });
     document.addEventListener("click", function (e) {
-      var sec = e.target.closest("button[data-qsec]");
-      if (sec) { state.g = sec.dataset.qsec ? [sec.dataset.qsec] : []; render(); syncUrl(); return; }
       var b = e.target.closest(".chip");
       if (!b) return;
       if (b.dataset.type) { state.t = b.dataset.type; state.g = []; }
@@ -637,7 +555,7 @@
     function stem(w) { return w.length > 5 ? w.replace(/(ings|ing|ed|es|s)$/, "") : w.length > 4 ? w.replace(/s$/, "") : w; }
     function alt(q) { return words(q).map(function (w) { return stem(SAME[w] || w); }).join(" "); }
     var esc2 = esc;
-    // Everything that can be found: library items, questions, charity pages and authors.
+    // Everything that can be found: library items, charity pages and authors.
     function docs() {
       var list = ARTICLES.map(function (a) {
         var tr = I18N.art(a), kind = a.type === "media" ? groupName(a.group) : typeOne(a.type);
@@ -914,36 +832,6 @@
         "<span>" + esc(T("art.download")) + "</span></a>" +
         '<span class="dl-info" dir="ltr"><span class="dl-type">' + esc(a.filetype) + "</span>" +
         (a.filesize ? '<span class="dl-size">' + esc(a.filesize) + "</span>" : "") + "</span></div>" : "";
-    // A question is shown as a forum thread: the question, then the answer as a post by its author,
-    // with the sections and related questions in a column beside it.
-    if (a.type === "question") {
-      page.classList.add("thread-page");
-      var au = getAuthor(a.author);
-      var related = ARTICLES.filter(function (x) { return x.type === "question" && x.id !== a.id; })
-        .sort(function (x, y) { return (x.group === a.group ? 0 : 1) - (y.group === a.group ? 0 : 1) || qaOrder(x, y); }).slice(0, 5);
-      page.innerHTML = '<nav class="forum-crumbs"><a href="' + libUrl("question") + '">' + esc(T("qa.title")) + "</a>" +
-          '<span aria-hidden="true">/</span><a href="' + libUrl("question", a.group) + '">' + esc(groupName(a.group)) + "</a></nav>" +
-        '<div class="forum"><div class="forum-main">' +
-          '<header class="thread-head"><span class="thread-ico thread-ico-lg">' + icon("question") + "</span><div><h1>" + esc(tr.title) + "</h1>" +
-            '<p class="thread-meta"><a class="thread-sec" href="' + libUrl("question", a.group) + '">' + esc(groupName(a.group)) + "</a>" +
-            (a.date ? "<span>" + esc(qaDate(a.date)) + "</span>" : "") + "</p></div></header>" +
-          '<h2 class="answers-head">' + esc(T("qa.answer")) + "</h2>" +
-          '<article class="post">' +
-            (au ? '<div class="post-author">' + avatar(au, "post-ava") + '<a class="post-name" href="' + authorUrl(au.id) + '">' + esc(au.name) + "</a>" +
-              (au.role ? '<span class="post-role">' + esc(au.role) + "</span>" : "") + "</div>" : "") +
-            // The answer post restates the question at its top, in its own box, before the answer text.
-            '<div class="post-content">' + (a.date ? '<p class="post-date">' + esc(qaDate(a.date)) + "</p>" : "") +
-              '<div class="post-quote"><span class="post-quote-ico">' + icon("question") + '</span><p class="post-question">' + esc(tr.title) + "</p></div>" +
-              '<div class="post-body">' + (tr.excerpt ? '<p class="post-lead">' + esc(tr.excerpt) + "</p>" : "") + MD.html(tr.md) + "</div></div>" +
-          "</article></div>" +
-        '<aside class="forum-side">' +
-          (related.length ? '<div class="forum-box"><h2>' + esc(T("qa.related")) + '</h2><ul class="forum-related">' + related.map(function (x) {
-            return '<li><a href="' + url(x) + '">' + esc(I18N.art(x).title) + "</a></li>";
-          }).join("") + "</ul></div>" : "") +
-          forumSections(a.group, true) +
-        "</aside></div>";
-      return;
-    }
     // Books with a cover show it beside the title, with the download button right under the title.
     if (a.type === "book" && a.cover) {
       page.classList.add("book-page");

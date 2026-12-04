@@ -1,9 +1,0 @@
----
-title: Que se passe-t-il après la mort ?
-excerpt: À la mort, l’esprit ne s’arrête pas simplement. Une nouvelle vie apparaît aussitôt, dans un monde qui correspond au kamma qui mûrit à ce moment-là. Aucune âme immuable ne passe d’une vie à l’autre, mais la nouvelle vie n’est pas sans lien avec l’ancienne, comme une flamme allumée à une autre.
----
-Selon l’Abhidhamma, le dernier moment de conscience d’une vie, la conscience de mort (cuticitta), est suivi immédiatement par la conscience de reliaison (paṭisandhicitta) de la vie suivante. Il n’y a pas de lieu d’attente entre les deux. La vie qui suit dépend du kamma qui se présente à l’esprit près de la mort, et c’est pourquoi les familles birmanes se réunissent autour d’un parent mourant pour réciter les parittas et lui rappeler les bonnes actions qu’il a faites : un esprit calme et lumineux à la fin mène à une bonne renaissance.
-
-Le Bouddha a enseigné qu’il existe trente et un plans d’existence, des enfers et du monde animal jusqu’aux mondes de Brahmā, en passant par le monde humain et les cieux des devas. Tous sont temporaires. Nous y avons erré si longtemps que ce voyage n’a pas de commencement que l’on puisse trouver ; les larmes que nous y avons versées, dit le Bouddha, sont plus abondantes que l’eau des quatre grands océans (SN 15.3).
-
-Un jour, le roi Milinda demanda au bhikkhu Nāgasena si celui qui renaît est la même personne ou une autre. « Ni la même ni une autre », répondit Nāgasena, et il donna l’exemple d’une lampe qui brûle toute la nuit. La flamme de la dernière veille n’est pas la même que celle de la première, et pourtant ce n’est pas un autre feu, car chacune dépend de la précédente. Il en va de même d’une vie et de la suivante. Le but que le Bouddha a montré se trouve au-delà de toute cette ronde : le Nibbāna, où le désir s’éteint et où il n’y a plus de naissance, et donc plus de vieillesse ni de mort.

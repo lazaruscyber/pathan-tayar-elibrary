@@ -1,9 +1,0 @@
----
-title: ¿Cómo me hago budista?
-excerpt: Uno se hace budista tomando refugio en el Buda, el Dhamma y el Saṅgha, y aceptando los cinco preceptos. Normalmente se hace ante un bhikkhu o ante una imagen del Buda, recitando los refugios tres veces. No hay que pagar nada, no hay examen y no hay que renunciar a nada salvo a lo que hace daño.
----
-En los suttas, una y otra vez, alguien escucha al Buda y, conmovido, dice: «¡Excelente, maestro Gotama! Es como si se enderezara lo que estaba volcado, se descubriera lo que estaba oculto, se mostrara el camino a quien estaba perdido o se encendiera una lámpara en la oscuridad». Después declara que toma refugio en el Buda, el Dhamma y el Saṅgha, y pide ser aceptado como seguidor laico para el resto de su vida. Así se hizo budista el joven Sigāla al final del Sigālovāda Sutta (DN 31), y así se hace la gente budista hoy.
-
-Cuando Mahānāma el sakya preguntó al Buda qué hace a alguien seguidor laico, la respuesta fue sencilla: tomar refugio en la Triple Joya (AN 8.25). En Myanmar esto suele hacerse en un monasterio. Uno se inclina tres veces, y un bhikkhu le guía para recitar tres veces «Buddhaṃ saraṇaṃ gacchāmi, Dhammaṃ saraṇaṃ gacchāmi, Saṅghaṃ saraṇaṃ gacchāmi», seguidos de los cinco preceptos: abstenerse de matar, de robar, de la conducta sexual indebida, de la mentira y de los intoxicantes. Si no hay un monasterio cerca, puede recitarlos con sinceridad ante una imagen del Buda en casa. Las palabras y su significado están en [el Credo Theravāda](article.html?id=theravada-creed).
-
-Tomar refugio es un comienzo, no un final. Después, el budista crece en las tres buenas obras que el Buda enseñó a los laicos: la generosidad (dāna), la conducta moral (sīla) y el cultivo de la mente (bhāvanā). Volver a tomar los preceptos cada mañana, o en los días de Uposatha, mantiene vivo el refugio.

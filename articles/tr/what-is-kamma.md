@@ -1,9 +1,0 @@
----
-title: Kamma nedir?
-excerpt: Kamma, niyetli eylem demektir. Bedenle, sözle ya da zihinle yapılan her bilinçli eylem bir sonuç bırakır. İyi eylemler mutluluk, kötü eylemler acı getirir; bu hayatta ya da gelecek hayatlarda. Kamma kader değildir: şimdi yaptıklarımız, geçmiş eylemlerimizin nasıl olgunlaşacağını değiştirebilir.
----
-Buda onu tek bir cümleyle tanımladı: “Niyete, bhikkhular, kamma diyorum. Niyet ettikten sonra insan bedenle, sözle ve zihinle eyler” (AN 6.63). Bir çatıdan kayıp birini yaralayan kiremit kamma oluşturmaz, çünkü onda niyet yoktur. Kasıtlı söylenen acımasız bir söz ise, kimse duymasa bile, kamma oluşturur. Önemli olan, eylemin ardındaki zihin hâlidir: açgözlülük, nefret ve yanılgı kötü kamma üretir; cömertlik, iyilik ve bilgelik ise iyi kamma üretir.
-
-Cūḷakammavibhaṅga Sutta’da (MN 135) Subha adında genç bir brahman, insanların neden bu kadar eşitsiz olduğunu sordu: neden kimileri uzun yaşarken kimileri genç ölür, neden kimileri sağlıklı, güzel, zengin ve bilgeyken kimileri değildir. Buda, varlıkların kammalarının sahibi, mirasçısı olduğunu, ondan doğduklarını, ona bağlı olduklarını ve onları yüksek ve alçak olarak ayıranın kamma olduğunu söyledi. Öldüren kısa bir hayata doğar; öldürmekten kaçınan uzun bir hayata. Cimri olan yoksullaşır; veren zenginleşir.
-
-Bu, her şeyin önceden belirlendiği anlamına gelmez. Buda, hissettiğimiz her şeyin yalnızca geçmiş eylemlerden kaynaklandığı görüşünü reddetti, çünkü böyle bir görüş çabaya yer bırakmaz (AN 3.61). Küçük bir kötü eylemi bir tutam tuza benzetti: bir fincan suya atılırsa suyu içilmez hâle getirir, ama Ganj nehrine atılırsa hiçbir şeyi değiştirmez (AN 3.100). Demek istediği, iyi eylemlerle dolu bir hayatın küçük bir hatanın sonuçlarını içinde eritebileceğiydi. Kamma öğretisinin umut dolu özü budur: geçmişin tutsağı değiliz, çünkü her niyetimizle geleceğimizi kuruyoruz.

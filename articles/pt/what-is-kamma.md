@@ -1,9 +1,0 @@
----
-title: O que é o kamma?
-excerpt: Kamma significa ação intencional. Todo o ato deliberado do corpo, da fala ou da mente deixa um resultado. As ações benéficas trazem felicidade e as prejudiciais trazem sofrimento, nesta vida ou em vidas futuras. O kamma não é destino: o que fazemos agora pode mudar a forma como os nossos atos passados amadurecem.
----
-O Buda definiu-o numa frase: «A intenção, bhikkhus, é o que eu chamo kamma. Tendo intencionado, age-se pelo corpo, pela fala e pela mente» (AN 6.63). Uma telha que escorrega de um telhado e fere alguém não produz kamma, porque nela não há intenção. Uma palavra cruel dita de propósito produz, mesmo que ninguém a ouça. O que conta é o estado mental por trás do ato: a cobiça, o ódio e a ilusão produzem kamma prejudicial, enquanto a generosidade, a bondade e a sabedoria produzem kamma benéfico.
-
-No Cūḷakammavibhaṅga Sutta (MN 135) um jovem brâmane chamado Subha perguntou porque é que as pessoas são tão desiguais: porque é que umas vivem muito e outras morrem jovens, porque é que umas são saudáveis, belas, ricas e sábias e outras não. O Buda respondeu que os seres são donos do seu kamma, seus herdeiros, nascidos dele, ligados a ele, e que é o kamma que os divide em altos e baixos. Quem mata renasce para uma vida curta; quem se abstém de matar, para uma vida longa. Quem é avarento torna-se pobre; quem dá torna-se rico.
-
-Isto não significa que tudo esteja decidido de antemão. O Buda rejeitou a ideia de que tudo o que sentimos se deve apenas a atos passados, porque essa ideia não deixa lugar ao esforço (AN 3.61). Comparou uma pequena má ação a uma pitada de sal: deitada num copo de água torna-a imbebível, mas deitada no rio Ganges não muda nada (AN 3.100). Uma vida cheia de boas ações, queria ele dizer, pode absorver os resultados de uma pequena falta. Esse é o coração esperançoso do ensinamento sobre o kamma: não somos prisioneiros do passado, porque construímos o nosso futuro com cada intenção.

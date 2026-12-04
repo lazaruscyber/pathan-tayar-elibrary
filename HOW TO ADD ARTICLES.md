@@ -99,28 +99,6 @@ Text about the recording.
 Keep each file under 100 MB so GitHub accepts it. Long recordings can be made smaller, for example as a 64 kbps mono MP3.
 On the search page each section (Video, Audio, ...) is a checkbox. All are ticked at first; untick the ones you don't want.
 
-# Questions (Q&A)
-
-"Q&A" in the top bar opens the questions. Each question is its own file in the `articles` folder, and has its own page:
-
-```
----
-type: question
-group: basics
-order: 1
-title: Who was the Buddha?
-excerpt: The short answer, in two or three sentences. It is shown under the question in the list, in search results and at the top of the question's page.
-date: 2026-12-02
----
-The full answer, as ordinary paragraphs.
-```
-
-- `group` is the section: `basics` (The Basics), `practice` (Practice) or `kamma` (Kamma and Rebirth).
-- `order` sets the order inside the section (1 comes first). Without it, questions are sorted A to Z.
-- The title is the question itself, with its question mark.
-- Translations go in `articles/<code>/<same name>.md` with `title`, `excerpt` and the text, the same as blog articles.
-- The question's page shows up to four more questions under the answer, from the same section first.
-
 # Authors
 
 Every blog article (type `article`) shows its author under the title, with an author icon. Clicking the name opens the author’s page, which lists every article they wrote.
@@ -193,7 +171,7 @@ When the site is opened from your computer, pressing Send opens your email app w
 
 ## Icon names
 
-gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, wheel, path, gem, more, question
+gift, book, books, send, video, hands, monastery, repair, build, bowl, globe, heart, team, laptop, mail, search, article, wheel, path, gem, more
 
 # Large files (books and audio) on the live website
 
@@ -226,4 +204,4 @@ The home page shows the four newest books that have a `file:`, newest `date:` fi
 
 # Smart search
 
-The page `/search/` has one search box and looks through everything on the site at once: articles, books, media, questions, charity pages and authors. Nothing needs to be added for it: new markdown files are found automatically after you update the library.
+The page `/search/` has one search box and looks through everything on the site at once: articles, books, medias, charity pages and authors. Nothing needs to be added for it: new markdown files are found automatically after you update the library.
