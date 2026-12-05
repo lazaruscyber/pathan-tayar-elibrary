@@ -70,6 +70,10 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 
 - **Book pages redesigned.** The owner did not like the old layout and wanted less information. A book page (`bk-page`) now has the cover large in a band of its own, then the title, the `english:` line, only the first sentence of the text, Download and Read online buttons (no file type or size), and a "More books" shelf (`shelfBook()`, shared with the home page).
 
+## Session of 2026-12-05
+
+- **Books.** Added the Bhāra Sutta, the Venerable Mahāsi Sayādaw’s discourse on the burden (`bhara-sutta`, file `books/bhara_sutta.pdf` in R2, cover `img/covers/bhara-sutta.jpg` from the scan’s first page), translated into all 7 languages.
+
 ## Open points
 
 - The Articles section still has a "Charity" section with no articles in it.
