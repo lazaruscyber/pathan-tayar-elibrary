@@ -204,7 +204,7 @@ The home page shows the four newest books that have a `file:`, newest `date:` fi
 
 # Book pages
 
-A book's page shows the cover large on its own, then the title, the line under it (`english:`), only the first sentence of the text, and two buttons: Download and Read online (both use `file:`). Under them is a shelf of other books. Keep the first sentence a plain description of what the book is; the rest of the text is not shown.
+A book's page shows the cover large on its own, then the title, the line under it (`english:`), only the first sentence of the text, and a Download button (it uses `file:`). Under them is a shelf of other books. Keep the first sentence a plain description of what the book is; the rest of the text is not shown.
 
 # Smart search
 

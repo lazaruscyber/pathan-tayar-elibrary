@@ -67,7 +67,6 @@ LANG_DATA.es = {
     "art.notfound": "Artículo no encontrado",
     "art.notfound.text": "Este artículo no está en la biblioteca.",
     "art.download": "Descargar",
-    "book.read": "Leer en línea",
     "book.more": "Más libros",
     "author.kicker": "Autor",
     "author.articles": "Artículos",

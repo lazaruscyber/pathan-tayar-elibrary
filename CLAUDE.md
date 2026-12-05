@@ -68,11 +68,12 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Q&A removed.** At the owner's request the Q&A section was removed completely: the `question` type, the six questions and their translations, the Q&A link in the top bar, the forum layout and its styles and UI strings, and the QAPage data in `publish.js`.
 - **Themes.** Site Options has a third choice, Theme: Light (the default) or Dark (the site's original colours). `I18N.theme()` / `I18N.setTheme()` in `i18n.js` keep the choice (`pt-theme` in localStorage, `pt-th` in window.name) and put `class="dark"` on `<html>` before the page is drawn; switching needs no reload. In `css/style.css` every page colour is a `--t-*` variable: light values in `:root`, the original dark values under `html.dark`. The header, menus and footer stay dark in both themes. New colours must use these variables (or add a new pair) so both themes keep working.
 
-- **Book pages redesigned.** The owner did not like the old layout and wanted less information. A book page (`bk-page`) now has the cover large in a band of its own, then the title, the `english:` line, only the first sentence of the text, Download and Read online buttons (no file type or size), and a "More books" shelf (`shelfBook()`, shared with the home page).
+- **Book pages redesigned.** The owner did not like the old layout and wanted less information. A book page (`bk-page`) now has the cover large in a band of its own, then the title, the `english:` line, only the first sentence of the text, a Download button (no file type or size), and a "More books" shelf (`shelfBook()`, shared with the home page).
 
 ## Session of 2026-12-05
 
 - **Books.** Added the Bhāra Sutta, the Venerable Mahāsi Sayādaw’s discourse on the burden (`bhara-sutta`, file `books/bhara_sutta.pdf` in R2, cover `img/covers/bhara-sutta.jpg` from the scan’s first page), translated into all 7 languages.
+- **Book pages.** The Read online button was removed (with its `book.read` strings and `bk-read` styles); book pages have only the Download button.
 
 ## Open points
 

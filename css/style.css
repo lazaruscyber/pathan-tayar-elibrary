@@ -1022,8 +1022,6 @@ main .give-photo figcaption a:hover { color: var(--t-ffffff); text-decoration: u
 .page .bk-sub { margin: 0; font-size: 1.15rem; color: var(--t-b9afab); }
 .page .bk-about { margin: 22px 0 0; font-size: 1.08rem; line-height: 1.7; color: var(--t-ddd3cf); }
 .bk-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-main a.bk-read { display: inline-flex; align-items: center; padding: 0 22px; min-height: 48px; border: 1px solid var(--t-5a524f); color: var(--t-ffffff); font-weight: 700; text-decoration: none; }
-main a.bk-read:hover { border-color: var(--robe-faded); color: var(--t-ffffff); }
 .bk-more { margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(var(--t-ink), 0.1); }
 .bk-more h2 { font-size: 1.5rem; margin: 0 0 22px; }
 .bk-shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }

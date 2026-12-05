@@ -852,8 +852,7 @@
           (a.file && local ? '<div class="bk-actions">' +
             '<a class="dl-btn" href="' + esc(fUrl) + '" download' + (fUrl !== a.file ? ' target="_blank" rel="noopener"' : "") + ">" +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
-              "<span>" + esc(T("art.download")) + "</span></a>" +
-            '<a class="bk-read" href="' + esc(fUrl) + '" target="_blank" rel="noopener">' + esc(T("book.read")) + "</a></div>" : "") +
+              "<span>" + esc(T("art.download")) + "</span></a></div>" : "") +
         "</div>" +
         (others.length ? '<section class="bk-more"><h2>' + esc(T("book.more")) + '</h2><div class="bk-shelf">' + others.map(shelfBook).join("") + "</div></section>" : "");
       return;
