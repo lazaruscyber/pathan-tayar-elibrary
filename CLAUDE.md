@@ -75,6 +75,11 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Books.** Added the Bhāra Sutta, the Venerable Mahāsi Sayādaw’s discourse on the burden (`bhara-sutta`, file `books/bhara_sutta.pdf` in R2, cover `img/covers/bhara-sutta.jpg` from the scan’s first page), translated into all 7 languages.
 - **Book pages.** The Read online button was removed (with its `book.read` strings and `bk-read` styles); book pages have only the Download button.
 
+## Session of 2026-12-06
+
+- **Books.** Added the Mālukyaputta Sutta, the Venerable Mahāsi Sayādaw’s discourse on that sutta (`malukyaputta-sutta`, file `books/malukyaputta_sutta.pdf` in R2, cover `img/covers/malukyaputta-sutta.jpg`), translated into all 7 languages.
+- **Builders.** `tools/build.js` is a Mac JXA script (`ObjC`) and does not run under Node; on Linux use only `tools/build.py`.
+
 ## Open points
 
 - The Articles section still has a "Charity" section with no articles in it.
