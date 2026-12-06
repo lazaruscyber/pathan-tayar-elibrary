@@ -80,6 +80,7 @@ A static website (plain HTML, CSS and JavaScript, no framework, no npm) for an o
 - **Books.** Added the Mālukyaputta Sutta, the Venerable Mahāsi Sayādaw’s discourse on that sutta (`malukyaputta-sutta`, file `books/malukyaputta_sutta.pdf` in R2, cover `img/covers/malukyaputta-sutta.jpg`), translated into all 7 languages. Also the Dhammadāyāda Sutta, his discourse on MN 3, translated by U Aye Maung (`dhammadayada-sutta`, file `books/dhammadayada_sutta.pdf`, cover `img/covers/dhammadayada-sutta.jpg`), all 7 languages.
 - **Latest Books.** The home shelf (`.book-shelf`) now shows the five newest books in five equal columns across the full row (it showed four in a five-wide row, leaving an empty space on the right). On phones (2 columns) the fifth is hidden.
 - **No hover effects on books.** Book covers on shelves (home Latest Books, More books, the Books search page) no longer lift, change shadow or underline the title on hover. The owner does not want hover animations on books.
+- **No shadows on books.** Book covers (`.shelf-cover` on shelves and the Books search page, `.bk-cover` on book pages) have no box shadow.
 - **Builders.** `tools/build.js` is a Mac JXA script (`ObjC`) and does not run under Node; on Linux use only `tools/build.py`.
 
 ## Open points
