@@ -200,7 +200,7 @@ Blog article text uses Literata, a typeface made for long reading (files in `fon
 
 # Latest Books on the home page
 
-The home page shows the four newest books that have a `file:`, newest `date:` first. Give every new book a `date:` (the day it is added) and a `cover:`.
+The home page shows the five newest books (four on phones) that have a `file:`, newest `date:` first. Give every new book a `date:` (the day it is added) and a `cover:`.
 
 # Book pages
 

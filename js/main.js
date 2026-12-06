@@ -371,7 +371,7 @@
   var shelf = document.getElementById("home-books");
   if (shelf) {
     var books = ARTICLES.filter(function (a) { return a.type === "book" && a.file; })
-      .sort(function (x, y) { return (y.date || "").localeCompare(x.date || ""); }).slice(0, 4);
+      .sort(function (x, y) { return (y.date || "").localeCompare(x.date || ""); }).slice(0, 5);
     if (!books.length) shelf.parentNode.hidden = true;
     shelf.innerHTML = books.map(shelfBook).join("");
   }
