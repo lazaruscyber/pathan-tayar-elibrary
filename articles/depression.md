@@ -9,7 +9,7 @@ image: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Rain_on_window_
 imagecredit: Photo: Ermell, CC BY-SA 4.0
 imagesource: https://commons.wikimedia.org/wiki/File:Rain_on_window_pane_P1320871.jpg
 excerpt: Depression is real, and you are not weak for having it. Here is what the Buddha’s teaching can offer when the mind feels heavy.
-featured: 3
+featured: 4
 ---
 Depression is hard to explain to anyone who has not been through it. It is more than sadness. It can make getting out of bed feel like climbing a hill, drain the joy out of the things you once loved, and fill your head with a quiet, convincing voice that says nothing will ever change. If that is where you are, I want to say first that you are not weak, and you are not a bad Buddhist or a bad person for feeling this way.
 

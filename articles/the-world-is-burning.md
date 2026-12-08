@@ -5,7 +5,7 @@ english: The two worlds the Buddha spoke of, and the end of the fire
 excerpt: Suffering is the biggest problem humanity has ever faced, yet most people still do not know what it really is. The Buddha described it with one image: the whole world is on fire. Here is what he meant by "the world", and how the burning comes to an end.
 date: 2026-12-02 22:45
 author: pathan-tayar-editors
-spotlight: true
+featured: 3
 image: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/High_Intensity_Fire_from_the_KNP_Complex.jpg_%28704a5870-6772-4288-82f1-f39628facab4%29.jpg/1920px-High_Intensity_Fire_from_the_KNP_Complex.jpg_%28704a5870-6772-4288-82f1-f39628facab4%29.jpg
 imageposition: center 60%
 imagecredit: Photo: National Park Service, public domain
